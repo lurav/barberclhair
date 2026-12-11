@@ -5932,6 +5932,59 @@ h3, h4, .service-name, .local-seo-title, .contact-item h3, .product-info h3 {
     display: none;
 }
 
+/* ── Polish Ultra-Moderne 2026 : rythme aéré, verre pur, boutons nets ── */
+.section {
+    padding: clamp(3.5rem, 2.5rem + 3.8vw, 6rem) 0;
+}
+.section-header {
+    margin-bottom: clamp(1.75rem, 1.5rem + 1.5vw, 3rem);
+}
+.header.scroll {
+    background: rgba(8, 8, 12, 0.72) !important;
+    backdrop-filter: blur(28px) saturate(1.9) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(1.9) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.hero-panel {
+    position: relative;
+    overflow: hidden;
+    gap: 0.85rem;
+    padding: 1.25rem;
+}
+.hero-panel::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20% auto;
+    height: 180px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.16), transparent 70%);
+    pointer-events: none;
+}
+.hero-rate-row strong::after {
+    content: " →";
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85em;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+.hero-rate-row:hover strong::after {
+    opacity: 1;
+    transform: translateX(3px);
+}
+.product-card {
+    border-radius: 24px;
+}
+.products-track {
+    mask-image: linear-gradient(to right, black 0%, black 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 96%, transparent 100%);
+}
+@media screen and (max-width: 768px) {
+    .products-track {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+}
+
 /* ============================================================
    🖨️ IMPRESSION PROPRE DU PLANNING DU SALON
    ============================================================ */
