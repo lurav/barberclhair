@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css?v=2.53">
+    <link rel="stylesheet" href="style.css?v=2.54">
     <link rel="stylesheet" href="fx.css?v=1.7">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
@@ -894,27 +894,37 @@
                 </div>
 
                 <!-- Panneau Bento Studio à droite sur desktop -->
-                <aside class="hero-panel hero-stagger" style="--stagger: 3" aria-label="Aperçu du salon et offres en cours">
-                    <div class="hero-panel-header">
-                        <span class="hero-panel-eyebrow"><span class="hero-panel-pulse"></span> Salon & Réservation</span>
-                        <span class="hero-panel-city">33 Rue de l'Hôtel de Ville</span>
+                <aside class="hero-panel hero-stagger" style="--stagger: 3" aria-label="Tarifs phares et offres du salon">
+                    <div class="hero-panel-rates">
+                        <a href="#booking" class="hero-rate-row" data-service-jump="Coupe Homme (14€)">
+                            <span>Coupe Homme</span>
+                            <strong>14 €</strong>
+                        </a>
+                        <a href="#booking" class="hero-rate-row is-featured" data-service-jump="Coupe + Barbe (20€)">
+                            <span>Formule Complète <small>Best-Seller</small></span>
+                            <strong>20 €</strong>
+                        </a>
+                        <a href="#booking" class="hero-rate-row" data-service-jump="Taille & Barbe (10€)">
+                            <span>Taille de Barbe</span>
+                            <strong>10 €</strong>
+                        </a>
                     </div>
 
                     <!-- 🎁 Annonce Grosses Promos de Décembre (Produits uniquement) -->
                     <a href="#produits" class="dec-promo-hero" aria-label="Grosses promotions sur les produits tout le mois de décembre - Découvrir les produits">
                         <div class="dec-promo-pill">Offre Produits • Décembre</div>
                         <div class="dec-promo-body">
-                            <strong class="dec-promo-title">Grosses promos sur nos produits !</strong>
-                            <span class="dec-promo-text">Cires coiffantes, eaux de cologne & soins à prix réduits au salon (hors prestations).</span>
+                            <strong class="dec-promo-title">Promos sur nos produits</strong>
+                            <span class="dec-promo-text">Cires, parfums & soins à prix réduits en salon (hors coupes).</span>
                         </div>
-                        <span class="dec-promo-cta">Voir les produits <i data-feather="arrow-right"></i></span>
+                        <span class="dec-promo-cta">Voir <i data-feather="arrow-right"></i></span>
                     </a>
 
                     <!-- 🍾 Compte à rebours Nouvel An 2027 -->
                     <div class="xmas-countdown-box" id="xmas-countdown-box">
                         <div class="xmas-countdown-title">
-                            <span>🍾 Cap sur 2027</span>
-                            <span class="xmas-countdown-sub">• Prêt pour le Réveillon</span>
+                            <span>Cap sur 2027</span>
+                            <span class="xmas-countdown-sub">• Réveillon</span>
                         </div>
                         <div class="xmas-countdown-timer">
                             <div class="xmas-countdown-item">
@@ -937,26 +947,6 @@
                                 <span class="xmas-countdown-lbl">Sec</span>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="hero-panel-rates">
-                        <a href="#booking" class="hero-rate-row" data-service-jump="Coupe Homme (14€)">
-                            <span>Coupe Homme</span>
-                            <strong>14 €</strong>
-                        </a>
-                        <a href="#booking" class="hero-rate-row is-featured" data-service-jump="Coupe + Barbe (20€)">
-                            <span>Formule Complète <small>Best-Seller</small></span>
-                            <strong>20 €</strong>
-                        </a>
-                        <a href="#booking" class="hero-rate-row" data-service-jump="Taille & Barbe (10€)">
-                            <span>Taille de Barbe</span>
-                            <strong>10 €</strong>
-                        </a>
-                    </div>
-
-                    <div class="hero-panel-footer">
-                        <span><i data-feather="clock"></i> Mar–Sam 9h–19h • Dim 10h–14h</span>
-                        <a href="tel:0749153855" class="hero-panel-tel"><i data-feather="phone"></i> 07 49 15 38 55</a>
                     </div>
                 </aside>
             </div>
@@ -1048,9 +1038,9 @@
                         <h3 class="service-name">Formule Complète</h3>
                         <p class="service-desc">Coupe homme sur-mesure + Taille et entretien complet de la barbe.</p>
                         <div class="service-included-chips">
-                            <span>✂️ Coupe sur-mesure</span>
-                            <span>🪒 Contours & barbe</span>
-                            <span>💧 Soin hydratant</span>
+                            <span>Coupe sur-mesure</span>
+                            <span>Contours & barbe</span>
+                            <span>Soin hydratant</span>
                         </div>
                     </div>
                     <div class="service-footer">
@@ -1188,76 +1178,76 @@
             </div>
 
             <div class="products-track" id="products-track">
-                <article class="product-card reveal" data-product-img="images/aqa_wax_eclaire.jpg" data-product-alt="Cires capillaires AQA éclairées sur étagère noire">
+                <article class="product-card reveal" data-product-img="images/aqa_wax_eclaire.jpg" data-product-alt="Cires capillaires coiffantes éclairées sur étagère noire">
                     <div class="product-media">
-                        <img src="images/aqa_wax_eclaire.jpg" alt="Cires capillaires AQA éclairées sur étagère noire" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/aqa_wax_eclaire.jpg" alt="Cires capillaires coiffantes éclairées sur étagère noire" width="576" height="1024" loading="lazy" decoding="async">
                         <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">AQA</span>
+                        <span class="product-brand-pill">Coiffage</span>
                     </div>
                     <div class="product-info">
-                        <h3>Cires Capillaires AQA</h3>
+                        <h3>Cires Coiffantes</h3>
                         <p>Tenue longue durée, effet naturel ou structuré selon votre style.</p>
                         <span class="product-availability">Disponible au salon</span>
                     </div>
                 </article>
 
-                <article class="product-card reveal" data-product-img="images/immortal_eclaire.jpg" data-product-alt="Cologne Immortal NYC éclairés sur étagère">
+                <article class="product-card reveal" data-product-img="images/immortal_eclaire.jpg" data-product-alt="Eaux de cologne et soins après-rasage éclairés sur étagère">
                     <div class="product-media">
-                        <img src="images/immortal_eclaire.jpg" alt="Cologne Immortal NYC éclairés sur étagère" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/immortal_eclaire.jpg" alt="Eaux de cologne et soins après-rasage éclairés sur étagère" width="576" height="1024" loading="lazy" decoding="async">
                         <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">Immortal NYC</span>
+                        <span class="product-brand-pill">Après-Rasage</span>
                     </div>
                     <div class="product-info">
-                        <h3>Colognes Immortal NYC</h3>
-                        <p>Fraîcheur après-rasage et parfums signature haut de gamme.</p>
+                        <h3>Eaux de Cologne</h3>
+                        <p>Fraîcheur après-rasage et parfums élégants après chaque coupe.</p>
                         <span class="product-availability">Disponible au salon</span>
                     </div>
                 </article>
 
-                <article class="product-card reveal" data-product-img="images/produit_nishman_cologne.jpg" data-product-alt="Cologne Nish Man 06 Aqua d'asil et 10 Amber sur étagère noire éclairée">
+                <article class="product-card reveal" data-product-img="images/produit_nishman_cologne.jpg" data-product-alt="Parfums et lotions après-rasage sur étagère noire éclairée">
                     <div class="product-media">
-                        <img src="images/produit_nishman_cologne.jpg" alt="Cologne Nish Man 06 Aqua d'asil et 10 Amber sur étagère noire éclairée" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/produit_nishman_cologne.jpg" alt="Parfums et lotions après-rasage sur étagère noire éclairée" width="576" height="1024" loading="lazy" decoding="async">
                         <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">Nish Man</span>
+                        <span class="product-brand-pill">Fraîcheur</span>
                     </div>
                     <div class="product-info">
-                        <h3>Nish Man Aqua & Amber</h3>
-                        <p>Eaux de cologne apaisantes notes fraîches et ambrées.</p>
+                        <h3>Soins & Lotions Fraîcheur</h3>
+                        <p>Notes fraîches et ambrées pour apaiser et parfumer la peau.</p>
                         <span class="product-availability">Disponible au salon</span>
                     </div>
                 </article>
 
-                <article class="product-card reveal" data-product-img="images/produit_oud_cologne.jpg" data-product-alt="Cologne OUD Eau de Djum et Rebel sur étagère bois éclairée">
+                <article class="product-card reveal" data-product-img="images/produit_oud_cologne.jpg" data-product-alt="Parfums boisés pour barbe et peau sur étagère bois éclairée">
                     <div class="product-media">
-                        <img src="images/produit_oud_cologne.jpg" alt="Cologne OUD Eau de Djum et Rebel sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/produit_oud_cologne.jpg" alt="Parfums boisés pour barbe et peau sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
                         <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">OUD</span>
+                        <span class="product-brand-pill">Parfums</span>
                     </div>
                     <div class="product-info">
-                        <h3>Collection OUD</h3>
-                        <p>Notes boisées intenses Eau de Djum & Rebel pour barbe et peau.</p>
+                        <h3>Parfums Boisés</h3>
+                        <p>Notes boisées intenses pour entretenir barbe et peau au quotidien.</p>
                         <span class="product-availability">Disponible au salon</span>
                     </div>
                 </article>
 
-                <article class="product-card reveal" data-product-img="images/produit_etagere_bois1.jpg" data-product-alt="Produits Nish Man sur étagère bois éclairée">
+                <article class="product-card reveal" data-product-img="images/produit_etagere_bois1.jpg" data-product-alt="Gamme coiffante et soins capillaires sur étagère bois éclairée">
                     <div class="product-media">
-                        <img src="images/produit_etagere_bois1.jpg" alt="Produits Nish Man sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/produit_etagere_bois1.jpg" alt="Gamme coiffante et soins capillaires sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
                         <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">Nish Man</span>
+                        <span class="product-brand-pill">Texture</span>
                     </div>
                     <div class="product-info">
-                        <h3>Gamme Coiffante Nish Man</h3>
-                        <p>Cires mates, poudres volumisantes et soins quotidiens.</p>
+                        <h3>Gamme Coiffante</h3>
+                        <p>Cires mates, poudres volumisantes et soins capillaires quotidiens.</p>
                         <span class="product-availability">Disponible au salon</span>
                     </div>
                 </article>
 
-                <article class="product-card reveal" data-product-img="images/produit_etagere_bois2.jpg" data-product-alt="Cires et sprays Nish Man sur étagère bois avec éclairage ambiance">
+                <article class="product-card reveal" data-product-img="images/produit_etagere_bois2.jpg" data-product-alt="Cires et sprays coiffants sur étagère bois avec éclairage ambiance">
                     <div class="product-media">
-                        <img src="images/produit_etagere_bois2.jpg" alt="Cires et sprays Nish Man sur étagère bois avec éclairage ambiance" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/produit_etagere_bois2.jpg" alt="Cires et sprays coiffants sur étagère bois avec éclairage ambiance" width="576" height="1024" loading="lazy" decoding="async">
                         <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">Cires & Sprays</span>
+                        <span class="product-brand-pill">Finition</span>
                     </div>
                     <div class="product-info">
                         <h3>Cires, Sprays & Finitions</h3>
@@ -1294,52 +1284,52 @@
                 <div class="gallery-grid" id="gallery-grid">
                     <div class="gallery-item reveal" data-category="salon">
                         <img src="images/IMG_1006.jpg" alt="Salon de coiffure homme Barber c l'hair, vue d'ensemble" width="1600" height="1200" loading="lazy" decoding="async">
-                        <span class="gallery-caption">🪑 L'espace du salon</span>
+                        <span class="gallery-caption">L'espace du salon</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="salon">
                         <img src="images/salon_tonneau.jpg" alt="Tonneau Barber c l'hair avec olivier, terrarium et déco" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">🪑 Tonneau & déco</span>
+                        <span class="gallery-caption">Tonneau & déco</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="salon">
                         <img src="images/salon_coin_attente.jpg" alt="Coin attente du salon avec canapé cuir, étagère bois et décoration automnale" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">🪑 Coin attente cuir</span>
+                        <span class="gallery-caption">Coin attente cuir</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="salon">
                         <img src="images/salon_etagere_radio.jpg" alt="Étagère bois du salon avec radio vintage, sablier et globe terrestre" width="900" height="1600" loading="lazy" decoding="async">
-                        <span class="gallery-caption">🪑 Étagère vintage</span>
+                        <span class="gallery-caption">Étagère vintage</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/aqa_wax_eclaire.jpg" alt="Cires capillaires AQA éclairées sur étagère noire" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">🧴 Cires AQA</span>
+                        <img src="images/aqa_wax_eclaire.jpg" alt="Cires capillaires coiffantes éclairées sur étagère noire" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">Cires coiffantes</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/immortal_eclaire.jpg" alt="Cologne Immortal NYC éclairés sur étagère" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">🧴 Immortal NYC</span>
+                        <img src="images/immortal_eclaire.jpg" alt="Eaux de cologne après-rasage éclairées sur étagère" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">Eaux de cologne</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_nishman_cologne.jpg" alt="Cologne Nish Man 06 Aqua d'asil et 10 Amber sur étagère noire éclairée" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">🧴 Nish Man Cologne</span>
+                        <img src="images/produit_nishman_cologne.jpg" alt="Parfums et lotions après-rasage sur étagère noire éclairée" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">Soins & lotions</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_etagere_bois1.jpg" alt="Produits Nish Man sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">🧴 Gamme Nish Man</span>
+                        <img src="images/produit_etagere_bois1.jpg" alt="Gamme coiffante sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">Gamme coiffante</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_etagere_bois2.jpg" alt="Cires et sprays Nish Man sur étagère bois avec éclairage ambiance" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">🧴 Cires & Sprays</span>
+                        <img src="images/produit_etagere_bois2.jpg" alt="Cires et sprays coiffants sur étagère bois avec éclairage ambiance" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">Cires & sprays</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_oud_cologne.jpg" alt="Cologne OUD Eau de Djum et Rebel sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">🧴 Collection OUD</span>
+                        <img src="images/produit_oud_cologne.jpg" alt="Parfums boisés sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">Parfums boisés</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                 </div>
@@ -2089,7 +2079,7 @@
     <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
 
     <!-- Scripts -->
-    <script src="script.js?v=2.58"></script>
+    <script src="script.js?v=2.59"></script>
     <script src="fx.js?v=1.5" defer></script>
     <script>
         if (window.feather) feather.replace();

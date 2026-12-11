@@ -398,9 +398,18 @@ function isSlotTaken(time, bookedMap, barberChoice) {
     return busy.has(barberChoice);
 }
 
-// Boutons de choix du coiffeur
+// Boutons de choix du coiffeur (masqué automatiquement s'il n'y a qu'un seul coiffeur)
 function renderBarberOptions() {
     const container = document.getElementById('barber-options');
+    const picker = container ? container.closest('.barber-picker') : null;
+    if (picker) {
+        const single = BARBERS.length <= 1;
+        picker.hidden = single;
+        const daysTitle = document.querySelector('.calendar-days-wrapper .cal-section-subtitle');
+        const slotsTitle = document.querySelector('.time-slots .cal-section-subtitle');
+        if (daysTitle) daysTitle.innerHTML = `<span class="cal-step-num">${single ? '02' : '03'}</span> Choisissez un jour`;
+        if (slotsTitle) slotsTitle.innerHTML = `<span class="cal-step-num">${single ? '03' : '04'}</span> Choisissez un créneau horaire`;
+    }
     if (!container) return;
     container.innerHTML = '';
 

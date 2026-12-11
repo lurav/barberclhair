@@ -5918,6 +5918,20 @@ h3, h4, .service-name, .local-seo-title, .contact-item h3, .product-info h3 {
     border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
+/* Minimalisme 2026 : cartes secondaires épurées sans icônes redondantes */
+.services-bento .service-card:not(.service-card--hero) .service-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+}
+.services-bento .service-card:not(.service-card--hero) .service-icon svg {
+    width: 17px;
+    height: 17px;
+}
+.barber-picker[hidden] {
+    display: none;
+}
+
 /* ============================================================
    🖨️ IMPRESSION PROPRE DU PLANNING DU SALON
    ============================================================ */
