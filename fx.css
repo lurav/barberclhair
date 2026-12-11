@@ -171,10 +171,11 @@
 }
 .service-meta svg { width: 12px; height: 12px; }
 @media (hover: hover) and (pointer: fine) {
-    .service-card:hover {
+    .service-card:hover,
+    .product-card:hover {
         background:
             radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.13), transparent 55%),
-            rgba(255, 255, 255, 0.045);
+            rgba(22, 22, 28, 0.88);
     }
 }
 .service-card.selected {

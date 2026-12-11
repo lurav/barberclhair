@@ -3956,7 +3956,8 @@ img {
    ========================================================================== */
 .dec-promo-off .dec-promo-hero,
 .dec-promo-off .dec-promo-services,
-.dec-promo-off .dec-promo-booking-note {
+.dec-promo-off .dec-promo-booking-note,
+.dec-promo-off .dec-promo-only {
     display: none !important;
 }
 
@@ -5544,6 +5545,377 @@ html { scrollbar-width: thin; scrollbar-color: rgba(212,175,55,0.5) #0a0a0a; }
         width: 100%;
         justify-content: center;
     }
+}
+
+/* ============================================================
+   💎 DIRECTION ARTISTIQUE 2026 : TYPOGRAPHIE ÉDITORIALE, BOUTIQUE PRODUITS & OBSIDIENNE
+   ============================================================ */
+body {
+    background-color: #050507;
+    background-image:
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(212, 175, 55, 0.06), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 85% 30%, rgba(212, 175, 55, 0.04), transparent 60%);
+}
+section[id] {
+    scroll-margin-top: calc(92px + env(safe-area-inset-top, 0px));
+}
+
+/* Typographie moderne : Playfair éditorial pour les grands titres, géométrique sans-serif pour les cartes */
+h1, h2 {
+    text-transform: none;
+    letter-spacing: -0.025em;
+}
+.hero-title span {
+    font-style: italic;
+    font-weight: 700;
+}
+h3, h4, .service-name, .local-seo-title, .contact-item h3, .product-info h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    text-transform: none;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+}
+.section-header .section-title {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Cartes obsidienne haute définition */
+.service-card,
+.hero-panel,
+.booking-container,
+.faq-help-card,
+.contact-item,
+.local-seo-card,
+.testimonial-card,
+.product-card,
+.app-card {
+    background: linear-gradient(165deg, rgba(22, 22, 27, 0.78), rgba(10, 10, 14, 0.88));
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.service-card.featured {
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.11), rgba(14, 14, 18, 0.92));
+    border-color: rgba(212, 175, 55, 0.42);
+}
+
+/* ── Boutique Produits & Promos Décembre ── */
+.products-showcase {
+    position: relative;
+}
+.products-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+.products-header-copy {
+    max-width: 560px;
+}
+.products-header-copy .section-title {
+    text-align: left;
+    margin-bottom: 0.5rem;
+}
+.products-subtitle {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+.products-header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.products-dec-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem 1rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(20, 18, 12, 0.9));
+    border: 1px solid rgba(245, 208, 97, 0.45);
+    max-width: 440px;
+}
+.products-dec-pill {
+    flex-shrink: 0;
+    padding: 0.3rem 0.72rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f5d061, #d4af37);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.products-dec-banner strong {
+    display: block;
+    font-size: 0.84rem;
+    color: #fff3b8;
+    line-height: 1.25;
+}
+.products-dec-banner span {
+    display: block;
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.35;
+}
+.products-nav-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.products-nav-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+.products-nav-btn:hover:not(:disabled) {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: #000;
+    transform: translateY(-1px);
+}
+.products-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+.products-track {
+    display: flex;
+    gap: 1.15rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0.25rem;
+    padding: 0.25rem 0.15rem 1rem;
+    scrollbar-width: none;
+}
+.products-track::-webkit-scrollbar {
+    display: none;
+}
+.product-card {
+    flex: 0 0 clamp(255px, 28vw, 310px);
+    scroll-snap-align: start;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s var(--ease-soft, ease), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 175, 55, 0.48);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 32px rgba(212, 175, 55, 0.14);
+}
+.product-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #0b0b0f;
+}
+.product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s var(--ease-soft, ease), filter 0.4s ease;
+}
+.product-card:hover .product-media img {
+    transform: scale(1.06);
+    filter: contrast(1.06) saturate(1.08);
+}
+.product-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 10, 14, 0.85) 0%, transparent 45%);
+    pointer-events: none;
+}
+.product-promo-tag {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.8rem;
+    z-index: 2;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f5d061, #d4af37);
+    color: #000;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.product-brand-pill {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.85rem;
+    z-index: 2;
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+    background: rgba(8, 8, 12, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-gold-light);
+    letter-spacing: 0.04em;
+}
+.product-info {
+    padding: 1.15rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+}
+.product-info h3 {
+    font-size: 1.05rem;
+    color: #fff;
+    margin: 0;
+}
+.product-info p {
+    font-size: 0.84rem;
+    color: var(--text-light);
+    line-height: 1.5;
+    margin: 0;
+    flex: 1;
+}
+.product-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-gold-light);
+    margin-top: 0.35rem;
+}
+.product-availability::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+}
+@media screen and (max-width: 768px) {
+    .products-header-copy .section-title {
+        text-align: center;
+    }
+    .products-header {
+        justify-content: center;
+        text-align: center;
+    }
+    .products-header-right {
+        justify-content: center;
+    }
+    .products-dec-banner {
+        text-align: left;
+    }
+    .product-card {
+        flex: 0 0 76vw;
+        max-width: 290px;
+    }
+}
+
+/* ── Avis Clients Modernisés avec Avatars ── */
+.testimonial-card {
+    text-align: left;
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.testimonial-card::before {
+    display: none;
+}
+.testimonial-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.testimonial-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--accent-gold-light);
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+}
+.testimonial-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+.testimonial-author {
+    font-size: 0.86rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.testimonial-source {
+    font-size: 0.7rem;
+    color: var(--text-light);
+}
+.testimonial-top .testimonial-stars {
+    margin: 0;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+.testimonial-card .testimonial-text {
+    margin-bottom: 0;
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+/* ── Stepper Réservation Moderne ── */
+.cal-section-subtitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+.cal-step-num {
+    display: inline-grid;
+    place-items: center;
+    padding: 0.14rem 0.48rem;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    color: var(--accent-gold-light);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+.booking-container {
+    padding: clamp(1.1rem, 2.5vw, 2rem);
+    border-radius: 26px;
+}
+.calendar-widget {
+    border-radius: 20px;
+    background: rgba(8, 8, 12, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 /* ============================================================

@@ -217,6 +217,47 @@ if (lightbox && lightboxImg && galleryItems.length > 0) {
     };
 
     galleryItems.forEach((item) => item.addEventListener('click', () => open(item)));
+
+    // Boutique Produits : défilement horizontal + zoom Lightbox sur les produits
+    const productsTrack = document.getElementById('products-track');
+    const prodPrevBtn = document.getElementById('prod-prev');
+    const prodNextBtn = document.getElementById('prod-next');
+    const productCards = document.querySelectorAll('.product-card[data-product-img]');
+
+    if (productsTrack && prodPrevBtn && prodNextBtn) {
+        const updateProdNav = () => {
+            const maxScroll = productsTrack.scrollWidth - productsTrack.clientWidth - 4;
+            prodPrevBtn.disabled = productsTrack.scrollLeft <= 4;
+            prodNextBtn.disabled = productsTrack.scrollLeft >= maxScroll;
+        };
+        const scrollStep = () => Math.min(340, productsTrack.clientWidth * 0.85);
+        prodPrevBtn.addEventListener('click', () => productsTrack.scrollBy({ left: -scrollStep(), behavior: 'smooth' }));
+        prodNextBtn.addEventListener('click', () => productsTrack.scrollBy({ left: scrollStep(), behavior: 'smooth' }));
+        productsTrack.addEventListener('scroll', updateProdNav, { passive: true });
+        window.addEventListener('resize', updateProdNav, { passive: true });
+        updateProdNav();
+    }
+
+    if (productCards.length > 0) {
+        const productImgs = [...productCards].map(card => ({
+            src: card.getAttribute('data-product-img'),
+            alt: card.getAttribute('data-product-alt') || ''
+        }));
+        productCards.forEach((card, idx) => {
+            card.addEventListener('click', () => {
+                activeImgs = productImgs.map(p => ({ src: p.src, currentSrc: p.src, alt: p.alt }));
+                show(idx);
+                lightbox.style.display = 'flex';
+                lightbox.style.alignItems = 'center';
+                lightbox.style.justifyContent = 'center';
+                lightbox.style.paddingTop = '0';
+                requestAnimationFrame(() => lightbox.classList.add('lb-open'));
+                document.body.style.overflow = 'hidden';
+                isOpen = true;
+                history.pushState({ lightbox: true }, '');
+            });
+        });
+    }
     prevBtn.addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
     nextBtn.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
     // Clic n'importe où (fond, photo, croix) = fermer

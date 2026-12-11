@@ -8,7 +8,7 @@
 
     // Onde tactile au clic sur les boutons, créneaux et filtres
     document.addEventListener('pointerdown', (e) => {
-        const btn = e.target.closest('.btn, .slot-btn:not(:disabled), .service-quick-pill, .gallery-filter-btn');
+        const btn = e.target.closest('.btn, .slot-btn:not(:disabled), .service-quick-pill, .gallery-filter-btn, .products-nav-btn');
         if (!btn || reduced) return;
         const r = btn.getBoundingClientRect(), s = Math.max(r.width, r.height);
         const rip = document.createElement('span');
@@ -119,8 +119,8 @@
         });
     }
 
-    // Spot lumineux subtil sur les cartes de prestations (sans inclinaison brusque)
-    document.querySelectorAll('.service-card').forEach(card => {
+    // Spot lumineux subtil sur les cartes de prestations & produits (sans inclinaison brusque)
+    document.querySelectorAll('.service-card, .product-card').forEach(card => {
         card.addEventListener('pointermove', (e) => {
             const r = card.getBoundingClientRect();
             const x = ((e.clientX - r.left) / r.width) * 100;
