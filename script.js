@@ -218,45 +218,10 @@ if (lightbox && lightboxImg && galleryItems.length > 0) {
 
     galleryItems.forEach((item) => item.addEventListener('click', () => open(item)));
 
-    // Boutique Produits : défilement horizontal + zoom Lightbox sur les produits
+    // Boutique Produits : défilement horizontal + zoom Lightbox
     const productsTrack = document.getElementById('products-track');
-    const prodPrevBtn = document.getElementById('prod-prev');
-    const prodNextBtn = document.getElementById('prod-next');
-    const productCards = document.querySelectorAll('.product-card[data-product-img]');
-
-    if (productsTrack && prodPrevBtn && prodNextBtn) {
-        const updateProdNav = () => {
-            const maxScroll = productsTrack.scrollWidth - productsTrack.clientWidth - 4;
-            prodPrevBtn.disabled = productsTrack.scrollLeft <= 4;
-            prodNextBtn.disabled = productsTrack.scrollLeft >= maxScroll;
-        };
-        const scrollStep = () => Math.min(340, productsTrack.clientWidth * 0.85);
-        prodPrevBtn.addEventListener('click', () => productsTrack.scrollBy({ left: -scrollStep(), behavior: 'smooth' }));
-        prodNextBtn.addEventListener('click', () => productsTrack.scrollBy({ left: scrollStep(), behavior: 'smooth' }));
-        productsTrack.addEventListener('scroll', updateProdNav, { passive: true });
-        window.addEventListener('resize', updateProdNav, { passive: true });
-        updateProdNav();
-    }
-
-    if (productCards.length > 0) {
-        const productImgs = [...productCards].map(card => ({
-            src: card.getAttribute('data-product-img'),
-            alt: card.getAttribute('data-product-alt') || ''
-        }));
-        productCards.forEach((card, idx) => {
-            card.addEventListener('click', () => {
-                activeImgs = productImgs.map(p => ({ src: p.src, currentSrc: p.src, alt: p.alt }));
-                show(idx);
-                lightbox.style.display = 'flex';
-                lightbox.style.alignItems = 'center';
-                lightbox.style.justifyContent = 'center';
-                lightbox.style.paddingTop = '0';
-                requestAnimationFrame(() => lightbox.classList.add('lb-open'));
-                document.body.style.overflow = 'hidden';
-                isOpen = true;
-                history.pushState({ lightbox: true }, '');
-            });
-        });
+    if (productsTrack) {
+        // Section supprimée : aucun gestionnaire requis
     }
     prevBtn.addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
     nextBtn.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
@@ -596,6 +561,15 @@ function renderCalendarDays() {
         }
     }
 
+    const selectCalendarDate = (date, iso) => {
+        selectedDate = new Date(date);
+        daysContainer.querySelectorAll('.cal-col').forEach(c => {
+            const dBtn = c.querySelector('.cal-date');
+            if (dBtn) dBtn.classList.toggle('active', c.dataset.iso === iso);
+        });
+        loadSlotsForSelectedDate();
+    };
+
     displayedDates.forEach(date => {
         const dayOfWeek = date.getDay();
         const isPast = date < today;
@@ -610,6 +584,7 @@ function renderCalendarDays() {
 
         const col = document.createElement('div');
         col.className = 'cal-col';
+        col.dataset.iso = iso;
 
         const dayName = document.createElement('span');
         dayName.className = 'cal-day-name';
@@ -644,9 +619,7 @@ function renderCalendarDays() {
             col.style.cursor = 'pointer';
             col.addEventListener('click', (e) => {
                 e.preventDefault();
-                selectedDate = new Date(date);
-                renderCalendarDays();
-                loadSlotsForSelectedDate();
+                selectCalendarDate(date, iso);
             });
             col.appendChild(dayName);
             col.appendChild(dateBtn);
@@ -657,9 +630,7 @@ function renderCalendarDays() {
             col.style.cursor = 'pointer';
             col.addEventListener('click', (e) => {
                 e.preventDefault();
-                selectedDate = new Date(date);
-                renderCalendarDays();
-                loadSlotsForSelectedDate();
+                selectCalendarDate(date, iso);
             });
         }
 
@@ -2659,6 +2630,9 @@ async function purgeOldBookings(days = 7) {
 
 // Écouteur temps réel salon pour synchronisation instantanée permanente de toute réservation
 let unsubscribeAdminBookingsSync = null;
+const adminDayBookingsCache = new Map();
+let lastAdminBgSyncAt = 0;
+let adminPlanningSeq = 0;
 
 function startAdminRealtimeSync() {
     if (!db || !authUser || !authUser.email || unsubscribeAdminBookingsSync) return;
@@ -2666,9 +2640,27 @@ function startAdminRealtimeSync() {
         const todayIso = formatDateISO(new Date());
         unsubscribeAdminBookingsSync = db.collection('bookings')
             .where('date', '>=', todayIso)
-            .onSnapshot(() => {
-                // Dès qu'une réservation est ajoutée, modifiée ou supprimée, synchronisation immédiate vers /slots
-                reconcileAllSlotsWithBookings();
+            .onSnapshot((snap) => {
+                // Met à jour le cache par jour instantanément sans bloquer l'interface
+                const grouped = new Map();
+                snap.forEach(doc => {
+                    const data = doc.data();
+                    if (!data || !data.date) return;
+                    if (!grouped.has(data.date)) grouped.set(data.date, []);
+                    grouped.get(data.date).push({ id: doc.id, ...data, barberId: bookingBarberId(data) });
+                });
+                grouped.forEach((list, dateIso) => adminDayBookingsCache.set(dateIso, list));
+                if (adminModal && adminModal.classList.contains('show')) {
+                    const selectedIso = formatDateISO(selectedDate);
+                    if (grouped.has(selectedIso)) {
+                        renderAdminPlanningView(grouped.get(selectedIso), selectedIso);
+                    }
+                }
+                const now = Date.now();
+                if (now - lastAdminBgSyncAt > 45000) {
+                    lastAdminBgSyncAt = now;
+                    reconcileAllSlotsWithBookings();
+                }
             }, (err) => {
                 console.warn('[Realtime Sync] Erreur écouteur bookings :', err);
             });
@@ -2850,17 +2842,28 @@ async function showAdminPlanning() {
     if (adminAuthBox) adminAuthBox.style.display = 'none';
     if (adminContentBox) adminContentBox.style.display = 'block';
 
-    // Purge automatique silencieuse des créneaux et réservations de plus de 7 jours
-    purgeOldBookings(7);
-    reconcileAllSlotsWithBookings();
-
     const selectedIso = formatDateISO(selectedDate);
     if (adminFilterDate) {
         adminFilterDate.textContent = formatDateFull(selectedDate);
     }
-
     if (!adminBookingsList) return;
-    adminBookingsList.innerHTML = '<div style="text-align: center; color: var(--text-light); padding: 1.5rem;">Chargement des rendez-vous...</div>';
+
+    const reqSeq = ++adminPlanningSeq;
+
+    // Affichage instantané en 0 ms si la journée est déjà en cache
+    if (adminDayBookingsCache.has(selectedIso)) {
+        renderAdminPlanningView(adminDayBookingsCache.get(selectedIso), selectedIso);
+    } else {
+        adminBookingsList.innerHTML = '<div style="text-align: center; color: var(--text-light); padding: 1.5rem;">Chargement des rendez-vous...</div>';
+    }
+
+    // Nettoyage / synchro en arrière-plan (throttlée, sans jamais bloquer l'affichage)
+    const now = Date.now();
+    if (now - lastAdminBgSyncAt > 45000) {
+        lastAdminBgSyncAt = now;
+        purgeOldBookings(7);
+        reconcileAllSlotsWithBookings();
+    }
 
     if (db) {
         try {
@@ -2868,125 +2871,38 @@ async function showAdminPlanning() {
                 .where('date', '==', selectedIso)
                 .get();
 
+            if (reqSeq !== adminPlanningSeq) return; // L'utilisateur a déjà changé de jour
+
             const allBookings = [];
             snap.forEach(doc => {
                 const data = doc.data();
                 allBookings.push({ id: doc.id, ...data, barberId: bookingBarberId(data) });
             });
-
-            // Auto-sync des réservations vers les slots publics anonymes
-            if (allBookings.length > 0) {
-                const batch = db.batch();
-                let hasBatch = false;
-                for (const b of allBookings) {
-                    if (b.date && b.time) {
-                        const rawTime = String(b.time || '').trim().replace('h', ':');
-                        const timeParts = rawTime.split(':');
-                        const stdHour = (timeParts[0] || '').padStart(2, '0');
-                        const stdMin = (timeParts[1] || '00').padStart(2, '0');
-                        const stdTime = `${stdHour}${stdMin}`;
-                        const formattedTime = `${stdHour}:${stdMin}`;
-                        const barberId = b.barberId || 'isma';
-                        const stdSlotId = `${b.date}_${stdTime}_${barberId}`;
-                        const slotRef = db.collection('slots').doc(stdSlotId);
-                        batch.set(slotRef, {
-                            date: b.date,
-                            time: formattedTime,
-                            barber: barberId
-                        }, { merge: true });
-                        hasBatch = true;
-                        if (b.id && b.id !== stdSlotId && b.id.match(/^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}_.*$/)) {
-                            batch.set(db.collection('slots').doc(b.id), {
-                                date: b.date,
-                                time: formattedTime,
-                                barber: barberId
-                            }, { merge: true });
-                        }
-                    }
-                    if (b.clientPhone && b.date && b.time && !isBookingPast(b.date, b.time)) {
-                        const pNorm = normalizePhone(b.clientPhone);
-                        if (pNorm) {
-                            const pHash = (await sha256Hex(pNorm)).slice(0, 32);
-                            const rawTime = String(b.time || '').trim().replace('h', ':');
-                            const timeParts = rawTime.split(':');
-                            const stdHour = (timeParts[0] || '').padStart(2, '0');
-                            const stdMin = (timeParts[1] || '00').padStart(2, '0');
-                            const stdTime = `${stdHour}${stdMin}`;
-                            const pDocId = `${b.date}_${stdTime}_phone_${pHash}`;
-                            const pBarberMeta = 'phone_' + pHash + '|' + (b.barberId || 'isma') + '|' + encodeURIComponent(b.service || 'Coupe');
-                            batch.set(db.collection('slots').doc(pDocId), {
-                                date: b.date,
-                                time: `${stdHour}:${stdMin}`,
-                                barber: pBarberMeta
-                            }, { merge: true });
-                            hasBatch = true;
-                        }
-                    }
-                }
-                if (hasBatch) {
-                    try {
-                        await batch.commit();
-                    } catch (e) {
-                        console.warn('Sync batch slots :', e);
-                    }
-                }
+            adminDayBookingsCache.set(selectedIso, allBookings);
+            renderAdminPlanningView(allBookings, selectedIso);
+        } catch (e) {
+            if (reqSeq !== adminPlanningSeq) return;
+            console.error("Erreur de chargement des réservations:", e);
+            const local = getLocalBookings(selectedIso);
+            if (local && local.size > 0) {
+                renderAdminLocalBookings(local);
+            } else {
+                adminBookingsList.innerHTML = `<div style="color: #ff6b6b; padding: 1rem;">Erreur de chargement en ligne : ${escapeHtml(e.message)}</div>`;
             }
+        }
+    } else {
+        const local = getLocalBookings(selectedIso);
+        if (local && local.size > 0) {
+            renderAdminLocalBookings(local);
+        } else {
+            adminBookingsList.innerHTML = '<div style="color: var(--text-light); padding: 1rem;">Aucun rendez-vous local pour cette date.</div>';
+        }
+    }
+}
 
-            // Nettoyage immédiat des créneaux fantômes pour la journée sélectionnée
-            try {
-                const daySlotsSnap = await db.collection('slots')
-                    .where('date', '==', selectedIso)
-                    .get();
-
-                const validBookingIds = new Set(allBookings.map(b => b.id));
-                const validDateTimeBarbers = new Set();
-                const validPhoneSlotIds = new Set();
-                for (const b of allBookings) {
-                    validDateTimeBarbers.add(`${b.date}_${(b.time || '').replace(':', '')}_${b.barberId || 'isma'}`);
-                    validDateTimeBarbers.add(`${b.date}_${b.time}_${b.barberId || 'isma'}`);
-                    if (b.clientPhone && b.date && b.time) {
-                        const pNorm = normalizePhone(b.clientPhone);
-                        if (pNorm) {
-                            const pHash = (await sha256Hex(pNorm)).slice(0, 32);
-                            validPhoneSlotIds.add(`${b.date}_${b.time.replace(':', '')}_phone_${pHash}`);
-                        }
-                    }
-                }
-
-                let deleteBatch = db.batch();
-                let hasDeletes = false;
-                daySlotsSnap.forEach(doc => {
-                    const sId = doc.id;
-                    if (sId.includes('_phone_')) {
-                        if (sId.includes('test') || !validPhoneSlotIds.has(sId)) {
-                            deleteBatch.delete(doc.ref);
-                            hasDeletes = true;
-                        }
-                    } else {
-                        if (!validBookingIds.has(sId) && !validDateTimeBarbers.has(sId)) {
-                            deleteBatch.delete(doc.ref);
-                            hasDeletes = true;
-                        }
-                    }
-                });
-                if (hasDeletes) {
-                    await deleteBatch.commit();
-                    console.log(`[Sync] Créneaux fantômes nettoyés pour le ${selectedIso}`);
-                    if (bookingsCache.has(selectedIso)) {
-                        const dMap = bookingsCache.get(selectedIso);
-                        if (dMap) {
-                            dMap.clear();
-                            allBookings.forEach(ab => {
-                                addToBookedMap(dMap, ab.time, ab.barberId);
-                            });
-                        }
-                    }
-                    renderCalendarDays();
-                    renderSlots(bookingsCache.get(selectedIso) || new Map());
-                }
-            } catch (syncErr) {
-                console.warn('Erreur nettoyage slots fantômes du jour :', syncErr);
-            }
+function renderAdminPlanningView(allBookings, selectedIso) {
+    if (!adminBookingsList) return;
+    adminBookingsList.innerHTML = '';
 
             const counts = {};
             allBookings.forEach(b => { counts[b.barberId] = (counts[b.barberId] || 0) + 1; });
@@ -3320,6 +3236,12 @@ async function showAdminPlanning() {
                             }
 
                             // 3. Libération immédiate des caches en mémoire pour rendre le créneau disponible en 0 ms
+                            if (adminDayBookingsCache.has(b.date)) {
+                                adminDayBookingsCache.set(
+                                    b.date,
+                                    adminDayBookingsCache.get(b.date).filter(x => x.id !== b.id)
+                                );
+                            }
                             if (bookingsCache.has(b.date)) {
                                 const dMap = bookingsCache.get(b.date);
                                 if (dMap) {
@@ -3365,23 +3287,6 @@ async function showAdminPlanning() {
                 adminBookingsList.appendChild(item);
             });
             if (window.feather) feather.replace();
-        } catch (e) {
-            console.error("Erreur de chargement des réservations:", e);
-            const local = getLocalBookings(selectedIso);
-            if (local && local.size > 0) {
-                renderAdminLocalBookings(local);
-            } else {
-                adminBookingsList.innerHTML = `<div style="color: #ff6b6b; padding: 1rem;">Erreur de chargement en ligne : ${escapeHtml(e.message)}</div>`;
-            }
-        }
-    } else {
-        const local = getLocalBookings(selectedIso);
-        if (local && local.size > 0) {
-            renderAdminLocalBookings(local);
-        } else {
-            adminBookingsList.innerHTML = '<div style="color: var(--text-light); padding: 1rem;">Aucun rendez-vous local pour cette date.</div>';
-        }
-    }
 }
 
 function renderAdminLocalBookings(localMap) {

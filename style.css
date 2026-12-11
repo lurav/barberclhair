@@ -5985,6 +5985,44 @@ h3, h4, .service-name, .local-seo-title, .contact-item h3, .product-info h3 {
     }
 }
 
+/* ── Fluidité tactile mobile : modales, calendrier, admin ── */
+.booking-modal {
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+.booking-modal-card {
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+}
+.cal-col:not(.disabled):active .cal-date,
+.slot-btn:not(:disabled):active,
+.admin-date-btn:active,
+.admin-cancel-btn:active,
+.admin-action-btn:active,
+.service-quick-pill:active,
+.btn-lookup-toggle:active {
+    transform: scale(0.95);
+    transition-duration: 0.06s;
+}
+@media screen and (max-width: 768px) {
+    .admin-date-btn {
+        width: 42px;
+        height: 42px;
+    }
+    .booking-modal-close {
+        width: 44px;
+        height: 44px;
+        top: 0.85rem;
+        right: 0.85rem;
+    }
+    .cal-date {
+        min-height: 40px;
+    }
+    .slot-btn {
+        min-height: 44px;
+    }
+}
+
 /* ============================================================
    🖨️ IMPRESSION PROPRE DU PLANNING DU SALON
    ============================================================ */

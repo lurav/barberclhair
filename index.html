@@ -46,8 +46,8 @@
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css?v=2.55">
-    <link rel="stylesheet" href="fx.css?v=1.7">
+    <link rel="stylesheet" href="style.css?v=2.56">
+    <link rel="stylesheet" href="fx.css?v=1.8">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
     <style id="hw-style">
@@ -823,11 +823,11 @@
             <div class="nav-menu" id="nav-menu">
                 <ul class="nav-list">
                     <li><a href="#home" class="nav-link">Accueil</a></li>
-                    <li><a href="#services" class="nav-link">Services</a></li>
-                    <li><a href="#produits" class="nav-link">Produits</a></li>
+                    <li><a href="#services" class="nav-link">Tarifs</a></li>
+                    <li><a href="#booking" class="nav-link">Calendrier</a></li>
                     <li><a href="#gallery" class="nav-link">Galerie</a></li>
-                    <li data-hide-standalone><a href="#app" class="nav-link">Appli</a></li>
                     <li><a href="#contact" class="nav-link">Nous Trouver</a></li>
+                    <li data-hide-standalone><a href="#app" class="nav-link">Appli</a></li>
                     <li><a href="#booking" class="nav-link btn-primary nav-menu-cta">Prendre RDV</a></li>
                 </ul>
 
@@ -910,12 +910,12 @@
                         </a>
                     </div>
 
-                    <!-- 🎁 Annonce Grosses Promos de Décembre (Produits uniquement) -->
-                    <a href="#produits" class="dec-promo-hero" aria-label="Grosses promotions sur les produits tout le mois de décembre - Découvrir les produits">
-                        <div class="dec-promo-pill">Offre Produits • Décembre</div>
+                    <!-- 🎁 Annonce Grosses Promos de Décembre -->
+                    <a href="#gallery" class="dec-promo-hero" aria-label="Offres spéciales tout le mois de décembre au salon">
+                        <div class="dec-promo-pill">Offre Décembre</div>
                         <div class="dec-promo-body">
-                            <strong class="dec-promo-title">Promos sur nos produits</strong>
-                            <span class="dec-promo-text">Cires, parfums & soins à prix réduits en salon (hors coupes).</span>
+                            <strong class="dec-promo-title">Promos tout le mois de décembre</strong>
+                            <span class="dec-promo-text">À découvrir directement au salon (hors coupes).</span>
                         </div>
                         <span class="dec-promo-cta">Voir <i data-feather="arrow-right"></i></span>
                     </a>
@@ -962,59 +962,18 @@
                 <span class="ticker-item"><span class="ticker-dot"></span>Dégradés Américains & Finitions</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>★ 4.8/5 Avis Vérifiés Google</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Taille de Barbe & Soin Hydratant</span>
-                <span class="ticker-item ticker-promo"><span class="ticker-dot"></span>Promos Décembre sur nos Produits en Salon</span>
+                <span class="ticker-item ticker-promo"><span class="ticker-dot"></span>Offres de Décembre en Salon (Hors Coupes)</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Réservation Instantanée en 30s</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Aulnoye-Aymeries • Parking Gratuit</span>
                 <!-- Duplicate for seamless loop -->
                 <span class="ticker-item"><span class="ticker-dot"></span>Dégradés Américains & Finitions</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>★ 4.8/5 Avis Vérifiés Google</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Taille de Barbe & Soin Hydratant</span>
-                <span class="ticker-item ticker-promo"><span class="ticker-dot"></span>Promos Décembre sur nos Produits en Salon</span>
+                <span class="ticker-item ticker-promo"><span class="ticker-dot"></span>Offres de Décembre en Salon (Hors Coupes)</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Réservation Instantanée en 30s</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Aulnoye-Aymeries • Parking Gratuit</span>
             </div>
         </div>
-
-        <!-- 📲 Notre appli -->
-        <section class="app-section section container" id="app" data-hide-standalone>
-            <div class="app-card reveal">
-                <div class="app-intro">
-                    <img src="icons/icon-192.png" alt="Icône de l'appli Barber c l'hair" class="app-intro-icon" width="84" height="84" loading="lazy">
-                    <span class="app-tag">Gratuit • Sans App Store</span>
-                    <h2 class="section-title">Notre Appli</h2>
-                    <div class="section-line"></div>
-                    <p class="app-lead">Ajoutez Barber c l'hair sur votre écran d'accueil et réservez en 1 clic.</p>
-                    <ul class="app-perks">
-                        <li>⚡ Ouverture instantanée</li>
-                        <li>📅 Réservation en 1 clic</li>
-                        <li>📴 Tarifs & horaires même sans réseau</li>
-                        <li>🔒 Aucune inscription, 0 Mo de stockage</li>
-                    </ul>
-                    <button type="button" class="btn btn-accent app-install-direct" id="app-install-direct" hidden>📲 Installer maintenant</button>
-                </div>
-
-                <div class="app-tuto">
-                    <div class="app-tabs" role="tablist" aria-label="Choisissez votre téléphone">
-                        <button type="button" class="app-tab" role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="true">📱 iPhone</button>
-                        <button type="button" class="app-tab" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false">🤖 Android</button>
-                    </div>
-
-                    <ol class="app-steps" role="tabpanel" id="panel-ios" aria-labelledby="tab-ios">
-                        <li><b>1</b><div><strong>Ouvrez le site dans Safari</strong><span>L'application boussole bleue 🧭 (pas Chrome ni Instagram).</span></div></li>
-                        <li><b>2</b><div><strong>Appuyez sur Partager <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></strong><span>Le carré avec une flèche, en bas de l'écran. Pas visible ? Touchez <strong>•••</strong> puis <strong>Partager</strong>.</span></div></li>
-                        <li><b>3</b><div><strong>« Sur l'écran d'accueil » ➕</strong><span>Faites défiler la liste vers le bas pour le trouver.</span></div></li>
-                        <li><b>4</b><div><strong>Touchez « Ajouter »</strong><span>En haut à droite. Le logo <strong>Barber c l'hair</strong> apparaît sur votre écran 🎉</span></div></li>
-                    </ol>
-
-                    <ol class="app-steps" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
-                        <li><b>1</b><div><strong>Ouvrez le site dans Chrome</strong><span>L'application ronde rouge, jaune, verte et bleue.</span></div></li>
-                        <li><b>2</b><div><strong>Touchez les 3 points ⋮</strong><span>En haut à droite de l'écran.</span></div></li>
-                        <li><b>3</b><div><strong>« Installer l'application »</strong><span>Ou « Ajouter à l'écran d'accueil » selon votre téléphone.</span></div></li>
-                        <li><b>4</b><div><strong>Confirmez « Installer »</strong><span>Le logo <strong>Barber c l'hair</strong> apparaît avec vos applis 🎉</span></div></li>
-                    </ol>
-                </div>
-            </div>
-        </section>
 
         <!-- Services Section -->
         <section class="services section container" id="services">
@@ -1115,486 +1074,6 @@
                 </div>
             </div>
         </section>
-
-        <!-- About Section -->
-        <section class="about section container" id="about">
-            <div class="about-grid">
-                <div class="about-img">
-                    <img src="images/IMG_1007.jpg" alt="Poste de coupe du salon Barber c l'hair" width="1200" height="1600" loading="lazy" decoding="async">
-                    <div class="about-img-badge">
-                        <span class="about-img-badge-dot"></span>
-                        <span>Barber c l'hair • Aulnoye-Aymeries</span>
-                    </div>
-                </div>
-                <div class="about-content">
-                    <span class="section-eyebrow reveal">Savoir-faire & Style</span>
-                    <h2 class="section-title reveal">L'Esprit Barber c l'hair</h2>
-                    <p class="reveal">Fondé sur la passion du métier et le souci du détail, Barber c l'hair est né d'une volonté simple : offrir à chaque homme un moment d'exception. </p>
-                    <p class="reveal">Dans un cadre épuré où le noir et le blanc s'unissent pour une élégance intemporelle, nous mettons en avant l'essentiel : votre style. Nos barbiers experts allient techniques traditionnelles et tendances modernes pour un résultat impeccable.</p>
-                    <div class="about-highlights reveal">
-                        <span>Dégradés de précision</span>
-                        <span>Soins barbe & contours</span>
-                        <span>Hygiène irréprochable</span>
-                    </div>
-                    <div class="about-stats reveal">
-                        <div class="stat">
-                            <span class="stat-num">10+</span>
-                            <span class="stat-label">Années d'Expérience</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-num">5k+</span>
-                            <span class="stat-label">Clients Satisfaits</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-num">4.8★</span>
-                            <span class="stat-label">Note Google</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Boutique / Produits & Promos Décembre -->
-        <section class="products-showcase section container" id="produits">
-            <div class="products-header">
-                <div class="products-header-copy">
-                    <span class="section-eyebrow">Boutique du Salon</span>
-                    <h2 class="section-title">Nos Produits & Soins</h2>
-                    <p class="products-subtitle">Cires coiffantes professionnelles, eaux de cologne et soins sélectionnés et utilisés chaque jour au salon.</p>
-                </div>
-                <div class="products-header-right">
-                    <div class="products-dec-banner dec-promo-only reveal">
-                        <span class="products-dec-pill">Promo Décembre</span>
-                        <div>
-                            <strong>Grosses promos uniquement sur les produits</strong>
-                            <span>Offres spéciales disponibles directement au salon pendant tout le mois de décembre.</span>
-                        </div>
-                    </div>
-                    <div class="products-nav-btns" aria-label="Faire défiler les produits">
-                        <button type="button" class="products-nav-btn" id="prod-prev" aria-label="Produits précédents"><i data-feather="chevron-left"></i></button>
-                        <button type="button" class="products-nav-btn" id="prod-next" aria-label="Produits suivants"><i data-feather="chevron-right"></i></button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="products-track" id="products-track">
-                <article class="product-card reveal" data-product-img="images/aqa_wax_eclaire.jpg" data-product-alt="Cires capillaires coiffantes éclairées sur étagère noire">
-                    <div class="product-media">
-                        <img src="images/aqa_wax_eclaire.jpg" alt="Cires capillaires coiffantes éclairées sur étagère noire" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">Coiffage</span>
-                    </div>
-                    <div class="product-info">
-                        <h3>Cires Coiffantes</h3>
-                        <p>Différentes tenues et finitions pour sculpter votre coiffure au quotidien.</p>
-                        <span class="product-availability">Disponible au salon</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-product-img="images/immortal_eclaire.jpg" data-product-alt="Sprays eau de cologne et après-rasage éclairés sur étagère">
-                    <div class="product-media">
-                        <img src="images/immortal_eclaire.jpg" alt="Sprays eau de cologne et après-rasage éclairés sur étagère" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">Après-Rasage</span>
-                    </div>
-                    <div class="product-info">
-                        <h3>Eaux de Cologne & Après-Rasage</h3>
-                        <p>Sprays rafraîchissants pour apaiser et parfumer la peau après le rasage.</p>
-                        <span class="product-availability">Disponible au salon</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-product-img="images/produit_nishman_cologne.jpg" data-product-alt="Colognes parfumées et cires coiffantes en vitrine noire éclairée">
-                    <div class="product-media">
-                        <img src="images/produit_nishman_cologne.jpg" alt="Colognes parfumées et cires coiffantes en vitrine noire éclairée" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">Soin & Coiffage</span>
-                    </div>
-                    <div class="product-info">
-                        <h3>Colognes & Cires</h3>
-                        <p>Eaux de cologne parfumées et cires coiffantes en vitrine au salon.</p>
-                        <span class="product-availability">Disponible au salon</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-product-img="images/produit_oud_cologne.jpg" data-product-alt="Rasoir professionnel, sprays après-rasage et eau de cologne sur étagère bois">
-                    <div class="product-media">
-                        <img src="images/produit_oud_cologne.jpg" alt="Rasoir professionnel, sprays après-rasage et eau de cologne sur étagère bois" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">Rasage & Matériel</span>
-                    </div>
-                    <div class="product-info">
-                        <h3>Tondeuse, Rasage & Après-Rasages</h3>
-                        <p>Rasoir professionnel, sprays après-rasage et eau de cologne disponibles au salon.</p>
-                        <span class="product-availability">Disponible au salon</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-product-img="images/produit_etagere_bois1.jpg" data-product-alt="Coffrets et soins capillaires sur étagère bois éclairée">
-                    <div class="product-media">
-                        <img src="images/produit_etagere_bois1.jpg" alt="Coffrets et soins capillaires sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">Coffrets</span>
-                    </div>
-                    <div class="product-info">
-                        <h3>Soins & Coffrets</h3>
-                        <p>Sélection de produits coiffants et soins en coffret disponibles au salon.</p>
-                        <span class="product-availability">Disponible au salon</span>
-                    </div>
-                </article>
-
-                <article class="product-card reveal" data-product-img="images/produit_etagere_bois2.jpg" data-product-alt="Cires coiffantes et sprays sur étagère bois éclairée">
-                    <div class="product-media">
-                        <img src="images/produit_etagere_bois2.jpg" alt="Cires coiffantes et sprays sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="product-promo-tag dec-promo-only">Promo Décembre</span>
-                        <span class="product-brand-pill">Coiffage & Soin</span>
-                    </div>
-                    <div class="product-info">
-                        <h3>Cires, Sprays & Soins</h3>
-                        <p>Cires mates ou brillantes et sprays coiffants utilisés chaque jour au salon.</p>
-                        <span class="product-availability">Disponible au salon</span>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Gallery Section -->
-        <section class="gallery section" id="gallery">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-eyebrow">Immersion</span>
-                    <h2 class="section-title">Galerie</h2>
-                    <div class="section-line"></div>
-                    <p style="text-align:center;color:var(--text-light);margin-top:1rem;">L'ambiance du salon & nos vitrines produits</p>
-                </div>
-
-                <!-- Filtres interactifs Galerie -->
-                <div class="gallery-filters reveal" role="tablist" aria-label="Filtrer la galerie">
-                    <button type="button" class="gallery-filter-btn active" role="tab" aria-selected="true" data-filter="all">
-                        Tout <span class="gallery-count">10</span>
-                    </button>
-                    <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false" data-filter="salon">
-                        Le Salon <span class="gallery-count">4</span>
-                    </button>
-                    <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false" data-filter="produits">
-                        Nos Produits <span class="gallery-count">6</span>
-                    </button>
-                </div>
-
-                <div class="gallery-grid" id="gallery-grid">
-                    <div class="gallery-item reveal" data-category="salon">
-                        <img src="images/IMG_1006.jpg" alt="Salon de coiffure homme Barber c l'hair, vue d'ensemble" width="1600" height="1200" loading="lazy" decoding="async">
-                        <span class="gallery-caption">L'espace du salon</span>
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal" data-category="salon">
-                        <img src="images/salon_tonneau.jpg" alt="Tonneau Barber c l'hair avec olivier, terrarium et déco" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">Tonneau & déco</span>
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal" data-category="salon">
-                        <img src="images/salon_coin_attente.jpg" alt="Coin attente du salon avec canapé cuir, étagère bois et décoration automnale" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">Coin attente cuir</span>
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal" data-category="salon">
-                        <img src="images/salon_etagere_radio.jpg" alt="Étagère bois du salon avec radio vintage, sablier et globe terrestre" width="900" height="1600" loading="lazy" decoding="async">
-                        <span class="gallery-caption">Étagère vintage</span>
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/aqa_wax_eclaire.jpg" alt="Cires capillaires coiffantes éclairées sur étagère noire" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">Cires coiffantes</span>
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/immortal_eclaire.jpg" alt="Sprays eau de cologne et après-rasage éclairés sur étagère" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">Eaux de cologne</span>
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_nishman_cologne.jpg" alt="Colognes parfumées et cires coiffantes en vitrine noire éclairée" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">Colognes & cires</span>
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_etagere_bois1.jpg" alt="Coffrets et soins capillaires sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">Soins & coffrets</span>
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_etagere_bois2.jpg" alt="Cires coiffantes et sprays sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">Cires, sprays & soins</span>
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_oud_cologne.jpg" alt="Rasoir professionnel, sprays après-rasage et eau de cologne sur étagère bois" width="576" height="1024" loading="lazy" decoding="async">
-                        <span class="gallery-caption">Rasage & matériel</span>
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                </div>
-
-                <!-- Lightbox -->
-                <div id="lightbox" class="lightbox">
-                    <span class="lightbox-close">&times;</span>
-                    <img class="lightbox-content" id="lightbox-img">
-                </div>
-            </div>
-        </section>
-
-
-        <!-- Testimonials Section -->
-        <section class="testimonials section container">
-            <div class="section-header">
-                <h2 class="section-title">L'avis de nos clients</h2>
-                <div class="section-line"></div>
-            </div>
-            
-            <!-- Google Reviews Trust Badge & Call to action -->
-            <div class="google-reviews-header reveal">
-                <div class="google-trust-badge">
-                    <svg class="google-svg-logo" viewBox="0 0 24 24" width="26" height="26">
-                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-                    </svg>
-                    <div class="google-trust-text">
-                        <div class="google-trust-rating">
-                            <span class="stars-gold">★★★★★</span>
-                            <span class="rating-number"><strong>4.8</strong>/5</span>
-                        </div>
-                        <span class="google-verified-label">Avis Clients Vérifiés sur Google</span>
-                    </div>
-                </div>
-                <a href="https://maps.google.com/?q=Barber+c+l%27hair+33+rue+de+l%27hotel+de+ville+59620+Aulnoye-Aymeries" target="_blank" rel="noopener" class="google-review-btn" title="Déposer un avis sur Google">
-                    <i data-feather="star"></i> Déposer un avis Google
-                </a>
-            </div>
-            
-            <div class="testimonials-wrapper">
-                <div class="testimonials-track">
-                    <!-- Original set -->
-                    <div class="testimonial-card">
-                        <div class="testimonial-top">
-                            <span class="testimonial-avatar" aria-hidden="true">DB</span>
-                            <div class="testimonial-meta">
-                                <span class="testimonial-author">Djimmy Blanchot</span>
-                                <span class="testimonial-source">Avis vérifié Google</span>
-                            </div>
-                            <span class="testimonial-stars">★★★★★</span>
-                        </div>
-                        <p class="testimonial-text">"Barbier au top, respect des horaires de rdv, très beau salon et hygiène parfaite. Je le recommande sans hésiter"</p>
-                    </div>
-                    
-                    <div class="testimonial-card">
-                        <div class="testimonial-top">
-                            <span class="testimonial-avatar" aria-hidden="true">YY</span>
-                            <div class="testimonial-meta">
-                                <span class="testimonial-author">Yanis YZinger</span>
-                                <span class="testimonial-source">Avis vérifié Google</span>
-                            </div>
-                            <span class="testimonial-stars">★★★★★</span>
-                        </div>
-                        <p class="testimonial-text">"C'est franchement un très bon Coiffeur c'est très beau à l'intérieur. Le monsieur est très gentil il coupe super bien vous pouvez lui demander n'importe quelle coiffure, il va vous la faire."</p>
-                    </div>
-                    
-                    <div class="testimonial-card">
-                        <div class="testimonial-top">
-                            <span class="testimonial-avatar" aria-hidden="true">FC</span>
-                            <div class="testimonial-meta">
-                                <span class="testimonial-author">Francisco Garcia Catalina</span>
-                                <span class="testimonial-source">Avis vérifié Google</span>
-                            </div>
-                            <span class="testimonial-stars">★★★★★</span>
-                        </div>
-                        <p class="testimonial-text">"Meilleur coiffeur du secteur ne pas hésiter une seconde"</p>
-                    </div>
-                    
-                    <div class="testimonial-card">
-                        <div class="testimonial-top">
-                            <span class="testimonial-avatar" aria-hidden="true">RL</span>
-                            <div class="testimonial-meta">
-                                <span class="testimonial-author">Romain Leroi</span>
-                                <span class="testimonial-source">Avis vérifié Google</span>
-                            </div>
-                            <span class="testimonial-stars">★★★★★</span>
-                        </div>
-                        <p class="testimonial-text">"Je recommande vivement ce salon de coiffure. Le service était excellent, rapide, abordable et très professionnel. Le salon lui-même est très moderne et accueillant."</p>
-                    </div>
-
-                    <div class="testimonial-card">
-                        <div class="testimonial-top">
-                            <span class="testimonial-avatar" aria-hidden="true">YL</span>
-                            <div class="testimonial-meta">
-                                <span class="testimonial-author">Yannick Longeard</span>
-                                <span class="testimonial-source">Avis vérifié Google</span>
-                            </div>
-                            <span class="testimonial-stars">★★★★★</span>
-                        </div>
-                        <p class="testimonial-text">"Le meilleur coiffeur du coin, Ismail est vraiment excellent, je le recommande sans hésiter."</p>
-                    </div>
-
-                    <!-- Cloned set for seamless loop -->
-                    <div class="testimonial-card">
-                        <div class="testimonial-top">
-                            <span class="testimonial-avatar" aria-hidden="true">DB</span>
-                            <div class="testimonial-meta">
-                                <span class="testimonial-author">Djimmy Blanchot</span>
-                                <span class="testimonial-source">Avis vérifié Google</span>
-                            </div>
-                            <span class="testimonial-stars">★★★★★</span>
-                        </div>
-                        <p class="testimonial-text">"Barbier au top, respect des horaires de rdv, très beau salon et hygiène parfaite. Je le recommande sans hésiter"</p>
-                    </div>
-                    
-                    <div class="testimonial-card">
-                        <div class="testimonial-top">
-                            <span class="testimonial-avatar" aria-hidden="true">YY</span>
-                            <div class="testimonial-meta">
-                                <span class="testimonial-author">Yanis YZinger</span>
-                                <span class="testimonial-source">Avis vérifié Google</span>
-                            </div>
-                            <span class="testimonial-stars">★★★★★</span>
-                        </div>
-                        <p class="testimonial-text">"C'est franchement un très bon Coiffeur c'est très beau à l'intérieur. Le monsieur est très gentil il coupe super bien vous pouvez lui demander n'importe quelle coiffure, il va vous la faire."</p>
-                    </div>
-                    
-                    <div class="testimonial-card">
-                        <div class="testimonial-top">
-                            <span class="testimonial-avatar" aria-hidden="true">FC</span>
-                            <div class="testimonial-meta">
-                                <span class="testimonial-author">Francisco Garcia Catalina</span>
-                                <span class="testimonial-source">Avis vérifié Google</span>
-                            </div>
-                            <span class="testimonial-stars">★★★★★</span>
-                        </div>
-                        <p class="testimonial-text">"Meilleur coiffeur du secteur ne pas hésiter une seconde"</p>
-                    </div>
-                    
-                    <div class="testimonial-card">
-                        <div class="testimonial-top">
-                            <span class="testimonial-avatar" aria-hidden="true">RL</span>
-                            <div class="testimonial-meta">
-                                <span class="testimonial-author">Romain Leroi</span>
-                                <span class="testimonial-source">Avis vérifié Google</span>
-                            </div>
-                            <span class="testimonial-stars">★★★★★</span>
-                        </div>
-                        <p class="testimonial-text">"Je recommande vivement ce salon de coiffure. Le service était excellent, rapide, abordable et très professionnel. Le salon lui-même est très moderne et accueillant."</p>
-                    </div>
-
-                    <div class="testimonial-card">
-                        <div class="testimonial-top">
-                            <span class="testimonial-avatar" aria-hidden="true">YL</span>
-                            <div class="testimonial-meta">
-                                <span class="testimonial-author">Yannick Longeard</span>
-                                <span class="testimonial-source">Avis vérifié Google</span>
-                            </div>
-                            <span class="testimonial-stars">★★★★★</span>
-                        </div>
-                        <p class="testimonial-text">"Le meilleur coiffeur du coin, Ismail est vraiment excellent, je le recommande sans hésiter."</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="reveal" style="text-align: center; margin-top: 3rem;">
-                <a href="https://www.google.com/search?q=Barber+c+l%27hair+Aulnoye-Aymeries" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="border-color: rgba(255,255,255,0.2); color: white; display: inline-flex; align-items: center; gap: 0.75rem;">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                    Voir notre note sur Google
-                </a>
-            </div>
-        </section>
-
-        <!-- FAQ Section -->
-        <section class="faq section container">
-            <div class="faq-layout">
-                <div class="faq-sidebar">
-                    <div class="section-header faq-header-left">
-                        <span class="section-eyebrow">Infos Pratiques</span>
-                        <h2 class="section-title">Questions Fréquentes</h2>
-                        <div class="section-line"></div>
-                        <p class="faq-subtitle">Tout savoir avant de passer au salon : paiement, durée, soins et stationnement.</p>
-                    </div>
-                    <div class="faq-help-card reveal">
-                        <strong>Une autre question ?</strong>
-                        <p>Notre équipe vous répond directement par téléphone ou WhatsApp.</p>
-                        <div class="faq-help-actions">
-                            <a href="tel:0749153855" class="btn btn-outline"><i data-feather="phone"></i> Appeler</a>
-                            <a href="https://wa.me/33749153855" target="_blank" rel="noopener" class="btn btn-accent"><i data-feather="message-circle"></i> WhatsApp</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="faq-grid">
-                <div class="faq-item reveal">
-                    <h3 class="faq-heading">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Quels sont les moyens de paiement ?</span>
-                            <i data-feather="chevron-down"></i>
-                        </button>
-                    </h3>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Nous acceptons les espèces et la carte bancaire (CB, Visa, Mastercard) ainsi que le paiement sans contact.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <h3 class="faq-heading">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Proposez-vous des soins de la barbe ?</span>
-                            <i data-feather="chevron-down"></i>
-                        </button>
-                    </h3>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Oui, notre prestation Taille de Barbe (10€) comprend la taille de précision, le traçage des contours et un soin hydratant de finition. Elle est aussi incluse dans la Formule Complète (20€).</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <h3 class="faq-heading">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Quelle est la durée moyenne d'une prestation ?</span>
-                            <i data-feather="chevron-down"></i>
-                        </button>
-                    </h3>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Comptez environ 30 minutes pour une coupe.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <h3 class="faq-heading">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Faites-vous les coupes enfants ?</span>
-                            <i data-feather="chevron-down"></i>
-                        </button>
-                    </h3>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Oui, nous avons un tarif spécial pour les enfants de moins de 12 ans (10€). Nous prenons soin des plus jeunes pour leur première expérience chez le barbier.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <h3 class="faq-heading">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Où se garer à proximité ?</span>
-                            <i data-feather="chevron-down"></i>
-                        </button>
-                    </h3>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Plusieurs parkings gratuits sont disponibles autour de la mairie et dans les rues adjacentes au salon (parking de la mairie ou places en zone bleue).</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </section>
-
 
         <!-- Booking Section -->
         <section class="booking section container" id="booking">
@@ -1949,6 +1428,286 @@
             </div>
         </div>
 
+        <!-- Gallery Section -->
+        <section class="gallery section" id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Immersion</span>
+                    <h2 class="section-title">Galerie</h2>
+                    <div class="section-line"></div>
+                    <p style="text-align:center;color:var(--text-light);margin-top:1rem;">Ambiance du salon</p>
+                </div>
+
+                <!-- Filtres interactifs Galerie -->
+                <div class="gallery-filters reveal" role="tablist" aria-label="Filtrer la galerie">
+                    <button type="button" class="gallery-filter-btn active" role="tab" aria-selected="true" data-filter="all">
+                        Tout <span class="gallery-count">10</span>
+                    </button>
+                    <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false" data-filter="salon">
+                        Le Salon <span class="gallery-count">4</span>
+                    </button>
+                    <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false" data-filter="produits">
+                        Vitrines <span class="gallery-count">6</span>
+                    </button>
+                </div>
+
+                <div class="gallery-grid" id="gallery-grid">
+                    <div class="gallery-item reveal" data-category="salon">
+                        <img src="images/IMG_1006.jpg" alt="Salon de coiffure homme Barber c l'hair, vue d'ensemble" width="1600" height="1200" loading="lazy" decoding="async">
+                        <span class="gallery-caption">L'espace du salon</span>
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="salon">
+                        <img src="images/salon_tonneau.jpg" alt="Tonneau Barber c l'hair avec olivier, terrarium et déco" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">Tonneau & déco</span>
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="salon">
+                        <img src="images/salon_coin_attente.jpg" alt="Coin attente du salon avec canapé cuir, étagère bois et décoration automnale" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">Coin attente cuir</span>
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="salon">
+                        <img src="images/salon_etagere_radio.jpg" alt="Étagère bois du salon avec radio vintage, sablier et globe terrestre" width="900" height="1600" loading="lazy" decoding="async">
+                        <span class="gallery-caption">Étagère vintage</span>
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="produits">
+                        <img src="images/aqa_wax_eclaire.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="produits">
+                        <img src="images/immortal_eclaire.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="produits">
+                        <img src="images/produit_nishman_cologne.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="produits">
+                        <img src="images/produit_etagere_bois1.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="produits">
+                        <img src="images/produit_etagere_bois2.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="produits">
+                        <img src="images/produit_oud_cologne.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                </div>
+
+                <!-- Lightbox -->
+                <div id="lightbox" class="lightbox">
+                    <span class="lightbox-close">&times;</span>
+                    <img class="lightbox-content" id="lightbox-img">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Testimonials Section -->
+        <section class="testimonials section container">
+            <div class="section-header">
+                <h2 class="section-title">L'avis de nos clients</h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <!-- Google Reviews Trust Badge & Call to action -->
+            <div class="google-reviews-header reveal">
+                <div class="google-trust-badge">
+                    <svg class="google-svg-logo" viewBox="0 0 24 24" width="26" height="26">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                    <div class="google-trust-text">
+                        <div class="google-trust-rating">
+                            <span class="stars-gold">★★★★★</span>
+                            <span class="rating-number"><strong>4.8</strong>/5</span>
+                        </div>
+                        <span class="google-verified-label">Avis Clients Vérifiés sur Google</span>
+                    </div>
+                </div>
+                <a href="https://maps.google.com/?q=Barber+c+l%27hair+33+rue+de+l%27hotel+de+ville+59620+Aulnoye-Aymeries" target="_blank" rel="noopener" class="google-review-btn" title="Déposer un avis sur Google">
+                    <i data-feather="star"></i> Déposer un avis Google
+                </a>
+            </div>
+            
+            <div class="testimonials-wrapper">
+                <div class="testimonials-track">
+                    <!-- Original set -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-top">
+                            <span class="testimonial-avatar" aria-hidden="true">DB</span>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Djimmy Blanchot</span>
+                                <span class="testimonial-source">Avis vérifié Google</span>
+                            </div>
+                            <span class="testimonial-stars">★★★★★</span>
+                        </div>
+                        <p class="testimonial-text">"Barbier au top, respect des horaires de rdv, très beau salon et hygiène parfaite. Je le recommande sans hésiter"</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-top">
+                            <span class="testimonial-avatar" aria-hidden="true">YY</span>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Yanis YZinger</span>
+                                <span class="testimonial-source">Avis vérifié Google</span>
+                            </div>
+                            <span class="testimonial-stars">★★★★★</span>
+                        </div>
+                        <p class="testimonial-text">"C'est franchement un très bon Coiffeur c'est très beau à l'intérieur. Le monsieur est très gentil il coupe super bien vous pouvez lui demander n'importe quelle coiffure, il va vous la faire."</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-top">
+                            <span class="testimonial-avatar" aria-hidden="true">FC</span>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Francisco Garcia Catalina</span>
+                                <span class="testimonial-source">Avis vérifié Google</span>
+                            </div>
+                            <span class="testimonial-stars">★★★★★</span>
+                        </div>
+                        <p class="testimonial-text">"Meilleur coiffeur du secteur ne pas hésiter une seconde"</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-top">
+                            <span class="testimonial-avatar" aria-hidden="true">RL</span>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Romain Leroi</span>
+                                <span class="testimonial-source">Avis vérifié Google</span>
+                            </div>
+                            <span class="testimonial-stars">★★★★★</span>
+                        </div>
+                        <p class="testimonial-text">"Je recommande vivement ce salon de coiffure. Le service était excellent, rapide, abordable et très professionnel. Le salon lui-même est très moderne et accueillant."</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-top">
+                            <span class="testimonial-avatar" aria-hidden="true">YL</span>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Yannick Longeard</span>
+                                <span class="testimonial-source">Avis vérifié Google</span>
+                            </div>
+                            <span class="testimonial-stars">★★★★★</span>
+                        </div>
+                        <p class="testimonial-text">"Le meilleur coiffeur du coin, Ismail est vraiment excellent, je le recommande sans hésiter."</p>
+                    </div>
+
+                    <!-- Cloned set for seamless loop -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-top">
+                            <span class="testimonial-avatar" aria-hidden="true">DB</span>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Djimmy Blanchot</span>
+                                <span class="testimonial-source">Avis vérifié Google</span>
+                            </div>
+                            <span class="testimonial-stars">★★★★★</span>
+                        </div>
+                        <p class="testimonial-text">"Barbier au top, respect des horaires de rdv, très beau salon et hygiène parfaite. Je le recommande sans hésiter"</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-top">
+                            <span class="testimonial-avatar" aria-hidden="true">YY</span>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Yanis YZinger</span>
+                                <span class="testimonial-source">Avis vérifié Google</span>
+                            </div>
+                            <span class="testimonial-stars">★★★★★</span>
+                        </div>
+                        <p class="testimonial-text">"C'est franchement un très bon Coiffeur c'est très beau à l'intérieur. Le monsieur est très gentil il coupe super bien vous pouvez lui demander n'importe quelle coiffure, il va vous la faire."</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-top">
+                            <span class="testimonial-avatar" aria-hidden="true">FC</span>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Francisco Garcia Catalina</span>
+                                <span class="testimonial-source">Avis vérifié Google</span>
+                            </div>
+                            <span class="testimonial-stars">★★★★★</span>
+                        </div>
+                        <p class="testimonial-text">"Meilleur coiffeur du secteur ne pas hésiter une seconde"</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-top">
+                            <span class="testimonial-avatar" aria-hidden="true">RL</span>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Romain Leroi</span>
+                                <span class="testimonial-source">Avis vérifié Google</span>
+                            </div>
+                            <span class="testimonial-stars">★★★★★</span>
+                        </div>
+                        <p class="testimonial-text">"Je recommande vivement ce salon de coiffure. Le service était excellent, rapide, abordable et très professionnel. Le salon lui-même est très moderne et accueillant."</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-top">
+                            <span class="testimonial-avatar" aria-hidden="true">YL</span>
+                            <div class="testimonial-meta">
+                                <span class="testimonial-author">Yannick Longeard</span>
+                                <span class="testimonial-source">Avis vérifié Google</span>
+                            </div>
+                            <span class="testimonial-stars">★★★★★</span>
+                        </div>
+                        <p class="testimonial-text">"Le meilleur coiffeur du coin, Ismail est vraiment excellent, je le recommande sans hésiter."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal" style="text-align: center; margin-top: 3rem;">
+                <a href="https://www.google.com/search?q=Barber+c+l%27hair+Aulnoye-Aymeries" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="border-color: rgba(255,255,255,0.2); color: white; display: inline-flex; align-items: center; gap: 0.75rem;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Voir notre note sur Google
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about section container" id="about">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="images/IMG_1007.jpg" alt="Poste de coupe du salon Barber c l'hair" width="1200" height="1600" loading="lazy" decoding="async">
+                    <div class="about-img-badge">
+                        <span class="about-img-badge-dot"></span>
+                        <span>Barber c l'hair • Aulnoye-Aymeries</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-eyebrow reveal">Savoir-faire & Style</span>
+                    <h2 class="section-title reveal">L'Esprit Barber c l'hair</h2>
+                    <p class="reveal">Fondé sur la passion du métier et le souci du détail, Barber c l'hair est né d'une volonté simple : offrir à chaque homme un moment d'exception. </p>
+                    <p class="reveal">Dans un cadre épuré où le noir et le blanc s'unissent pour une élégance intemporelle, nous mettons en avant l'essentiel : votre style. Nos barbiers experts allient techniques traditionnelles et tendances modernes pour un résultat impeccable.</p>
+                    <div class="about-highlights reveal">
+                        <span>Dégradés de précision</span>
+                        <span>Soins barbe & contours</span>
+                        <span>Hygiène irréprochable</span>
+                    </div>
+                    <div class="about-stats reveal">
+                        <div class="stat">
+                            <span class="stat-num">10+</span>
+                            <span class="stat-label">Années d'Expérience</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num">5k+</span>
+                            <span class="stat-label">Clients Satisfaits</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-num">4.8★</span>
+                            <span class="stat-label">Note Google</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Contact Section -->
         <section class="contact section container" id="contact">
             <div class="section-header">
@@ -2024,6 +1783,137 @@
                 </div>
             </div>
         </section>
+        <!-- FAQ Section -->
+        <section class="faq section container">
+            <div class="faq-layout">
+                <div class="faq-sidebar">
+                    <div class="section-header faq-header-left">
+                        <span class="section-eyebrow">Infos Pratiques</span>
+                        <h2 class="section-title">Questions Fréquentes</h2>
+                        <div class="section-line"></div>
+                        <p class="faq-subtitle">Tout savoir avant de passer au salon : paiement, durée, soins et stationnement.</p>
+                    </div>
+                    <div class="faq-help-card reveal">
+                        <strong>Une autre question ?</strong>
+                        <p>Notre équipe vous répond directement par téléphone ou WhatsApp.</p>
+                        <div class="faq-help-actions">
+                            <a href="tel:0749153855" class="btn btn-outline"><i data-feather="phone"></i> Appeler</a>
+                            <a href="https://wa.me/33749153855" target="_blank" rel="noopener" class="btn btn-accent"><i data-feather="message-circle"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-grid">
+                <div class="faq-item reveal">
+                    <h3 class="faq-heading">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Quels sont les moyens de paiement ?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                    </h3>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Nous acceptons les espèces et la carte bancaire (CB, Visa, Mastercard) ainsi que le paiement sans contact.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <h3 class="faq-heading">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Proposez-vous des soins de la barbe ?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                    </h3>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Oui, notre prestation Taille de Barbe (10€) comprend la taille de précision, le traçage des contours et un soin hydratant de finition. Elle est aussi incluse dans la Formule Complète (20€).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <h3 class="faq-heading">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Quelle est la durée moyenne d'une prestation ?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                    </h3>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Comptez environ 30 minutes pour une coupe.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <h3 class="faq-heading">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Faites-vous les coupes enfants ?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                    </h3>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Oui, nous avons un tarif spécial pour les enfants de moins de 12 ans (10€). Nous prenons soin des plus jeunes pour leur première expérience chez le barbier.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <h3 class="faq-heading">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Où se garer à proximité ?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                    </h3>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Plusieurs parkings gratuits sont disponibles autour de la mairie et dans les rues adjacentes au salon (parking de la mairie ou places en zone bleue).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+
+        <!-- 📲 Notre appli -->
+        <section class="app-section section container" id="app" data-hide-standalone>
+            <div class="app-card reveal">
+                <div class="app-intro">
+                    <img src="icons/icon-192.png" alt="Icône de l'appli Barber c l'hair" class="app-intro-icon" width="84" height="84" loading="lazy">
+                    <span class="app-tag">Gratuit • Sans App Store</span>
+                    <h2 class="section-title">Notre Appli</h2>
+                    <div class="section-line"></div>
+                    <p class="app-lead">Ajoutez Barber c l'hair sur votre écran d'accueil et réservez en 1 clic.</p>
+                    <ul class="app-perks">
+                        <li>⚡ Ouverture instantanée</li>
+                        <li>📅 Réservation en 1 clic</li>
+                        <li>📴 Tarifs & horaires même sans réseau</li>
+                        <li>🔒 Aucune inscription, 0 Mo de stockage</li>
+                    </ul>
+                    <button type="button" class="btn btn-accent app-install-direct" id="app-install-direct" hidden>📲 Installer maintenant</button>
+                </div>
+
+                <div class="app-tuto">
+                    <div class="app-tabs" role="tablist" aria-label="Choisissez votre téléphone">
+                        <button type="button" class="app-tab" role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="true">📱 iPhone</button>
+                        <button type="button" class="app-tab" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false">🤖 Android</button>
+                    </div>
+
+                    <ol class="app-steps" role="tabpanel" id="panel-ios" aria-labelledby="tab-ios">
+                        <li><b>1</b><div><strong>Ouvrez le site dans Safari</strong><span>L'application boussole bleue 🧭 (pas Chrome ni Instagram).</span></div></li>
+                        <li><b>2</b><div><strong>Appuyez sur Partager <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></strong><span>Le carré avec une flèche, en bas de l'écran. Pas visible ? Touchez <strong>•••</strong> puis <strong>Partager</strong>.</span></div></li>
+                        <li><b>3</b><div><strong>« Sur l'écran d'accueil » ➕</strong><span>Faites défiler la liste vers le bas pour le trouver.</span></div></li>
+                        <li><b>4</b><div><strong>Touchez « Ajouter »</strong><span>En haut à droite. Le logo <strong>Barber c l'hair</strong> apparaît sur votre écran 🎉</span></div></li>
+                    </ol>
+
+                    <ol class="app-steps" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
+                        <li><b>1</b><div><strong>Ouvrez le site dans Chrome</strong><span>L'application ronde rouge, jaune, verte et bleue.</span></div></li>
+                        <li><b>2</b><div><strong>Touchez les 3 points ⋮</strong><span>En haut à droite de l'écran.</span></div></li>
+                        <li><b>3</b><div><strong>« Installer l'application »</strong><span>Ou « Ajouter à l'écran d'accueil » selon votre téléphone.</span></div></li>
+                        <li><b>4</b><div><strong>Confirmez « Installer »</strong><span>Le logo <strong>Barber c l'hair</strong> apparaît avec vos applis 🎉</span></div></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Mobile Smart Bottom Dock -->
@@ -2079,8 +1969,8 @@
     <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
 
     <!-- Scripts -->
-    <script src="script.js?v=2.59"></script>
-    <script src="fx.js?v=1.5" defer></script>
+    <script src="script.js?v=2.60"></script>
+    <script src="fx.js?v=1.6" defer></script>
     <script>
         if (window.feather) feather.replace();
     </script>

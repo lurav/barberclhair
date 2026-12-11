@@ -6,16 +6,19 @@
     // Nettoyage d'un éventuel ancien drapeau de session
     try { sessionStorage.removeItem('fxIntro'); } catch (_) {}
 
-    // Onde tactile au clic sur les boutons, créneaux et filtres
-    document.addEventListener('pointerdown', (e) => {
-        const btn = e.target.closest('.btn, .slot-btn:not(:disabled), .service-quick-pill, .gallery-filter-btn, .products-nav-btn');
+    // Onde au clic sur les boutons, créneaux et filtres (sur click pour ne jamais freiner le scroll tactile)
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn, .slot-btn:not(:disabled), .service-quick-pill, .gallery-filter-btn');
         if (!btn || reduced) return;
-        const r = btn.getBoundingClientRect(), s = Math.max(r.width, r.height);
+        const r = btn.getBoundingClientRect();
+        const s = Math.max(r.width, r.height);
+        const cx = e.clientX || (r.left + r.width / 2);
+        const cy = e.clientY || (r.top + r.height / 2);
         const rip = document.createElement('span');
         rip.className = 'fx-ripple';
-        rip.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+        rip.style.cssText = `width:${s}px;height:${s}px;left:${cx - r.left - s / 2}px;top:${cy - r.top - s / 2}px`;
         btn.appendChild(rip);
-        setTimeout(() => rip.remove(), 700);
+        setTimeout(() => rip.remove(), 650);
     });
 
     // Poussière dorée dans le hero (en pause hors écran ou onglet caché)
