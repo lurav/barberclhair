@@ -46,8 +46,8 @@
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css?v=2.49">
-    <link rel="stylesheet" href="fx.css?v=1.4">
+    <link rel="stylesheet" href="style.css?v=2.51">
+    <link rel="stylesheet" href="fx.css?v=1.5">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
     <style id="hw-style">
@@ -620,6 +620,8 @@
             } else {
                 document.documentElement.classList.add('xmas-on');
             }
+            var inDecember = (m === 11) || testMode || window.location.search.indexOf('promo=decembre') !== -1;
+            document.documentElement.classList.add(inDecember ? 'dec-promo-on' : 'dec-promo-off');
         })();
     </script>
 
@@ -858,26 +860,26 @@
                 <img src="images/IMG_1006.jpg" alt="Intérieur du salon Barber c l'hair à Aulnoye-Aymeries" class="hero-img" width="1600" height="1200" fetchpriority="high" decoding="async">
             </div>
             <div class="hero-content container">
-                <div class="hero-badge reveal">
+                <div class="hero-badge hero-stagger" style="--stagger: 0">
                     <i data-feather="star"></i> 4.8 SUR GOOGLE • BARBIER À AULNOYE-AYMERIES
                 </div>
-                <div class="open-status reveal" data-open-status aria-live="polite">
+                <div class="open-status hero-stagger" style="--stagger: 1" data-open-status aria-live="polite">
                     <span class="open-status-dot"></span>
                     <span class="open-status-text">Horaires…</span>
                 </div>
-                <div class="hw-edition-badge reveal">
+                <div class="hw-edition-badge hero-stagger" style="--stagger: 1">
                     🎃 &nbsp;ÉDITION HALLOWEEN 2026&nbsp; 🎃
                 </div>
-                <div class="xmas-edition-badge reveal">
+                <div class="xmas-edition-badge hero-stagger" style="--stagger: 1">
                     ✨ &nbsp;FÊTES DE FIN D'ANNÉE&nbsp; ❄️
                 </div>
-                <h1 class="hero-title reveal">L'Art de la Coiffure <br><span>& de la Barbe.</span></h1>
-                <p class="hero-description reveal">
+                <h1 class="hero-title hero-stagger" style="--stagger: 2">L'Art de la Coiffure <br><span>& de la Barbe.</span></h1>
+                <p class="hero-description hero-stagger" style="--stagger: 3">
                     Plus qu'un simple salon, une véritable expérience de soin pour l'homme moderne. Entrez dans l'univers d'exception Barber c l'hair.
                 </p>
 
                 <!-- 🍾 Compte à rebours Nouvel An 2027 -->
-                <div class="xmas-countdown-box reveal" id="xmas-countdown-box">
+                <div class="xmas-countdown-box hero-stagger" style="--stagger: 4" id="xmas-countdown-box">
                     <div class="xmas-countdown-title">
                         <span>🍾 Cap sur 2027</span>
                         <span class="xmas-countdown-sub">• Soyez prêt pour le Réveillon</span>
@@ -905,22 +907,51 @@
                     </div>
                 </div>
 
-                <div class="hero-btns reveal">
+                <!-- 🎁 Annonce Grosses Promos de Décembre -->
+                <a href="#booking" class="dec-promo-hero hero-stagger" style="--stagger: 4" aria-label="Grosses promotions tout le mois de décembre - Réserver un créneau">
+                    <div class="dec-promo-pill">🎁 Événement Décembre</div>
+                    <div class="dec-promo-body">
+                        <strong class="dec-promo-title">Grosses promos tout le mois de décembre !</strong>
+                        <span class="dec-promo-text">Des offres exceptionnelles vous attendent au salon pour préparer les fêtes avec style.</span>
+                    </div>
+                    <span class="dec-promo-cta">En profiter <i data-feather="arrow-right"></i></span>
+                </a>
+
+                <div class="hero-btns hero-stagger" style="--stagger: 5">
                     <a href="#booking" class="btn btn-accent">Prendre Rendez-vous</a>
                     <a href="#services" class="btn btn-outline">Découvrir les Tarifs</a>
                 </div>
-                <a href="#app" class="hero-app-link reveal" data-hide-standalone>📲 Installez notre appli gratuite →</a>
-                <div class="hero-features reveal">
+                <a href="#app" class="hero-app-link hero-stagger" style="--stagger: 6" data-hide-standalone>📲 Installez notre appli gratuite →</a>
+                <div class="hero-features hero-stagger" style="--stagger: 7">
                     <div class="hero-feature-item"><i data-feather="check-circle"></i> Rendez-vous instantané en ligne</div>
                     <div class="hero-feature-item"><i data-feather="check-circle"></i> Coiffures & dégradés de précision</div>
                     <div class="hero-feature-item"><i data-feather="check-circle"></i> Parkings gratuits à proximité</div>
                 </div>
             </div>
-            <div class="hero-scroll reveal">
+            <div class="hero-scroll">
                 <span>Découvrir</span>
                 <div class="scroll-line"></div>
             </div>
         </section>
+
+        <!-- Bandeau dynamique continu -->
+        <div class="salon-ticker" aria-hidden="true">
+            <div class="salon-ticker-track">
+                <span class="ticker-item"><span class="ticker-dot"></span>Dégradés Américains & Finitions</span>
+                <span class="ticker-item"><span class="ticker-dot"></span>★ 4.8/5 Avis Vérifiés Google</span>
+                <span class="ticker-item"><span class="ticker-dot"></span>Taille de Barbe & Soin Hydratant</span>
+                <span class="ticker-item ticker-promo"><span class="ticker-dot"></span>🎁 Grosses Promos de Décembre en Salon</span>
+                <span class="ticker-item"><span class="ticker-dot"></span>Réservation Instantanée en 30s</span>
+                <span class="ticker-item"><span class="ticker-dot"></span>Aulnoye-Aymeries • Parking Gratuit</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="ticker-item"><span class="ticker-dot"></span>Dégradés Américains & Finitions</span>
+                <span class="ticker-item"><span class="ticker-dot"></span>★ 4.8/5 Avis Vérifiés Google</span>
+                <span class="ticker-item"><span class="ticker-dot"></span>Taille de Barbe & Soin Hydratant</span>
+                <span class="ticker-item ticker-promo"><span class="ticker-dot"></span>🎁 Grosses Promos de Décembre en Salon</span>
+                <span class="ticker-item"><span class="ticker-dot"></span>Réservation Instantanée en 30s</span>
+                <span class="ticker-item"><span class="ticker-dot"></span>Aulnoye-Aymeries • Parking Gratuit</span>
+            </div>
+        </div>
 
         <!-- 📲 Notre appli -->
         <section class="app-section section container" id="app" data-hide-standalone>
@@ -971,11 +1002,16 @@
                 <p style="text-align: center; color: var(--text-light); margin-top: 1rem;">
                     Des prestations de qualité réalisées avec passion et professionnalisme.
                 </p>
+                <div class="dec-promo-services reveal">
+                    <span class="dec-promo-services-badge">🔥 Spécial Décembre</span>
+                    <p><strong>Grosses promotions tout le mois de décembre !</strong> Profitez d'offres exclusives directement au salon.</p>
+                </div>
             </div>
 
             <div class="services-grid">
                 <div class="service-card reveal" data-service="Coupe Homme (14€)">
                     <div class="service-icon"><i data-feather="scissors"></i></div>
+                    <span class="service-meta"><i data-feather="clock"></i> ~30 min</span>
                     <h3 class="service-name">Coupe Homme</h3>
                     <p class="service-desc">Coupe sur-mesure, fondu de nuque et coiffage professionnel.</p>
                     <div class="service-footer">
@@ -987,6 +1023,7 @@
                 <div class="service-card featured reveal" data-service="Coupe + Barbe (20€)">
                     <span class="service-badge">Le Best-Seller</span>
                     <div class="service-icon"><i data-feather="award"></i></div>
+                    <span class="service-meta"><i data-feather="clock"></i> ~45 min • Tout compris</span>
                     <h3 class="service-name">Formule Complète</h3>
                     <p class="service-desc">Coupe homme sur-mesure + Taille et entretien complet de la barbe.</p>
                     <div class="service-footer">
@@ -997,6 +1034,7 @@
 
                 <div class="service-card reveal" data-service="Taille & Barbe (10€)">
                     <div class="service-icon"><i data-feather="user-check"></i></div>
+                    <span class="service-meta"><i data-feather="clock"></i> ~20 min • Soin inclus</span>
                     <h3 class="service-name">Taille de Barbe</h3>
                     <p class="service-desc">Taille de précision, traçage des contours et soin hydratant de finition.</p>
                     <div class="service-footer">
@@ -1007,6 +1045,7 @@
 
                 <div class="service-card reveal" data-service="Coupe Enfant (10€)">
                     <div class="service-icon"><i data-feather="smile"></i></div>
+                    <span class="service-meta"><i data-feather="clock"></i> ~25 min • -12 ans</span>
                     <h3 class="service-name">Coupe Enfant</h3>
                     <p class="service-desc">Pour les moins de 12 ans. Une coupe tendance adaptée à leur style.</p>
                     <div class="service-footer">
@@ -1017,6 +1056,7 @@
 
                 <div class="service-card reveal" data-service="Shampoing (5€)">
                     <div class="service-icon"><i data-feather="droplet"></i></div>
+                    <span class="service-meta"><i data-feather="clock"></i> ~10 min • Détente</span>
                     <h3 class="service-name">Shampoing</h3>
                     <p class="service-desc">Shampoing professionnel et massage du cuir chevelu.</p>
                     <div class="service-footer">
@@ -1027,6 +1067,7 @@
 
                 <div class="service-card reveal" data-service="Forfait Senior (10€)">
                     <div class="service-icon"><i data-feather="users"></i></div>
+                    <span class="service-meta"><i data-feather="clock"></i> ~30 min • Tarif doux</span>
                     <h3 class="service-name">Forfait Senior</h3>
                     <p class="service-desc">Tarif préférentiel pour nos aînés avec tout le savoir-faire du salon.</p>
                     <div class="service-footer">
@@ -1056,6 +1097,10 @@
                             <span class="stat-num">5k+</span>
                             <span class="stat-label">Clients Satisfaits</span>
                         </div>
+                        <div class="stat">
+                            <span class="stat-num">4.8★</span>
+                            <span class="stat-label">Note Google</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1070,56 +1115,68 @@
                     <p style="text-align:center;color:var(--text-light);margin-top:1rem;">Le salon & nos produits d'exception</p>
                 </div>
 
-                <!-- Catégorie : Le Salon -->
-                <div class="gallery-category reveal">
-                    <h3 class="gallery-category-title">🪑 Le Salon</h3>
-                </div>
-                <div class="gallery-grid">
-                    <div class="gallery-item reveal">
-                        <img src="images/IMG_1006.jpg" alt="Salon de coiffure homme Barber c l'hair, vue d'ensemble" width="1600" height="1200" loading="lazy" decoding="async">
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal">
-                        <img src="images/salon_tonneau.jpg" alt="Tonneau Barber c l'hair avec olivier, terrarium et déco" width="576" height="1024" loading="lazy" decoding="async">
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal">
-                        <img src="images/salon_coin_attente.jpg" alt="Coin attente du salon avec canapé cuir, étagère bois et décoration automnale" width="576" height="1024" loading="lazy" decoding="async">
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
-                    <div class="gallery-item reveal">
-                        <img src="images/salon_etagere_radio.jpg" alt="Étagère bois du salon avec radio vintage, sablier et globe terrestre" width="900" height="1600" loading="lazy" decoding="async">
-                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
-                    </div>
+                <!-- Filtres interactifs Galerie -->
+                <div class="gallery-filters reveal" role="tablist" aria-label="Filtrer la galerie">
+                    <button type="button" class="gallery-filter-btn active" role="tab" aria-selected="true" data-filter="all">
+                        ✨ Tout <span class="gallery-count">10</span>
+                    </button>
+                    <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false" data-filter="salon">
+                        🪑 Le Salon <span class="gallery-count">4</span>
+                    </button>
+                    <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false" data-filter="produits">
+                        🧴 Nos Produits <span class="gallery-count">6</span>
+                    </button>
                 </div>
 
-                <!-- Catégorie : Nos Produits -->
-                <div class="gallery-category reveal">
-                    <h3 class="gallery-category-title">🧴 Nos Produits</h3>
-                </div>
-                <div class="gallery-grid">
-                    <div class="gallery-item reveal">
+                <div class="gallery-grid" id="gallery-grid">
+                    <div class="gallery-item reveal" data-category="salon">
+                        <img src="images/IMG_1006.jpg" alt="Salon de coiffure homme Barber c l'hair, vue d'ensemble" width="1600" height="1200" loading="lazy" decoding="async">
+                        <span class="gallery-caption">🪑 L'espace du salon</span>
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="salon">
+                        <img src="images/salon_tonneau.jpg" alt="Tonneau Barber c l'hair avec olivier, terrarium et déco" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">🪑 Tonneau & déco</span>
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="salon">
+                        <img src="images/salon_coin_attente.jpg" alt="Coin attente du salon avec canapé cuir, étagère bois et décoration automnale" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">🪑 Coin attente cuir</span>
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="salon">
+                        <img src="images/salon_etagere_radio.jpg" alt="Étagère bois du salon avec radio vintage, sablier et globe terrestre" width="900" height="1600" loading="lazy" decoding="async">
+                        <span class="gallery-caption">🪑 Étagère vintage</span>
+                        <div class="gallery-overlay"><i data-feather="plus"></i></div>
+                    </div>
+                    <div class="gallery-item reveal" data-category="produits">
                         <img src="images/aqa_wax_eclaire.jpg" alt="Cires capillaires AQA éclairées sur étagère noire" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">🧴 Cires AQA</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
-                    <div class="gallery-item reveal">
+                    <div class="gallery-item reveal" data-category="produits">
                         <img src="images/immortal_eclaire.jpg" alt="Cologne Immortal NYC éclairés sur étagère" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">🧴 Immortal NYC</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
-                    <div class="gallery-item reveal">
+                    <div class="gallery-item reveal" data-category="produits">
                         <img src="images/produit_nishman_cologne.jpg" alt="Cologne Nish Man 06 Aqua d'asil et 10 Amber sur étagère noire éclairée" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">🧴 Nish Man Cologne</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
-                    <div class="gallery-item reveal">
+                    <div class="gallery-item reveal" data-category="produits">
                         <img src="images/produit_etagere_bois1.jpg" alt="Produits Nish Man sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">🧴 Gamme Nish Man</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
-                    <div class="gallery-item reveal">
+                    <div class="gallery-item reveal" data-category="produits">
                         <img src="images/produit_etagere_bois2.jpg" alt="Cires et sprays Nish Man sur étagère bois avec éclairage ambiance" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">🧴 Cires & Sprays</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
-                    <div class="gallery-item reveal">
+                    <div class="gallery-item reveal" data-category="produits">
                         <img src="images/produit_oud_cologne.jpg" alt="Cologne OUD Eau de Djum et Rebel sur étagère bois éclairée" width="576" height="1024" loading="lazy" decoding="async">
+                        <span class="gallery-caption">🧴 Collection OUD</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                 </div>
@@ -1254,48 +1311,68 @@
             </div>
             <div class="faq-grid">
                 <div class="faq-item reveal">
-                    <div class="faq-question">
-                        <h3>Quels sont les moyens de paiement ?</h3>
-                        <i data-feather="chevron-down"></i>
-                    </div>
+                    <h3 class="faq-heading">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Quels sont les moyens de paiement ?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                    </h3>
                     <div class="faq-answer">
-                        <p>Nous acceptons les espèces et la carte bancaire (CB, Visa, Mastercard) ainsi que le paiement sans contact.</p>
+                        <div class="faq-answer-inner">
+                            <p>Nous acceptons les espèces et la carte bancaire (CB, Visa, Mastercard) ainsi que le paiement sans contact.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="faq-item reveal">
-                    <div class="faq-question">
-                        <h3>Proposez-vous des soins de la barbe ?</h3>
-                        <i data-feather="chevron-down"></i>
-                    </div>
+                    <h3 class="faq-heading">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Proposez-vous des soins de la barbe ?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                    </h3>
                     <div class="faq-answer">
-                        <p>Oui, notre prestation Taille de Barbe (10€) comprend la taille de précision, le traçage des contours et un soin hydratant de finition. Elle est aussi incluse dans la Formule Complète (20€).</p>
+                        <div class="faq-answer-inner">
+                            <p>Oui, notre prestation Taille de Barbe (10€) comprend la taille de précision, le traçage des contours et un soin hydratant de finition. Elle est aussi incluse dans la Formule Complète (20€).</p>
+                        </div>
                     </div>
                 </div>
                 <div class="faq-item reveal">
-                    <div class="faq-question">
-                        <h3>Quelle est la durée moyenne d'une prestation ?</h3>
-                        <i data-feather="chevron-down"></i>
-                    </div>
+                    <h3 class="faq-heading">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Quelle est la durée moyenne d'une prestation ?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                    </h3>
                     <div class="faq-answer">
-                        <p>Comptez environ 30 minutes pour une coupe.</p>
+                        <div class="faq-answer-inner">
+                            <p>Comptez environ 30 minutes pour une coupe.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="faq-item reveal">
-                    <div class="faq-question">
-                        <h3>Faites-vous les coupes enfants ?</h3>
-                        <i data-feather="chevron-down"></i>
-                    </div>
+                    <h3 class="faq-heading">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Faites-vous les coupes enfants ?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                    </h3>
                     <div class="faq-answer">
-                        <p>Oui, nous avons un tarif spécial pour les enfants de moins de 12 ans (10€). Nous prenons soin des plus jeunes pour leur première expérience chez le barbier.</p>
+                        <div class="faq-answer-inner">
+                            <p>Oui, nous avons un tarif spécial pour les enfants de moins de 12 ans (10€). Nous prenons soin des plus jeunes pour leur première expérience chez le barbier.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="faq-item reveal">
-                    <div class="faq-question">
-                        <h3>Où se garer à proximité ?</h3>
-                        <i data-feather="chevron-down"></i>
-                    </div>
+                    <h3 class="faq-heading">
+                        <button type="button" class="faq-question" aria-expanded="false">
+                            <span>Où se garer à proximité ?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                    </h3>
                     <div class="faq-answer">
-                        <p>Plusieurs parkings gratuits sont disponibles autour de la mairie et dans les rues adjacentes au salon (parking de la mairie ou places en zone bleue).</p>
+                        <div class="faq-answer-inner">
+                            <p>Plusieurs parkings gratuits sont disponibles autour de la mairie et dans les rues adjacentes au salon (parking de la mairie ou places en zone bleue).</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1310,6 +1387,9 @@
                 <p style="text-align: center; color: var(--text-light); margin-top: 1rem; font-size: 0.95rem;">
                     Sélectionnez un jour et un horaire pour réserver votre créneau en temps réel.
                 </p>
+                <div class="dec-promo-booking-note reveal">
+                    🎁 <strong>Mois de décembre :</strong> grosses promos en cours au salon — réservez votre place dès maintenant !
+                </div>
             </div>
             
             <div class="booking-container reveal">
@@ -1360,6 +1440,19 @@
                     </div>
                     
                     <div class="calendar-body">
+                        <!-- Quick Prestation Selector -->
+                        <div class="booking-service-quick" id="booking-service-quick">
+                            <span class="cal-section-subtitle">Prestation sélectionnée</span>
+                            <div class="service-quick-pills" id="service-quick-pills" role="radiogroup" aria-label="Choix rapide de la prestation">
+                                <button type="button" class="service-quick-pill active" data-service="Coupe Homme (14€)" role="radio" aria-checked="true">Coupe Homme <span>14€</span></button>
+                                <button type="button" class="service-quick-pill" data-service="Coupe + Barbe (20€)" role="radio" aria-checked="false">Coupe + Barbe <span>20€</span></button>
+                                <button type="button" class="service-quick-pill" data-service="Taille & Barbe (10€)" role="radio" aria-checked="false">Barbe <span>10€</span></button>
+                                <button type="button" class="service-quick-pill" data-service="Coupe Enfant (10€)" role="radio" aria-checked="false">Enfant <span>10€</span></button>
+                                <button type="button" class="service-quick-pill" data-service="Forfait Senior (10€)" role="radio" aria-checked="false">Senior <span>10€</span></button>
+                                <button type="button" class="service-quick-pill" data-service="Shampoing (5€)" role="radio" aria-checked="false">Shampoing <span>5€</span></button>
+                            </div>
+                        </div>
+
                         <!-- Barber Picker -->
                         <div class="barber-picker">
                             <span class="cal-section-subtitle">1. Choisissez votre coiffeur</span>
@@ -1379,7 +1472,10 @@
                         <!-- Time Slots (shown for selected day) -->
                         <div class="time-slots">
                             <span class="cal-section-subtitle">3. Choisissez un créneau horaire</span>
-                            <h4 class="time-slots-title" id="selected-date-title">Sélectionnez une date</h4>
+                            <div class="time-slots-header">
+                                <h4 class="time-slots-title" id="selected-date-title">Sélectionnez une date</h4>
+                                <span class="slots-count-badge" id="slots-count-badge" hidden></span>
+                            </div>
                             <div class="slots-grid" id="slots-container">
                                 <div class="slots-loading">Chargement des créneaux...</div>
                             </div>
@@ -1755,8 +1851,8 @@
     <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
 
     <!-- Scripts -->
-    <script src="script.js?v=2.55"></script>
-    <script src="fx.js?v=1.3" defer></script>
+    <script src="script.js?v=2.56"></script>
+    <script src="fx.js?v=1.4" defer></script>
     <script>
         if (window.feather) feather.replace();
     </script>
@@ -2028,7 +2124,15 @@
             if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
             if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
             if (cdMins) cdMins.textContent = String(minutes).padStart(2, '0');
-            if (cdSecs) cdSecs.textContent = String(seconds).padStart(2, '0');
+            if (cdSecs) {
+                var secStr = String(seconds).padStart(2, '0');
+                if (cdSecs.textContent !== secStr) {
+                    cdSecs.textContent = secStr;
+                    cdSecs.classList.remove('cd-tick');
+                    void cdSecs.offsetWidth;
+                    cdSecs.classList.add('cd-tick');
+                }
+            }
         }
 
         if (cdBox) {

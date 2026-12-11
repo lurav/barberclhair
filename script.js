@@ -43,65 +43,126 @@ function scrollHeader() {
 }
 window.addEventListener('scroll', scrollHeader);
 
-// Reveal Animation (Intersection Observer)
+// Reveal Animation (Intersection Observer — réactif et stoppé une fois affiché)
 const revealElements = document.querySelectorAll('.reveal');
 const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
-        if(entry.isIntersecting) {
+        if (entry.isIntersecting) {
             entry.target.classList.add('active');
+            observer.unobserve(entry.target);
         }
     });
 }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.08,
+    rootMargin: '0px 0px -30px 0px'
 });
 
 revealElements.forEach(el => revealObserver.observe(el));
 
-// FAQ Toggle
+// Scroll-Spy : indique la section active dans la barre de navigation
+const navSectionLinks = document.querySelectorAll('.nav-link[href^="#"]:not(.btn-primary)');
+const trackedSections = Array.from(document.querySelectorAll('main > section[id]'));
+if (navSectionLinks.length && trackedSections.length) {
+    const setActiveNav = (id) => {
+        navSectionLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+    };
+    const spyObserver = new IntersectionObserver((entries) => {
+        const visible = entries
+            .filter(e => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible && visible.target.id) setActiveNav(visible.target.id);
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.05, 0.25, 0.5] });
+    trackedSections.forEach(sec => spyObserver.observe(sec));
+    setActiveNav('home');
+}
+
+// Masquer le CTA flottant desktop quand la section réservation est déjà à l'écran
+const floatingCtaEl = document.querySelector('.floating-cta');
+const bookingSectionEl = document.getElementById('booking');
+if (floatingCtaEl && bookingSectionEl) {
+    new IntersectionObserver(([entry]) => {
+        floatingCtaEl.classList.toggle('is-hidden-near-booking', entry.isIntersecting);
+    }, { threshold: 0.12 }).observe(bookingSectionEl);
+}
+
+// FAQ Accordéon fluide et accessible
 const faqItems = document.querySelectorAll('.faq-item');
 faqItems.forEach(item => {
     const question = item.querySelector('.faq-question');
-    if(question) {
+    if (question) {
         question.addEventListener('click', () => {
-            item.classList.toggle('open');
+            const willOpen = !item.classList.contains('open');
+            faqItems.forEach(other => {
+                if (other !== item && other.classList.contains('open')) {
+                    other.classList.remove('open');
+                    const otherBtn = other.querySelector('.faq-question');
+                    if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            item.classList.toggle('open', willOpen);
+            question.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         });
     }
 });
 
-// ── Gallery Tabs (Salon / Produits) ───────────────────────────
-const galleryTabBtns = document.querySelectorAll('.gallery-tab');
-const galleryPanes  = document.querySelectorAll('.gallery-pane');
+// ── Galerie interactive avec filtres (Tout / Salon / Produits) + View Transitions ──
+const galleryFilterBtns = document.querySelectorAll('.gallery-filter-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
 
-galleryTabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        galleryTabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        galleryPanes.forEach(pane => {
-            if (pane.id === 'tab-' + target) {
-                pane.style.display = 'grid';
-                // Re-trigger reveal animations
-                pane.querySelectorAll('.reveal').forEach(el => {
-                    el.classList.remove('visible');
-                    setTimeout(() => el.classList.add('visible'), 50);
-                });
+if (galleryFilterBtns.length && galleryItems.length) {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const applyGalleryFilter = (filter) => {
+        galleryFilterBtns.forEach(b => {
+            const active = b.dataset.filter === filter;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        let visibleIdx = 0;
+        galleryItems.forEach(item => {
+            const matches = filter === 'all' || item.dataset.category === filter;
+            item.classList.remove('is-filtering-in');
+            if (matches) {
+                item.classList.remove('is-hidden');
+                item.classList.add('active');
+                if (!prefersReduced) {
+                    item.style.animationDelay = `${Math.min(visibleIdx, 6) * 35}ms`;
+                    void item.offsetWidth;
+                    item.classList.add('is-filtering-in');
+                }
+                visibleIdx++;
             } else {
-                pane.style.display = 'none';
+                item.classList.add('is-hidden');
+            }
+        });
+    };
+
+    galleryFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter || 'all';
+            if (btn.classList.contains('active')) return;
+            if (typeof document.startViewTransition === 'function' && !prefersReduced) {
+                document.startViewTransition(() => applyGalleryFilter(filter));
+            } else {
+                applyGalleryFilter(filter);
             }
         });
     });
-});
+}
 
-// Lightbox for Gallery — fermeture : bouton ✕, clic n'importe où, Échap, glisser vers le bas, bouton retour du téléphone
+// Lightbox for Gallery — suit le filtre actif + fermeture : bouton ✕, clic n'importe où, Échap, glisser vers le bas, bouton retour du téléphone
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
 const lightboxClose = document.querySelector('.lightbox-close');
-const galleryItems = document.querySelectorAll('.gallery-item');
 
 if (lightbox && lightboxImg && galleryItems.length > 0) {
-    const imgs = [...galleryItems].map(it => it.querySelector('img')).filter(Boolean);
+    let activeImgs = [];
     let current = 0, isOpen = false;
+    const getVisibleImgs = () => [...galleryItems]
+        .filter(it => !it.classList.contains('is-hidden'))
+        .map(it => it.querySelector('img'))
+        .filter(Boolean);
 
     // Flèches précédent / suivant + compteur
     const mk = (cls, html, label) => {
@@ -121,15 +182,19 @@ if (lightbox && lightboxImg && galleryItems.length > 0) {
     if (lightboxClose) { lightboxClose.setAttribute('role', 'button'); lightboxClose.setAttribute('aria-label', 'Fermer'); lightboxClose.tabIndex = 0; }
 
     const show = (i) => {
-        current = (i + imgs.length) % imgs.length;
+        if (!activeImgs.length) activeImgs = getVisibleImgs();
+        current = (i + activeImgs.length) % activeImgs.length;
         lightboxImg.classList.remove('lb-in'); void lightboxImg.offsetWidth;
-        lightboxImg.src = imgs[current].currentSrc || imgs[current].src;
-        lightboxImg.alt = imgs[current].alt || '';
+        lightboxImg.src = activeImgs[current].currentSrc || activeImgs[current].src;
+        lightboxImg.alt = activeImgs[current].alt || '';
         lightboxImg.classList.add('lb-in');
-        counter.textContent = `${current + 1} / ${imgs.length}`;
+        counter.textContent = `${current + 1} / ${activeImgs.length}`;
     };
-    const open = (i) => {
-        show(i);
+    const open = (clickedItem) => {
+        activeImgs = getVisibleImgs();
+        const clickedImg = clickedItem.querySelector('img');
+        const idx = Math.max(0, activeImgs.indexOf(clickedImg));
+        show(idx);
         lightbox.style.display = 'flex';
         lightbox.style.alignItems = 'center';
         lightbox.style.justifyContent = 'center';
@@ -149,7 +214,7 @@ if (lightbox && lightboxImg && galleryItems.length > 0) {
         if (!fromHistory && history.state && history.state.lightbox) history.back();
     };
 
-    galleryItems.forEach((item, i) => item.addEventListener('click', () => open(i)));
+    galleryItems.forEach((item) => item.addEventListener('click', () => open(item)));
     prevBtn.addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
     nextBtn.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
     // Clic n'importe où (fond, photo, croix) = fermer
@@ -346,6 +411,7 @@ function getSlotsForDay(dayOfWeek) {
 
 // Calendar State
 let currentWeekOffset = 0; // 0 = current week, 1 = next week, etc.
+let pendingWeekSlideDir = null;
 const MAX_WEEK_OFFSET = 8; // Réservation possible jusqu'à 8 semaines à l'avance
 let selectedDate = new Date();
 // If today is Monday, auto-select Tuesday
@@ -553,6 +619,14 @@ function renderCalendarDays() {
     if (wrapper && savedScrollLeft) {
         wrapper.scrollLeft = savedScrollLeft;
     }
+
+    if (pendingWeekSlideDir) {
+        const cls = pendingWeekSlideDir === 'next' ? 'cal-slide-next' : 'cal-slide-prev';
+        daysContainer.classList.remove('cal-slide-next', 'cal-slide-prev');
+        void daysContainer.offsetWidth;
+        daysContainer.classList.add(cls);
+        pendingWeekSlideDir = null;
+    }
 }
 
 // Load Slots and Listen to Bookings for Selected Date
@@ -712,6 +786,26 @@ function saveLocalBooking(dateIso, time, barberId) {
 }
 
 // Render Time Slots
+function updateSlotsCountBadge(freeCount, isClosed) {
+    const badge = document.getElementById('slots-count-badge');
+    if (!badge) return;
+    if (isClosed) {
+        badge.hidden = true;
+        return;
+    }
+    badge.hidden = false;
+    badge.classList.remove('is-low', 'is-empty');
+    if (freeCount === 0) {
+        badge.textContent = 'Complet';
+        badge.classList.add('is-empty');
+    } else if (freeCount <= 3) {
+        badge.textContent = `${freeCount} créneau${freeCount > 1 ? 'x' : ''} restant${freeCount > 1 ? 's' : ''}`;
+        badge.classList.add('is-low');
+    } else {
+        badge.textContent = `${freeCount} créneaux libres`;
+    }
+}
+
 function renderSlots(bookedMap = new Map()) {
     const slotsContainer = document.getElementById('slots-container');
     if (!slotsContainer) return;
@@ -720,6 +814,7 @@ function renderSlots(bookedMap = new Map()) {
     slotsContainer.innerHTML = '';
     const selectedIso = formatDateISO(selectedDate);
     if (closedDays.has(selectedIso)) {
+        updateSlotsCountBadge(0, true);
         slotsContainer.innerHTML = '<div class="slots-empty" style="color: #ff8787; font-weight: 600;">🚫 Le salon est exceptionnellement fermé ce jour-là.</div>';
         return;
     }
@@ -727,6 +822,7 @@ function renderSlots(bookedMap = new Map()) {
     const availableSlots = getSlotsForDay(dayOfWeek);
 
     if (availableSlots.length === 0) {
+        updateSlotsCountBadge(0, true);
         slotsContainer.innerHTML = '<div class="slots-empty">Le salon est fermé ce jour-là.</div>';
         return;
     }
@@ -740,8 +836,10 @@ function renderSlots(bookedMap = new Map()) {
         slotsContainer.appendChild(clientNotice);
     }
 
-    const allBusyOrPast = availableSlots.every(t => isSlotPast(selectedDate, t) || isSlotTaken(t, bookedMap, selectedBarber));
-    if (allBusyOrPast) {
+    const freeCount = availableSlots.filter(t => !isSlotPast(selectedDate, t) && !isSlotTaken(t, bookedMap, selectedBarber)).length;
+    updateSlotsCountBadge(freeCount, false);
+
+    if (freeCount === 0) {
         const notice = document.createElement('div');
         notice.className = 'slots-full-notice';
         notice.style.cssText = 'grid-column: 1 / -1; text-align: center; padding: 0.85rem 1rem; margin-bottom: 0.75rem; background: rgba(229, 169, 59, 0.1); border: 1px solid rgba(229, 169, 59, 0.35); border-radius: 8px; color: var(--accent-gold); font-size: 0.88rem; font-weight: 500;';
@@ -751,7 +849,7 @@ function renderSlots(bookedMap = new Map()) {
 
     let renderedCount = 0;
 
-    availableSlots.forEach(time => {
+    availableSlots.forEach((time, idx) => {
         // Créneau passé (ou trop proche) — gère aussi les jours déjà passés
         const isPastSlot = isSlotPast(selectedDate, time);
         const isBooked = isSlotTaken(time, bookedMap, selectedBarber);
@@ -759,6 +857,7 @@ function renderSlots(bookedMap = new Map()) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'slot-btn';
+        btn.style.setProperty('--slot-i', String(Math.min(idx, 10)));
 
         if (isBooked) {
             btn.classList.add('booked');
@@ -1067,6 +1166,9 @@ if (bookingForm) {
             if (bookingFormStep) bookingFormStep.style.display = 'none';
             if (bookingSuccessStep) bookingSuccessStep.style.display = 'block';
             bookingForm.reset();
+            if (typeof syncServiceUI === 'function' && bookingServiceSelect) {
+                syncServiceUI(bookingServiceSelect.value);
+            }
 
             // Mémorise le rendez-vous actif uniquement pour les clients (pas sur l'appareil du coiffeur)
             if (!isBarberAdmin) {
@@ -2150,6 +2252,7 @@ if (prevWeekBtn) {
     prevWeekBtn.addEventListener('click', () => {
         if (currentWeekOffset > 0) {
             currentWeekOffset--;
+            pendingWeekSlideDir = 'prev';
             selectedDate = getFirstAvailableDay(currentWeekOffset);
             renderCalendarDays();
             loadSlotsForSelectedDate();
@@ -2161,6 +2264,7 @@ if (nextWeekBtn) {
     nextWeekBtn.addEventListener('click', () => {
         if (currentWeekOffset >= MAX_WEEK_OFFSET) return;
         currentWeekOffset++;
+        pendingWeekSlideDir = 'next';
         selectedDate = getFirstAvailableDay(currentWeekOffset);
         renderCalendarDays();
         loadSlotsForSelectedDate();
@@ -3364,21 +3468,65 @@ function showToast(message) {
     }, 2800);
 }
 
-// Service Selection & Direct Booking
+// Service Selection & Direct Booking (synchronisé entre cartes services, pilules rapides et modale)
 const serviceSelectBtns = document.querySelectorAll('.service-select-btn');
 const serviceCards = document.querySelectorAll('.service-card');
+const serviceQuickPills = document.querySelectorAll('.service-quick-pill');
 const serviceSelectInput = document.getElementById('booking-service');
+const customBookingWidget = document.getElementById('custom-booking');
 
-function handleServiceSelect(serviceVal) {
-    if (serviceSelectInput && serviceVal) {
+function syncServiceUI(serviceVal) {
+    serviceCards.forEach(card => {
+        card.classList.toggle('selected', card.getAttribute('data-service') === serviceVal);
+    });
+    serviceQuickPills.forEach(pill => {
+        const isMatch = pill.getAttribute('data-service') === serviceVal;
+        pill.classList.toggle('active', isMatch);
+        pill.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+    });
+    if (addonShampooWrap && serviceVal) {
+        if (serviceVal.startsWith('Shampoing')) {
+            addonShampooWrap.style.display = 'none';
+            if (addonShampooInput) addonShampooInput.checked = false;
+        } else {
+            addonShampooWrap.style.display = 'flex';
+        }
+    }
+}
+
+function handleServiceSelect(serviceVal, { pulseBooking = true, toast = true } = {}) {
+    if (!serviceVal) return;
+    if (serviceSelectInput) {
         serviceSelectInput.value = serviceVal;
+    }
+    syncServiceUI(serviceVal);
+    if (pulseBooking && customBookingWidget) {
+        customBookingWidget.classList.remove('booking-pulse');
+        void customBookingWidget.offsetWidth;
+        customBookingWidget.classList.add('booking-pulse');
+    }
+    if (toast) {
         const cleanName = serviceVal.split('(')[0].trim();
         showToast(`✂️ Service : ${cleanName}`);
     }
 }
 
+if (serviceSelectInput) {
+    syncServiceUI(serviceSelectInput.value);
+    serviceSelectInput.addEventListener('change', () => {
+        syncServiceUI(serviceSelectInput.value);
+    });
+}
+
+serviceQuickPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+        const serviceVal = pill.getAttribute('data-service');
+        if (serviceVal) handleServiceSelect(serviceVal, { pulseBooking: false, toast: true });
+    });
+});
+
 serviceSelectBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
+    btn.addEventListener('click', () => {
         const serviceVal = btn.getAttribute('data-service');
         if (serviceVal) handleServiceSelect(serviceVal);
     });
