@@ -46,8 +46,8 @@
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css?v=2.51">
-    <link rel="stylesheet" href="fx.css?v=1.5">
+    <link rel="stylesheet" href="style.css?v=2.52">
+    <link rel="stylesheet" href="fx.css?v=1.6">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
     <style id="hw-style">
@@ -860,73 +860,105 @@
                 <img src="images/IMG_1006.jpg" alt="Intérieur du salon Barber c l'hair à Aulnoye-Aymeries" class="hero-img" width="1600" height="1200" fetchpriority="high" decoding="async">
             </div>
             <div class="hero-content container">
-                <div class="hero-badge hero-stagger" style="--stagger: 0">
-                    <i data-feather="star"></i> 4.8 SUR GOOGLE • BARBIER À AULNOYE-AYMERIES
-                </div>
-                <div class="open-status hero-stagger" style="--stagger: 1" data-open-status aria-live="polite">
-                    <span class="open-status-dot"></span>
-                    <span class="open-status-text">Horaires…</span>
-                </div>
-                <div class="hw-edition-badge hero-stagger" style="--stagger: 1">
-                    🎃 &nbsp;ÉDITION HALLOWEEN 2026&nbsp; 🎃
-                </div>
-                <div class="xmas-edition-badge hero-stagger" style="--stagger: 1">
-                    ✨ &nbsp;FÊTES DE FIN D'ANNÉE&nbsp; ❄️
-                </div>
-                <h1 class="hero-title hero-stagger" style="--stagger: 2">L'Art de la Coiffure <br><span>& de la Barbe.</span></h1>
-                <p class="hero-description hero-stagger" style="--stagger: 3">
-                    Plus qu'un simple salon, une véritable expérience de soin pour l'homme moderne. Entrez dans l'univers d'exception Barber c l'hair.
-                </p>
-
-                <!-- 🍾 Compte à rebours Nouvel An 2027 -->
-                <div class="xmas-countdown-box hero-stagger" style="--stagger: 4" id="xmas-countdown-box">
-                    <div class="xmas-countdown-title">
-                        <span>🍾 Cap sur 2027</span>
-                        <span class="xmas-countdown-sub">• Soyez prêt pour le Réveillon</span>
+                <div class="hero-main">
+                    <div class="hero-top-pills hero-stagger" style="--stagger: 0">
+                        <div class="hero-badge">
+                            <i data-feather="star"></i> 4.8 SUR GOOGLE • AULNOYE-AYMERIES
+                        </div>
+                        <div class="open-status" data-open-status aria-live="polite">
+                            <span class="open-status-dot"></span>
+                            <span class="open-status-text">Horaires…</span>
+                        </div>
                     </div>
-                    <div class="xmas-countdown-timer">
-                        <div class="xmas-countdown-item">
-                            <span class="xmas-countdown-num" id="cd-days">00</span>
-                            <span class="xmas-countdown-lbl">Jours</span>
-                        </div>
-                        <span class="xmas-countdown-sep">:</span>
-                        <div class="xmas-countdown-item">
-                            <span class="xmas-countdown-num" id="cd-hours">00</span>
-                            <span class="xmas-countdown-lbl">Heures</span>
-                        </div>
-                        <span class="xmas-countdown-sep">:</span>
-                        <div class="xmas-countdown-item">
-                            <span class="xmas-countdown-num" id="cd-mins">00</span>
-                            <span class="xmas-countdown-lbl">Min</span>
-                        </div>
-                        <span class="xmas-countdown-sep">:</span>
-                        <div class="xmas-countdown-item">
-                            <span class="xmas-countdown-num" id="cd-secs">00</span>
-                            <span class="xmas-countdown-lbl">Sec</span>
-                        </div>
+                    <div class="hw-edition-badge hero-stagger" style="--stagger: 1">
+                        🎃 &nbsp;ÉDITION HALLOWEEN 2026&nbsp; 🎃
+                    </div>
+                    <div class="xmas-edition-badge hero-stagger" style="--stagger: 1">
+                        ✨ &nbsp;FÊTES DE FIN D'ANNÉE&nbsp; ❄️
+                    </div>
+                    <h1 class="hero-title hero-stagger" style="--stagger: 2">L'Art de la Coiffure <br><span>& de la Barbe.</span></h1>
+                    <p class="hero-description hero-stagger" style="--stagger: 3">
+                        Plus qu'un simple salon, une véritable expérience de soin pour l'homme moderne. Entrez dans l'univers d'exception Barber c l'hair.
+                    </p>
+
+                    <div class="hero-btns hero-stagger" style="--stagger: 4">
+                        <a href="#booking" class="btn btn-accent">Prendre Rendez-vous</a>
+                        <a href="#services" class="btn btn-outline">Découvrir les Tarifs</a>
+                    </div>
+                    <a href="#app" class="hero-app-link hero-stagger" style="--stagger: 5" data-hide-standalone>📲 Installez notre appli gratuite →</a>
+                    <div class="hero-features hero-stagger" style="--stagger: 6">
+                        <div class="hero-feature-item"><i data-feather="check-circle"></i> Rendez-vous instantané en ligne</div>
+                        <div class="hero-feature-item"><i data-feather="check-circle"></i> Coiffures & dégradés de précision</div>
+                        <div class="hero-feature-item"><i data-feather="check-circle"></i> Parkings gratuits à proximité</div>
                     </div>
                 </div>
 
-                <!-- 🎁 Annonce Grosses Promos de Décembre -->
-                <a href="#booking" class="dec-promo-hero hero-stagger" style="--stagger: 4" aria-label="Grosses promotions tout le mois de décembre - Réserver un créneau">
-                    <div class="dec-promo-pill">🎁 Événement Décembre</div>
-                    <div class="dec-promo-body">
-                        <strong class="dec-promo-title">Grosses promos tout le mois de décembre !</strong>
-                        <span class="dec-promo-text">Des offres exceptionnelles vous attendent au salon pour préparer les fêtes avec style.</span>
+                <!-- Panneau Bento Studio à droite sur desktop -->
+                <aside class="hero-panel hero-stagger" style="--stagger: 3" aria-label="Aperçu du salon et offres en cours">
+                    <div class="hero-panel-header">
+                        <span class="hero-panel-eyebrow"><span class="hero-panel-pulse"></span> Salon & Réservation</span>
+                        <span class="hero-panel-city">33 Rue de l'Hôtel de Ville</span>
                     </div>
-                    <span class="dec-promo-cta">En profiter <i data-feather="arrow-right"></i></span>
-                </a>
 
-                <div class="hero-btns hero-stagger" style="--stagger: 5">
-                    <a href="#booking" class="btn btn-accent">Prendre Rendez-vous</a>
-                    <a href="#services" class="btn btn-outline">Découvrir les Tarifs</a>
-                </div>
-                <a href="#app" class="hero-app-link hero-stagger" style="--stagger: 6" data-hide-standalone>📲 Installez notre appli gratuite →</a>
-                <div class="hero-features hero-stagger" style="--stagger: 7">
-                    <div class="hero-feature-item"><i data-feather="check-circle"></i> Rendez-vous instantané en ligne</div>
-                    <div class="hero-feature-item"><i data-feather="check-circle"></i> Coiffures & dégradés de précision</div>
-                    <div class="hero-feature-item"><i data-feather="check-circle"></i> Parkings gratuits à proximité</div>
-                </div>
+                    <!-- 🎁 Annonce Grosses Promos de Décembre -->
+                    <a href="#booking" class="dec-promo-hero" aria-label="Grosses promotions tout le mois de décembre - Réserver un créneau">
+                        <div class="dec-promo-pill">🎁 Événement Décembre</div>
+                        <div class="dec-promo-body">
+                            <strong class="dec-promo-title">Grosses promos tout le mois de décembre !</strong>
+                            <span class="dec-promo-text">Des offres exceptionnelles vous attendent au salon pour préparer les fêtes avec style.</span>
+                        </div>
+                        <span class="dec-promo-cta">En profiter <i data-feather="arrow-right"></i></span>
+                    </a>
+
+                    <!-- 🍾 Compte à rebours Nouvel An 2027 -->
+                    <div class="xmas-countdown-box" id="xmas-countdown-box">
+                        <div class="xmas-countdown-title">
+                            <span>🍾 Cap sur 2027</span>
+                            <span class="xmas-countdown-sub">• Prêt pour le Réveillon</span>
+                        </div>
+                        <div class="xmas-countdown-timer">
+                            <div class="xmas-countdown-item">
+                                <span class="xmas-countdown-num" id="cd-days">00</span>
+                                <span class="xmas-countdown-lbl">Jours</span>
+                            </div>
+                            <span class="xmas-countdown-sep">:</span>
+                            <div class="xmas-countdown-item">
+                                <span class="xmas-countdown-num" id="cd-hours">00</span>
+                                <span class="xmas-countdown-lbl">Heures</span>
+                            </div>
+                            <span class="xmas-countdown-sep">:</span>
+                            <div class="xmas-countdown-item">
+                                <span class="xmas-countdown-num" id="cd-mins">00</span>
+                                <span class="xmas-countdown-lbl">Min</span>
+                            </div>
+                            <span class="xmas-countdown-sep">:</span>
+                            <div class="xmas-countdown-item">
+                                <span class="xmas-countdown-num" id="cd-secs">00</span>
+                                <span class="xmas-countdown-lbl">Sec</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-panel-rates">
+                        <a href="#booking" class="hero-rate-row" data-service-jump="Coupe Homme (14€)">
+                            <span>Coupe Homme</span>
+                            <strong>14 €</strong>
+                        </a>
+                        <a href="#booking" class="hero-rate-row is-featured" data-service-jump="Coupe + Barbe (20€)">
+                            <span>Formule Complète <small>Best-Seller</small></span>
+                            <strong>20 €</strong>
+                        </a>
+                        <a href="#booking" class="hero-rate-row" data-service-jump="Taille & Barbe (10€)">
+                            <span>Taille de Barbe</span>
+                            <strong>10 €</strong>
+                        </a>
+                    </div>
+
+                    <div class="hero-panel-footer">
+                        <span><i data-feather="clock"></i> Mar–Sam 9h–19h • Dim 10h–14h</span>
+                        <a href="tel:0749153855" class="hero-panel-tel"><i data-feather="phone"></i> 07 49 15 38 55</a>
+                    </div>
+                </aside>
             </div>
             <div class="hero-scroll">
                 <span>Découvrir</span>
@@ -1008,10 +1040,33 @@
                 </div>
             </div>
 
-            <div class="services-grid">
+            <div class="services-grid services-bento">
+                <div class="service-card featured service-card--hero reveal" data-service="Coupe + Barbe (20€)">
+                    <span class="service-badge">Le Best-Seller</span>
+                    <div class="service-featured-main">
+                        <div class="service-head-row">
+                            <div class="service-icon"><i data-feather="award"></i></div>
+                            <span class="service-meta"><i data-feather="clock"></i> ~45 min • Tout compris</span>
+                        </div>
+                        <h3 class="service-name">Formule Complète</h3>
+                        <p class="service-desc">Coupe homme sur-mesure + Taille et entretien complet de la barbe.</p>
+                        <div class="service-included-chips">
+                            <span>✂️ Coupe sur-mesure</span>
+                            <span>🪒 Contours & barbe</span>
+                            <span>💧 Soin hydratant</span>
+                        </div>
+                    </div>
+                    <div class="service-footer">
+                        <span class="service-price">20.00 €</span>
+                        <a href="#booking" class="service-select-btn" data-service="Coupe + Barbe (20€)">Choisir <i data-feather="arrow-right"></i></a>
+                    </div>
+                </div>
+
                 <div class="service-card reveal" data-service="Coupe Homme (14€)">
-                    <div class="service-icon"><i data-feather="scissors"></i></div>
-                    <span class="service-meta"><i data-feather="clock"></i> ~30 min</span>
+                    <div class="service-head-row">
+                        <div class="service-icon"><i data-feather="scissors"></i></div>
+                        <span class="service-meta"><i data-feather="clock"></i> ~30 min</span>
+                    </div>
                     <h3 class="service-name">Coupe Homme</h3>
                     <p class="service-desc">Coupe sur-mesure, fondu de nuque et coiffage professionnel.</p>
                     <div class="service-footer">
@@ -1020,21 +1075,11 @@
                     </div>
                 </div>
 
-                <div class="service-card featured reveal" data-service="Coupe + Barbe (20€)">
-                    <span class="service-badge">Le Best-Seller</span>
-                    <div class="service-icon"><i data-feather="award"></i></div>
-                    <span class="service-meta"><i data-feather="clock"></i> ~45 min • Tout compris</span>
-                    <h3 class="service-name">Formule Complète</h3>
-                    <p class="service-desc">Coupe homme sur-mesure + Taille et entretien complet de la barbe.</p>
-                    <div class="service-footer">
-                        <span class="service-price">20.00 €</span>
-                        <a href="#booking" class="service-select-btn" data-service="Coupe + Barbe (20€)">Choisir <i data-feather="arrow-right"></i></a>
-                    </div>
-                </div>
-
                 <div class="service-card reveal" data-service="Taille & Barbe (10€)">
-                    <div class="service-icon"><i data-feather="user-check"></i></div>
-                    <span class="service-meta"><i data-feather="clock"></i> ~20 min • Soin inclus</span>
+                    <div class="service-head-row">
+                        <div class="service-icon"><i data-feather="user-check"></i></div>
+                        <span class="service-meta"><i data-feather="clock"></i> ~20 min • Soin inclus</span>
+                    </div>
                     <h3 class="service-name">Taille de Barbe</h3>
                     <p class="service-desc">Taille de précision, traçage des contours et soin hydratant de finition.</p>
                     <div class="service-footer">
@@ -1044,8 +1089,10 @@
                 </div>
 
                 <div class="service-card reveal" data-service="Coupe Enfant (10€)">
-                    <div class="service-icon"><i data-feather="smile"></i></div>
-                    <span class="service-meta"><i data-feather="clock"></i> ~25 min • -12 ans</span>
+                    <div class="service-head-row">
+                        <div class="service-icon"><i data-feather="smile"></i></div>
+                        <span class="service-meta"><i data-feather="clock"></i> ~25 min • -12 ans</span>
+                    </div>
                     <h3 class="service-name">Coupe Enfant</h3>
                     <p class="service-desc">Pour les moins de 12 ans. Une coupe tendance adaptée à leur style.</p>
                     <div class="service-footer">
@@ -1055,8 +1102,10 @@
                 </div>
 
                 <div class="service-card reveal" data-service="Shampoing (5€)">
-                    <div class="service-icon"><i data-feather="droplet"></i></div>
-                    <span class="service-meta"><i data-feather="clock"></i> ~10 min • Détente</span>
+                    <div class="service-head-row">
+                        <div class="service-icon"><i data-feather="droplet"></i></div>
+                        <span class="service-meta"><i data-feather="clock"></i> ~10 min • Détente</span>
+                    </div>
                     <h3 class="service-name">Shampoing</h3>
                     <p class="service-desc">Shampoing professionnel et massage du cuir chevelu.</p>
                     <div class="service-footer">
@@ -1066,8 +1115,10 @@
                 </div>
 
                 <div class="service-card reveal" data-service="Forfait Senior (10€)">
-                    <div class="service-icon"><i data-feather="users"></i></div>
-                    <span class="service-meta"><i data-feather="clock"></i> ~30 min • Tarif doux</span>
+                    <div class="service-head-row">
+                        <div class="service-icon"><i data-feather="users"></i></div>
+                        <span class="service-meta"><i data-feather="clock"></i> ~30 min • Tarif doux</span>
+                    </div>
                     <h3 class="service-name">Forfait Senior</h3>
                     <p class="service-desc">Tarif préférentiel pour nos aînés avec tout le savoir-faire du salon.</p>
                     <div class="service-footer">
@@ -1083,11 +1134,21 @@
             <div class="about-grid">
                 <div class="about-img">
                     <img src="images/IMG_1007.jpg" alt="Poste de coupe du salon Barber c l'hair" width="1200" height="1600" loading="lazy" decoding="async">
+                    <div class="about-img-badge">
+                        <span class="about-img-badge-dot"></span>
+                        <span>Barber c l'hair • Aulnoye-Aymeries</span>
+                    </div>
                 </div>
                 <div class="about-content">
+                    <span class="section-eyebrow reveal">Savoir-faire & Style</span>
                     <h2 class="section-title reveal">L'Esprit Barber c l'hair</h2>
                     <p class="reveal">Fondé sur la passion du métier et le souci du détail, Barber c l'hair est né d'une volonté simple : offrir à chaque homme un moment d'exception. </p>
                     <p class="reveal">Dans un cadre épuré où le noir et le blanc s'unissent pour une élégance intemporelle, nous mettons en avant l'essentiel : votre style. Nos barbiers experts allient techniques traditionnelles et tendances modernes pour un résultat impeccable.</p>
+                    <div class="about-highlights reveal">
+                        <span>✂️ Dégradés de précision</span>
+                        <span>🪒 Soins barbe & contours</span>
+                        <span>🧼 Hygiène irréprochable</span>
+                    </div>
                     <div class="about-stats reveal">
                         <div class="stat">
                             <span class="stat-num">10+</span>
@@ -1305,11 +1366,24 @@
 
         <!-- FAQ Section -->
         <section class="faq section container">
-            <div class="section-header">
-                <h2 class="section-title">Questions Fréquentes</h2>
-                <div class="section-line"></div>
-            </div>
-            <div class="faq-grid">
+            <div class="faq-layout">
+                <div class="faq-sidebar">
+                    <div class="section-header faq-header-left">
+                        <span class="section-eyebrow">Infos Pratiques</span>
+                        <h2 class="section-title">Questions Fréquentes</h2>
+                        <div class="section-line"></div>
+                        <p class="faq-subtitle">Tout savoir avant de passer au salon : paiement, durée, soins et stationnement.</p>
+                    </div>
+                    <div class="faq-help-card reveal">
+                        <strong>Une autre question ?</strong>
+                        <p>Notre équipe vous répond directement par téléphone ou WhatsApp.</p>
+                        <div class="faq-help-actions">
+                            <a href="tel:0749153855" class="btn btn-outline"><i data-feather="phone"></i> Appeler</a>
+                            <a href="https://wa.me/33749153855" target="_blank" rel="noopener" class="btn btn-accent"><i data-feather="message-circle"></i> WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-grid">
                 <div class="faq-item reveal">
                     <h3 class="faq-heading">
                         <button type="button" class="faq-question" aria-expanded="false">
@@ -1375,6 +1449,7 @@
                         </div>
                     </div>
                 </div>
+            </div>
             </div>
         </section>
 
@@ -1736,21 +1811,34 @@
 
         <!-- Contact Section -->
         <section class="contact section container" id="contact">
-            <div class="contact-grid">
-                <div class="contact-info" style="grid-column: 1 / -1; max-width: 800px; margin: 0 auto;">
-                    <h2 class="section-title reveal" style="text-align: center;">Nous Trouver</h2>
-                    <div class="contact-img reveal" style="margin-bottom: 2rem; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; height: 350px;">
-                        <img src="images/IMG_1006.jpg" alt="Façade et intérieur du salon, 33 rue de l'hôtel de ville" width="1600" height="1200" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover;">
+            <div class="section-header">
+                <span class="section-eyebrow">Au Cœur d'Aulnoye-Aymeries</span>
+                <h2 class="section-title reveal">Nous Trouver</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contact-bento">
+                <div class="contact-visual-card reveal">
+                    <div class="contact-img">
+                        <img src="images/IMG_1006.jpg" alt="Façade et intérieur du salon, 33 rue de l'hôtel de ville" width="1600" height="1200" loading="lazy" decoding="async">
                     </div>
-                    <div class="contact-details" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
-                        <div class="contact-item reveal">
-                            <i data-feather="map-pin"></i>
-                            <div>
-                                <h3>Adresse</h3>
-                                <p>33 rue de l'hôtel de ville, 59620 Aulnoye-Aymeries</p>
-                                <a href="https://maps.google.com/?q=33+rue+de+l%27hotel+de+ville+59620+Aulnoye-Aymeries" target="_blank" rel="noopener" class="contact-link">Ouvrir dans Google Maps ↗</a>
-                            </div>
+                    <div class="contact-visual-overlay">
+                        <div class="contact-visual-meta">
+                            <span class="contact-visual-tag"><i data-feather="map-pin"></i> 33 rue de l'hôtel de ville</span>
+                            <strong>59620 Aulnoye-Aymeries</strong>
                         </div>
+                        <div class="contact-visual-actions">
+                            <a href="https://maps.google.com/?q=33+rue+de+l%27hotel+de+ville+59620+Aulnoye-Aymeries" target="_blank" rel="noopener" class="btn btn-accent">
+                                <i data-feather="navigation"></i> Itinéraire GPS
+                            </a>
+                            <a href="tel:0749153855" class="btn btn-outline">
+                                <i data-feather="phone"></i> 07 49 15 38 55
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-side-stack">
+                    <div class="contact-details-bento">
                         <div class="contact-item reveal">
                             <i data-feather="clock"></i>
                             <div>
@@ -1759,13 +1847,13 @@
                                     <span class="open-status-dot"></span>
                                     <span class="open-status-text">Horaires…</span>
                                 </div>
-                                <p>Mar - Jeu: 09:00 - 19:00<br>Ven: 09:00 - 12:30 / 14:00 - 19:00<br>Sam: 09:00 - 19:00<br>Dim: 10:00 - 14:00</p>
+                                <p>Mar - Jeu : 09h00 - 19h00<br>Ven : 09h00 - 12h30 / 14h00 - 19h00<br>Sam : 09h00 - 19h00 • Dim : 10h00 - 14h00</p>
                             </div>
                         </div>
                         <div class="contact-item reveal">
-                            <i data-feather="phone"></i>
+                            <i data-feather="mail"></i>
                             <div>
-                                <h3>Contact</h3>
+                                <h3>Contact Direct</h3>
                                 <p><a href="tel:0749153855" class="contact-link">07 49 15 38 55</a><br><a href="mailto:belgharbiismail@gmail.com" class="contact-link">belgharbiismail@gmail.com</a></p>
                             </div>
                         </div>
@@ -1851,7 +1939,7 @@
     <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
 
     <!-- Scripts -->
-    <script src="script.js?v=2.56"></script>
+    <script src="script.js?v=2.57"></script>
     <script src="fx.js?v=1.4" defer></script>
     <script>
         if (window.feather) feather.replace();

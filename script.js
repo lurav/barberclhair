@@ -136,6 +136,8 @@ if (galleryFilterBtns.length && galleryItems.length) {
                 item.classList.add('is-hidden');
             }
         });
+        const gridEl = document.getElementById('gallery-grid');
+        if (gridEl) gridEl.classList.toggle('is-filtered', filter !== 'all');
     };
 
     galleryFilterBtns.forEach(btn => {
@@ -3528,6 +3530,13 @@ serviceQuickPills.forEach(pill => {
 serviceSelectBtns.forEach(btn => {
     btn.addEventListener('click', () => {
         const serviceVal = btn.getAttribute('data-service');
+        if (serviceVal) handleServiceSelect(serviceVal);
+    });
+});
+
+document.querySelectorAll('[data-service-jump]').forEach(link => {
+    link.addEventListener('click', () => {
+        const serviceVal = link.getAttribute('data-service-jump');
         if (serviceVal) handleServiceSelect(serviceVal);
     });
 });

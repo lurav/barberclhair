@@ -4870,6 +4870,683 @@ html { scrollbar-width: thin; scrollbar-color: rgba(212,175,55,0.5) #0a0a0a; }
 }
 
 /* ============================================================
+   🏗️ FORMAT MODERNE : HERO SPLIT, BENTO TARIFS, GALERIE, FAQ & CONTACT
+   ============================================================ */
+.section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.85rem;
+    margin-bottom: 0.85rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-gold-light);
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+/* ── Hero Split Bento ── */
+.hero.section {
+    min-height: min(100svh, 920px);
+    padding: 6.75rem 0 4rem;
+}
+.hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.16fr) minmax(320px, 0.84fr);
+    gap: clamp(2rem, 4vw, 3.75rem);
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+.hero-main {
+    min-width: 0;
+}
+.hero-top-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.2rem;
+}
+.hero-top-pills .hero-badge {
+    margin-bottom: 0;
+    padding: 0.42rem 0.95rem;
+    font-size: 0.74rem;
+}
+.hero-top-pills .open-status {
+    margin: 0;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.78rem;
+}
+.hero-main .hero-description {
+    margin-bottom: 1.85rem;
+}
+.hero-main .hero-btns {
+    margin-bottom: 1.15rem;
+}
+.hero-main .hero-app-link {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+.hero-main .hero-features {
+    padding-top: 1.35rem;
+    gap: 1rem 1.75rem;
+}
+
+/* Panneau Studio Bento à droite */
+.hero-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.4rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, rgba(20, 20, 24, 0.82), rgba(8, 8, 10, 0.9));
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(22px) saturate(1.4);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+}
+.hero-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hero-panel-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-gold-light);
+}
+.hero-panel-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 10px var(--accent-gold);
+}
+.hero-panel-city {
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 500;
+}
+.hero-panel .dec-promo-hero {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    gap: 0.65rem;
+}
+.hero-panel .dec-promo-body {
+    flex: 1 1 100%;
+}
+.hero-panel .dec-promo-cta {
+    margin-left: 0;
+}
+.hero-panel .xmas-countdown-box {
+    width: 100%;
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+}
+.hero-panel .xmas-countdown-timer {
+    width: 100%;
+    justify-content: space-between;
+}
+.hero-panel .xmas-countdown-item {
+    flex: 1;
+    min-width: 0;
+}
+.hero-panel-rates {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+.hero-rate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 0.95rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #fff;
+    transition: transform 0.25s var(--ease-soft, ease), border-color 0.25s ease, background 0.25s ease;
+}
+.hero-rate-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+.hero-rate-row small {
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    color: var(--accent-gold-light);
+    font-size: 0.64rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.hero-rate-row strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.08rem;
+    color: var(--accent-gold-light);
+    white-space: nowrap;
+}
+.hero-rate-row:hover {
+    transform: translateX(4px);
+    border-color: rgba(212, 175, 55, 0.55);
+    background: rgba(212, 175, 55, 0.1);
+}
+.hero-rate-row.is-featured {
+    border-color: rgba(212, 175, 55, 0.38);
+    background: rgba(212, 175, 55, 0.08);
+}
+.hero-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.76rem;
+    color: var(--text-light);
+}
+.hero-panel-footer span,
+.hero-panel-tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.hero-panel-footer svg {
+    width: 13px;
+    height: 13px;
+    color: var(--accent-gold);
+}
+.hero-panel-tel {
+    color: var(--accent-gold-light);
+    font-weight: 700;
+}
+.hero-scroll {
+    bottom: 1.15rem;
+}
+@media screen and (max-height: 760px), screen and (max-width: 992px) {
+    .hero-scroll { display: none; }
+}
+@media screen and (max-width: 992px) {
+    .hero.section {
+        min-height: auto;
+        padding: calc(6.5rem + env(safe-area-inset-top, 0px)) 0 3rem;
+    }
+    .about-img {
+        min-height: 320px;
+    }
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+    .hero-btns {
+        flex-direction: row;
+        gap: 0.75rem;
+    }
+    .hero-btns .btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 0.9rem 1.2rem;
+    }
+    .hero-panel {
+        padding: 1.1rem;
+        border-radius: 22px;
+    }
+}
+@media (display-mode: standalone) {
+    .hero.section { padding-top: calc(8.5rem + env(safe-area-inset-top, 0px)); }
+}
+@media (display-mode: standalone) and (max-width: 768px) {
+    .hero.section { padding-top: calc(7.75rem + env(safe-area-inset-top, 0px)); }
+}
+
+/* ── Services Bento ── */
+.services-grid.services-bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.35rem;
+    padding-top: 16px;
+}
+.services-bento .service-card {
+    grid-column: span 4;
+    padding: 1.85rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.services-bento .service-card:nth-child(5),
+.services-bento .service-card:nth-child(6) {
+    grid-column: span 6;
+}
+.services-bento .service-card--hero {
+    grid-column: span 12;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.15rem 2.4rem;
+}
+.service-featured-main {
+    flex: 1;
+    min-width: 0;
+}
+.service-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+}
+.services-bento .service-icon {
+    margin-bottom: 0;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+}
+.services-bento .service-meta {
+    margin-bottom: 0;
+}
+.services-bento .service-desc {
+    margin-bottom: 1.25rem;
+}
+.service-included-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: -0.25rem;
+}
+.service-included-chips span {
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+}
+.services-bento .service-card--hero .service-footer {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: 2rem;
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+.services-bento .service-card--hero .service-price {
+    font-size: clamp(1.8rem, 1.4rem + 1vw, 2.35rem);
+}
+@media screen and (max-width: 900px) {
+    .services-grid.services-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .services-bento .service-card,
+    .services-bento .service-card:nth-child(5) {
+        grid-column: span 1;
+    }
+    .services-bento .service-card--hero,
+    .services-bento .service-card:nth-child(6) {
+        grid-column: span 2;
+    }
+    .services-bento .service-card--hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.25rem;
+        padding: 1.85rem 1.5rem;
+    }
+    .services-bento .service-card--hero .service-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-left: 0;
+        padding-top: 1rem;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+}
+@media screen and (max-width: 600px) {
+    .services-grid.services-bento {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .services-bento .service-card,
+    .services-bento .service-card--hero,
+    .services-bento .service-card:nth-child(5),
+    .services-bento .service-card:nth-child(6) {
+        grid-column: span 1;
+        padding: 1.45rem 1.2rem;
+    }
+}
+
+/* ── About Studio Frame & Chips ── */
+.about-img {
+    border-radius: var(--radius-lg);
+}
+.about-img-badge {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(8, 8, 10, 0.8);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+}
+.about-img-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    box-shadow: 0 0 10px var(--accent-gold);
+}
+.about-content .section-title {
+    text-align: left;
+}
+.about-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.25rem;
+}
+.about-highlights span {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Galerie Bento Mosaïque ── */
+#gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 215px;
+    grid-auto-flow: dense;
+    gap: 1rem;
+}
+#gallery-grid .gallery-item {
+    height: auto;
+}
+#gallery-grid:not(.is-filtered) .gallery-item:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+#gallery-grid:not(.is-filtered) .gallery-item:nth-child(2),
+#gallery-grid:not(.is-filtered) .gallery-item:nth-child(5) {
+    grid-row: span 2;
+}
+#gallery-grid:not(.is-filtered) .gallery-item:nth-child(10) {
+    grid-column: span 2;
+}
+#gallery-grid.is-filtered {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-auto-rows: 290px;
+}
+@media screen and (max-width: 900px) {
+    #gallery-grid,
+    #gallery-grid.is-filtered {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 195px;
+        gap: 0.75rem;
+    }
+    #gallery-grid:not(.is-filtered) .gallery-item:nth-child(2),
+    #gallery-grid:not(.is-filtered) .gallery-item:nth-child(5),
+    #gallery-grid:not(.is-filtered) .gallery-item:nth-child(10) {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+    #gallery-grid:not(.is-filtered) .gallery-item:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+}
+
+/* ── FAQ Split Sticky Layout ── */
+.faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+}
+.faq-sidebar {
+    position: sticky;
+    top: 105px;
+}
+.faq-header-left {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+.faq-header-left .section-line,
+.faq-header-left .section-title::after {
+    margin-left: 0;
+}
+.faq-subtitle {
+    margin-top: 1rem;
+    color: var(--text-light);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+.faq-help-card {
+    padding: 1.35rem;
+    border-radius: var(--radius-md);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-soft);
+}
+.faq-help-card strong {
+    display: block;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 0.35rem;
+}
+.faq-help-card p {
+    font-size: 0.84rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+.faq-help-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.faq-help-actions .btn {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.faq-help-actions svg {
+    width: 15px;
+    height: 15px;
+}
+.faq-layout .faq-grid {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+}
+@media screen and (max-width: 992px) {
+    .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .faq-sidebar {
+        position: static;
+    }
+    .faq-header-left {
+        text-align: center;
+    }
+    .faq-header-left .section-line,
+    .faq-header-left .section-title::after {
+        margin-left: auto;
+    }
+    .faq-help-card {
+        text-align: center;
+    }
+    .faq-help-actions {
+        justify-content: center;
+    }
+}
+
+/* ── Contact Bento 2 Colonnes ── */
+.contact-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.75rem;
+    align-items: stretch;
+}
+.contact-visual-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-shadow: var(--shadow-soft);
+}
+.contact-visual-card .contact-img {
+    position: absolute;
+    inset: 0;
+    height: 100% !important;
+    margin: 0 !important;
+    border: 0;
+    border-radius: 0 !important;
+}
+.contact-visual-card .contact-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 8%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.15) 100%);
+}
+.contact-visual-overlay {
+    position: relative;
+    z-index: 2;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.contact-visual-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.contact-visual-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-gold-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+.contact-visual-tag svg {
+    width: 15px;
+    height: 15px;
+}
+.contact-visual-meta strong {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.65rem);
+    color: #fff;
+}
+.contact-visual-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.contact-visual-actions .btn {
+    padding: 0.72rem 1.25rem;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+.contact-visual-actions svg {
+    width: 15px;
+    height: 15px;
+}
+.contact-side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.contact-details-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+.contact-side-stack .contact-item {
+    padding: 1.2rem;
+    gap: 0.9rem;
+    flex-direction: column;
+}
+.contact-side-stack .local-seo-card {
+    margin-top: 0;
+    padding: 1.5rem;
+    flex: 1;
+}
+@media screen and (max-width: 920px) {
+    .contact-bento {
+        grid-template-columns: 1fr;
+    }
+    .contact-visual-card {
+        min-height: 320px;
+    }
+}
+@media screen and (max-width: 580px) {
+    .contact-details-bento {
+        grid-template-columns: 1fr;
+    }
+    .contact-visual-overlay {
+        padding: 1.2rem;
+    }
+    .contact-visual-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ============================================================
    🖨️ IMPRESSION PROPRE DU PLANNING DU SALON
    ============================================================ */
 @media print {
