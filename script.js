@@ -286,15 +286,21 @@ try {
     console.error("Erreur Firebase:", err);
 }
 
-// ── Fermetures exceptionnelles / Jours bloqués par le salon ──
+// ── Fermetures exceptionnelles / Jours bloqués par le salon (temps réel) ──
 const closedDays = new Set();
-async function loadClosures() {
+let unsubscribeClosures = null;
+function loadClosures() {
     if (!db) return;
+    if (unsubscribeClosures) return;
     try {
-        const snap = await db.collection('closures').get();
-        closedDays.clear();
-        snap.forEach(doc => { if (doc.id) closedDays.add(doc.id); });
-        renderCalendarDays();
+        unsubscribeClosures = db.collection('closures').onSnapshot((snap) => {
+            closedDays.clear();
+            snap.forEach(doc => { if (doc.id) closedDays.add(doc.id); });
+            renderCalendarDays();
+            renderSlots(currentBookedMap);
+        }, (e) => {
+            console.warn('Lecture closures :', e);
+        });
     } catch (e) {
         console.warn('Lecture closures :', e);
     }
@@ -1009,6 +1015,8 @@ function openBookingModal(time) {
     if (window.feather) feather.replace();
 }
 
+let ignoreNextPopstate = false;
+
 function closeBookingModal(fromHistory = false) {
     if (!bookingModal || !bookingModal.classList.contains('show')) return;
     bookingModal.classList.remove('show');
@@ -1028,6 +1036,7 @@ function closeBookingModal(fromHistory = false) {
     if (addonShampoo) addonShampoo.checked = false;
 
     if (!fromHistory && history.state && history.state.modal === 'booking') {
+        ignoreNextPopstate = true;
         history.back();
     }
 }
@@ -1209,6 +1218,9 @@ if (bookingForm) {
                     createdAt: new Date().toISOString()
                 });
                 renderActiveBookingBanner();
+            }
+            if (typeof adminDayBookingsCache !== 'undefined') {
+                adminDayBookingsCache.delete(currentSlotForBooking.dateIso);
             }
             loadSlotsForSelectedDate();
 
@@ -2322,6 +2334,8 @@ const adminFilterDate = document.getElementById('admin-filter-date');
 const adminRefreshBtn = document.getElementById('admin-refresh-btn');
 
 let authUser = null;
+let adminSelectedDate = new Date();
+adminSelectedDate.setHours(12, 0, 0, 0);
 
 if (typeof firebase !== 'undefined' && firebase.auth) {
     firebase.auth().onAuthStateChanged(user => {
@@ -2355,6 +2369,8 @@ if (typeof firebase !== 'undefined' && firebase.auth) {
 
 function openAdminModal() {
     if (!adminModal) return;
+    adminSelectedDate = new Date();
+    adminSelectedDate.setHours(12, 0, 0, 0);
     adminModal.classList.add('show');
     adminModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -2392,6 +2408,7 @@ function closeAdminModal(fromHistory = false) {
     document.body.style.overflow = '';
 
     if (!fromHistory && history.state && history.state.modal === 'admin') {
+        ignoreNextPopstate = true;
         history.back();
     }
 }
@@ -2409,17 +2426,12 @@ if (adminTopBackBtn) adminTopBackBtn.addEventListener('click', () => closeAdminM
 if (adminBottomBackBtn) adminBottomBackBtn.addEventListener('click', () => closeAdminModal());
 if (adminAuthBackBtn) adminAuthBackBtn.addEventListener('click', () => closeAdminModal());
 
-// Navigation par jour dans le planning (◀ jour précédent / jour suivant ▶)
+// Navigation jour par jour dans le planning (strictement ±1 jour, indépendante du calendrier client)
 function changeAdminDay(delta) {
-    const d = new Date(selectedDate);
+    const d = new Date(adminSelectedDate);
+    d.setHours(12, 0, 0, 0);
     d.setDate(d.getDate() + delta);
-    // Lundi fermé (1) -> sauter au mardi ou dimanche
-    if (d.getDay() === 1) d.setDate(d.getDate() + (delta >= 0 ? 1 : -1));
-
-    selectedDate = d;
-    currentWeekOffset = weekOffsetOf(selectedDate);
-    renderCalendarDays();
-    loadSlotsForSelectedDate();
+    adminSelectedDate = d;
     showAdminPlanning();
 }
 
@@ -2430,6 +2442,10 @@ if (adminNextDayBtn) adminNextDayBtn.addEventListener('click', () => changeAdmin
 
 // Écouteur global pour fermer les modales avec la touche "Retour" du smartphone
 window.addEventListener('popstate', () => {
+    if (ignoreNextPopstate) {
+        ignoreNextPopstate = false;
+        return;
+    }
     const shortcutModal = document.getElementById('admin-shortcut-modal');
     if (shortcutModal && shortcutModal.classList.contains('show')) {
         shortcutModal.classList.remove('show');
@@ -2651,7 +2667,7 @@ function startAdminRealtimeSync() {
                 });
                 grouped.forEach((list, dateIso) => adminDayBookingsCache.set(dateIso, list));
                 if (adminModal && adminModal.classList.contains('show')) {
-                    const selectedIso = formatDateISO(selectedDate);
+                    const selectedIso = formatDateISO(adminSelectedDate);
                     if (grouped.has(selectedIso)) {
                         renderAdminPlanningView(grouped.get(selectedIso), selectedIso);
                     }
@@ -2842,9 +2858,10 @@ async function showAdminPlanning() {
     if (adminAuthBox) adminAuthBox.style.display = 'none';
     if (adminContentBox) adminContentBox.style.display = 'block';
 
-    const selectedIso = formatDateISO(selectedDate);
+    const selectedIso = formatDateISO(adminSelectedDate);
     if (adminFilterDate) {
-        adminFilterDate.textContent = formatDateFull(selectedDate);
+        const isClosedLabel = adminSelectedDate.getDay() === 1 || closedDays.has(selectedIso);
+        adminFilterDate.textContent = formatDateFull(adminSelectedDate) + (isClosedLabel ? ' (Fermé)' : '');
     }
     if (!adminBookingsList) return;
 
@@ -2951,12 +2968,12 @@ function renderAdminPlanningView(allBookings, selectedIso) {
 
                 remindBtn.onclick = () => {
                     if (pendingReminders.length === 0) {
-                        alert(`Tous les clients avec téléphone pour le ${formatDateFull(selectedDate)} ont déjà été rappelés.`);
+                        alert(`Tous les clients avec téléphone pour le ${formatDateFull(adminSelectedDate)} ont déjà été rappelés.`);
                         return;
                     }
 
                     const names = pendingReminders.map(b => `• ${b.time} - ${b.clientName} (${b.clientPhone})`).join('\n');
-                    const confirmMsg = `Envoyer le rappel SMS automatique à ${pendingReminders.length} client(s) pour le ${formatDateFull(selectedDate)} via votre iPhone ?\n\n${names}`;
+                    const confirmMsg = `Envoyer le rappel SMS automatique à ${pendingReminders.length} client(s) pour le ${formatDateFull(adminSelectedDate)} via votre iPhone ?\n\n${names}`;
                     
                     if (!confirm(confirmMsg)) return;
 
@@ -3034,22 +3051,24 @@ function renderAdminPlanningView(allBookings, selectedIso) {
 
                 toggleDayBtn.onclick = async () => {
                     if (isDayClosed) {
-                        if (confirm(`Réouvrir les réservations pour le ${formatDateFull(selectedDate)} ?`)) {
+                        if (confirm(`Réouvrir les réservations pour le ${formatDateFull(adminSelectedDate)} ?`)) {
                             closedDays.delete(selectedIso);
                             if (db) {
                                 try { await db.collection('closures').doc(selectedIso).delete(); } catch(e){}
                             }
-                            showAdminPlanning();
+                            renderCalendarDays();
                             loadSlotsForSelectedDate();
+                            showAdminPlanning();
                         }
                     } else {
-                        if (confirm(`Bloquer le salon le ${formatDateFull(selectedDate)} ? Aucun client ne pourra réserver sur cette date.`)) {
+                        if (confirm(`Bloquer le salon le ${formatDateFull(adminSelectedDate)} ? Aucun client ne pourra réserver sur cette date.`)) {
                             closedDays.add(selectedIso);
                             if (db) {
                                 try { await db.collection('closures').doc(selectedIso).set({ closedAt: new Date().toISOString() }); } catch(e){}
                             }
-                            showAdminPlanning();
+                            renderCalendarDays();
                             loadSlotsForSelectedDate();
+                            showAdminPlanning();
                         }
                     }
                 };
@@ -3206,7 +3225,10 @@ function renderAdminPlanningView(allBookings, selectedIso) {
                 const cancelBtn = item.querySelector('.admin-cancel-btn');
                 if (cancelBtn) {
                     cancelBtn.addEventListener('click', async () => {
-                        if (confirm(`Annuler le rendez-vous de ${b.clientName} à ${b.time} (${barberName}) ?`)) {
+                        if (!confirm(`Annuler le rendez-vous de ${b.clientName} à ${b.time} (${barberName}) ?`)) return;
+                        cancelBtn.disabled = true;
+                        cancelBtn.style.opacity = '0.5';
+                        try {
                             // 1. Suppression du document dans /bookings
                             await db.collection('bookings').doc(b.id).delete();
 
@@ -3280,6 +3302,11 @@ function renderAdminPlanningView(allBookings, selectedIso) {
                             renderCalendarDays();
                             renderActiveBookingBanner();
                             renderSlots(bookingsCache.get(formatDateISO(selectedDate)) || new Map());
+                        } catch (delErr) {
+                            console.error('Erreur annulation RDV :', delErr);
+                            cancelBtn.disabled = false;
+                            cancelBtn.style.opacity = '';
+                            alert("Impossible d'annuler ce rendez-vous pour le moment. Vérifiez votre connexion et réessayez.");
                         }
                     });
                 }
@@ -3299,7 +3326,7 @@ function renderAdminLocalBookings(localMap) {
     });
     entries.sort((a, b) => a.time.localeCompare(b.time) || a.barberId.localeCompare(b.barberId));
     adminBookingsList.innerHTML = '<div style="padding: 0.5rem; font-size: 0.8rem; color: var(--accent-gold); font-style: italic;">Rendez-vous enregistrés sur cet appareil :</div>';
-    const selectedIso = formatDateISO(selectedDate);
+    const selectedIso = formatDateISO(adminSelectedDate);
     entries.forEach(({ time, barberId }) => {
         const barberIndex = Math.max(0, BARBERS.findIndex(x => x.id === barberId));
         const item = document.createElement('div');
@@ -3336,7 +3363,7 @@ function renderAdminLocalBookings(localMap) {
         const delBtn = item.querySelector('.admin-cancel-btn');
         if (delBtn) {
             delBtn.addEventListener('click', () => {
-                if (confirm(`Supprimer ce créneau local de ${time} le ${formatDateFull(selectedDate)} ?`)) {
+                if (confirm(`Supprimer ce créneau local de ${time} le ${formatDateFull(adminSelectedDate)} ?`)) {
                     try {
                         const lKey = `barber_bookings_${selectedIso}`;
                         const stored = localStorage.getItem(lKey);
