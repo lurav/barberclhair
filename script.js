@@ -437,12 +437,21 @@ let currentWeekOffset = 0; // 0 = current week, 1 = next week, etc.
 let pendingWeekSlideDir = null;
 const MAX_WEEK_OFFSET = 8; // Réservation possible jusqu'à 8 semaines à l'avance
 let selectedDate = new Date();
+selectedDate.setHours(12, 0, 0, 0);
 // If today is Monday, auto-select Tuesday
 if (selectedDate.getDay() === 1) {
     selectedDate.setDate(selectedDate.getDate() + 1);
 }
+let userPickedCalendarDate = false;
 let unsubscribeBookings = null;
 let currentSlotForBooking = null;
+
+// Parse "YYYY-MM-DD" en Date locale à midi (évite tout décalage UTC / changement d'heure)
+function parseISODateLocal(iso) {
+    const [y, m, d] = String(iso || '').split('-').map(Number);
+    if (!y || !m || !d) return new Date();
+    return new Date(y, m - 1, d, 12, 0, 0, 0);
+}
 
 // Helper: Format date to YYYY-MM-DD
 function formatDateISO(date) {
@@ -464,12 +473,13 @@ function formatDateFull(date) {
 // Helper: Get start date of the week for given offset
 function getWeekStartDate(offset = 0) {
     const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    today.setHours(12, 0, 0, 0);
     const dayOfWeek = today.getDay(); // 0 is Sunday, 1 is Monday
     // Monday as start of week
     const diffToMonday = (dayOfWeek === 0 ? -6 : 1) - dayOfWeek;
     const monday = new Date(today);
     monday.setDate(today.getDate() + diffToMonday + (offset * 7));
+    monday.setHours(12, 0, 0, 0);
     return monday;
 }
 
@@ -496,7 +506,7 @@ function hasBookableSlot(date, bookedMap) {
 // Numéro de semaine (offset) contenant une date donnée
 function weekOffsetOf(date) {
     const d = new Date(date);
-    d.setHours(0, 0, 0, 0);
+    d.setHours(12, 0, 0, 0);
     const diffToMonday = (d.getDay() === 0 ? -6 : 1) - d.getDay();
     d.setDate(d.getDate() + diffToMonday);
     return Math.round((d - getWeekStartDate(0)) / (7 * 24 * 60 * 60 * 1000));
@@ -505,8 +515,9 @@ function weekOffsetOf(date) {
 // Premier jour à partir de `start` qui a encore au moins un créneau réservable
 function firstBookableDayFrom(start) {
     const d = new Date(start);
-    d.setHours(0, 0, 0, 0);
-    for (let i = 0; i < 28; i++) {
+    d.setHours(12, 0, 0, 0);
+    const maxDays = (MAX_WEEK_OFFSET + 1) * 7;
+    for (let i = 0; i < maxDays; i++) {
         if (hasBookableSlot(d)) return d;
         d.setDate(d.getDate() + 1);
     }
@@ -532,7 +543,8 @@ function renderCalendarDays() {
     daysContainer.innerHTML = '';
     const monday = getWeekStartDate(currentWeekOffset);
     const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    today.setHours(12, 0, 0, 0);
+    const todayIso = formatDateISO(today);
 
     // Disable prev button if current week
     if (prevWeekBtn) {
@@ -568,7 +580,9 @@ function renderCalendarDays() {
     }
 
     const selectCalendarDate = (date, iso) => {
+        userPickedCalendarDate = true;
         selectedDate = new Date(date);
+        selectedDate.setHours(12, 0, 0, 0);
         daysContainer.querySelectorAll('.cal-col').forEach(c => {
             const dBtn = c.querySelector('.cal-date');
             if (dBtn) dBtn.classList.toggle('active', c.dataset.iso === iso);
@@ -578,9 +592,9 @@ function renderCalendarDays() {
 
     displayedDates.forEach(date => {
         const dayOfWeek = date.getDay();
-        const isPast = date < today;
-        const isMonday = (dayOfWeek === 1);
         const iso = formatDateISO(date);
+        const isPast = iso < todayIso;
+        const isMonday = (dayOfWeek === 1);
         const isClosed = closedDays.has(iso);
         const daySlots = getSlotsForDay(dayOfWeek);
         const dayMap = bookingsCacheReady ? (bookingsCache.get(iso) || new Map()) : (bookingsCache.get(iso) || getLocalBookings(iso));
@@ -746,16 +760,21 @@ function startBookingsListener() {
                     if (!bookingsCache.has(data.date)) bookingsCache.set(data.date, new Map());
                     addToBookedMap(bookingsCache.get(data.date), data.time, bookingBarberId(data));
                 });
+                const isFirstReady = !bookingsCacheReady;
                 bookingsCacheReady = true;
 
-                // Si la date actuelle n'a aucun créneau disponible (ex : jour complet),
-                // on bascule automatiquement vers le premier jour disponible
-                if (!hasBookableSlot(selectedDate)) {
+                // Au tout premier chargement uniquement (si le client n'a pas encore cliqué sur un jour),
+                // basculer vers le premier jour libre si le jour par défaut est déjà complet
+                if (isFirstReady && !userPickedCalendarDate && !hasBookableSlot(selectedDate)) {
                     const nextAvailable = firstBookableDayFrom(new Date());
                     if (nextAvailable && formatDateISO(nextAvailable) !== formatDateISO(selectedDate)) {
                         selectedDate = nextAvailable;
                         currentWeekOffset = weekOffsetOf(selectedDate);
                     }
+                }
+                const selectedDateTitle = document.getElementById('selected-date-title');
+                if (selectedDateTitle) {
+                    selectedDateTitle.textContent = formatDateFull(selectedDate);
                 }
                 renderCalendarDays();
                 renderActiveBookingBanner();
@@ -838,6 +857,11 @@ function updateSlotsCountBadge(freeCount, isClosed) {
 function renderSlots(bookedMap = new Map()) {
     const slotsContainer = document.getElementById('slots-container');
     if (!slotsContainer) return;
+
+    const selectedDateTitle = document.getElementById('selected-date-title');
+    if (selectedDateTitle) {
+        selectedDateTitle.textContent = formatDateFull(selectedDate);
+    }
 
     currentBookedMap = bookedMap;
     slotsContainer.innerHTML = '';
@@ -1592,6 +1616,9 @@ function getActiveClientBooking() {
         const b = JSON.parse(raw);
         if (!b || !b.dateIso || !b.time) return null;
 
+        // Toujours recalculer le libellé de date depuis dateIso pour éviter toute incohérence
+        b.dateFull = formatDateFull(parseISODateLocal(b.dateIso));
+
         // 1. Si le rendez-vous est déjà passé, le verrou expire automatiquement
         if (isBookingPast(b.dateIso, b.time)) {
             localStorage.removeItem(CLIENT_BOOKING_KEY);
@@ -1600,9 +1627,9 @@ function getActiveClientBooking() {
 
         // 2. Si le salon a supprimé / annulé ce créneau dans son planning Firebase,
         // le verrou se libère immédiatement et automatiquement
-        if (bookingsCacheReady && b.slotId) {
+        if (bookingsCacheReady && b.slotId && b.dateIso >= formatDateISO(new Date())) {
             const dayMap = bookingsCache.get(b.dateIso);
-            if (dayMap && (!dayMap.has(b.time) || !dayMap.get(b.time).has(b.barberId))) {
+            if (!dayMap || !dayMap.has(b.time) || !dayMap.get(b.time).has(b.barberId)) {
                 localStorage.removeItem(CLIENT_BOOKING_KEY);
                 return null;
             }
@@ -2286,6 +2313,7 @@ function getFirstAvailableDay(offset) {
 if (prevWeekBtn) {
     prevWeekBtn.addEventListener('click', () => {
         if (currentWeekOffset > 0) {
+            userPickedCalendarDate = true;
             currentWeekOffset--;
             pendingWeekSlideDir = 'prev';
             selectedDate = getFirstAvailableDay(currentWeekOffset);
@@ -2298,6 +2326,7 @@ if (prevWeekBtn) {
 if (nextWeekBtn) {
     nextWeekBtn.addEventListener('click', () => {
         if (currentWeekOffset >= MAX_WEEK_OFFSET) return;
+        userPickedCalendarDate = true;
         currentWeekOffset++;
         pendingWeekSlideDir = 'next';
         selectedDate = getFirstAvailableDay(currentWeekOffset);
@@ -3421,11 +3450,12 @@ if (document.readyState === 'loading') {
     initCalendar();
 }
 
-// Onglet resté ouvert longtemps (ex : après minuit) : on remet le calendrier à jour au retour
+// Onglet resté ouvert longtemps (ex : après minuit) : on remet le calendrier à jour seulement si la date affichée est passée
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
     renderActiveBookingBanner();
-    if (!hasBookableSlot(selectedDate)) {
+    const todayIso = formatDateISO(new Date());
+    if (formatDateISO(selectedDate) < todayIso || (!userPickedCalendarDate && !hasBookableSlot(selectedDate))) {
         resetToFirstBookableDay();
         loadSlotsForSelectedDate();
     } else {
