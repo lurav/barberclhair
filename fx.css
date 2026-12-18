@@ -79,7 +79,25 @@
     }
 }
 
-/* Compte à rebours 2027 : chiffres stables sans saut horizontal */
+/* Compte à rebours 2027 : chiffres stables, interaction feu d'artifice & lueur festive */
+.xmas-countdown-box {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s var(--ease-soft, ease), border-color 0.25s ease, box-shadow 0.25s ease;
+    animation: nyBoxGlow 4s ease-in-out infinite alternate;
+}
+.xmas-countdown-box:hover {
+    transform: translateY(-2px);
+    border-color: rgba(245, 208, 97, 0.72);
+}
+.xmas-countdown-box:active {
+    transform: scale(0.98);
+}
+@keyframes nyBoxGlow {
+    0% { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), 0 0 14px rgba(245, 208, 97, 0.14); }
+    100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 28px rgba(245, 208, 97, 0.34); }
+}
 .xmas-countdown-num { font-variant-numeric: tabular-nums; }
 .xmas-countdown-num.cd-tick { animation: cdPop 0.28s var(--ease-soft, ease); }
 @keyframes cdPop {

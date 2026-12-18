@@ -48,7 +48,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css?v=2.57">
-    <link rel="stylesheet" href="fx.css?v=1.8">
+    <link rel="stylesheet" href="fx.css?v=1.9">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
     <style id="hw-style">
@@ -2187,13 +2187,13 @@
 
             ctx.clearRect(0, 0, width, height);
 
+            // 1. Neige & paillettes dorées
             for (var i = 0; i < flakes.length; i++) {
                 var f = flakes[i];
                 f.angle += f.angleSpeed;
                 f.y += f.speedY;
                 f.x += f.speedX + Math.sin(f.angle) * 0.5;
 
-                // Si le flocon sort par le bas, le replacer en haut
                 if (f.y > height + 5) {
                     f.y = -5;
                     f.x = Math.random() * width;
@@ -2203,15 +2203,102 @@
 
                 ctx.beginPath();
                 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                if (f.isGold) {
-                    ctx.fillStyle = 'rgba(245, 208, 97, ' + f.opacity + ')';
-                } else {
-                    ctx.fillStyle = 'rgba(255, 255, 255, ' + f.opacity + ')';
+                ctx.fillStyle = f.isGold
+                    ? 'rgba(245, 208, 97, ' + f.opacity + ')'
+                    : 'rgba(255, 255, 255, ' + f.opacity + ')';
+                ctx.fill();
+            }
+
+            // 2. 🎆 Feux d'artifice dorés du Nouvel An 2027
+            var nowTs = performance.now();
+            if (nowTs >= nextFireworkAt && sparks.length < 180) {
+                launchFirework();
+                var nowD = new Date();
+                var isPeakNY = (nowD.getMonth() === 11 && nowD.getDate() >= 31) || nowD.getMonth() === 0;
+                nextFireworkAt = nowTs + (isPeakNY ? 1500 + Math.random() * 1400 : 2800 + Math.random() * 2400);
+            }
+
+            for (var j = rockets.length - 1; j >= 0; j--) {
+                var rk = rockets[j];
+                rk.x += rk.vx;
+                rk.y += rk.vy;
+                rk.vy += 0.08;
+                ctx.beginPath();
+                ctx.arc(rk.x, rk.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 243, 184, 0.9)';
+                ctx.fill();
+                if (rk.vy >= -0.8 || rk.y <= rk.targetY) {
+                    explodeFirework(rk.x, rk.y, rk.scale || 1);
+                    rockets.splice(j, 1);
                 }
+            }
+
+            for (var k = sparks.length - 1; k >= 0; k--) {
+                var sp = sparks[k];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.vx *= 0.97;
+                sp.vy = sp.vy * 0.97 + 0.045;
+                sp.alpha -= sp.decay;
+                if (sp.alpha <= 0.02) {
+                    sparks.splice(k, 1);
+                    continue;
+                }
+                ctx.beginPath();
+                ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+                ctx.fillStyle = sp.color + sp.alpha.toFixed(2) + ')';
                 ctx.fill();
             }
 
             animId = requestAnimationFrame(draw);
+        }
+
+        // Particules feux d'artifice Nouvel An
+        var rockets = [];
+        var sparks = [];
+        var nextFireworkAt = performance.now() + 650;
+        var nyPalette = [
+            'rgba(245, 208, 97, ',
+            'rgba(255, 243, 184, ',
+            'rgba(212, 175, 55, ',
+            'rgba(255, 255, 255, ',
+            'rgba(251, 191, 36, '
+        ];
+
+        function explodeFirework(cx, cy, scale) {
+            var count = Math.round((width < 600 ? 24 : 36) * (scale || 1));
+            for (var i = 0; i < count; i++) {
+                var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                var speed = (1.6 + Math.random() * 2.8) * (scale || 1);
+                sparks.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: Math.random() * 1.9 + 1.1,
+                    alpha: 0.95,
+                    decay: 0.013 + Math.random() * 0.012,
+                    color: nyPalette[Math.floor(Math.random() * nyPalette.length)]
+                });
+            }
+        }
+
+        function launchFirework(customX, customY) {
+            if (document.body.classList.contains('xmas-disabled')) return;
+            var startX = typeof customX === 'number' ? customX : (width * (0.12 + Math.random() * 0.76));
+            var targetY = typeof customY === 'number' ? customY : (height * (0.14 + Math.random() * 0.28));
+            if (typeof customX === 'number' && typeof customY === 'number') {
+                explodeFirework(customX, customY, 1.15);
+                return;
+            }
+            rockets.push({
+                x: startX,
+                y: height * 0.65,
+                vx: (Math.random() - 0.5) * 1.4,
+                vy: -(6.2 + Math.random() * 2.2),
+                targetY: targetY,
+                scale: width < 600 ? 0.85 : 1.05
+            });
         }
 
         animId = requestAnimationFrame(draw);
@@ -2223,6 +2310,21 @@
         var cdSecs = document.getElementById('cd-secs');
         var cdBox = document.getElementById('xmas-countdown-box');
         var targetDate = new Date(2027, 0, 1, 0, 0, 0); // 1er Janvier 2027 00:00:00
+        var nyCelebrated = false;
+
+        if (cdBox) {
+            cdBox.title = 'Touchez pour lancer un feu d\'artifice 2027 ✨';
+            cdBox.addEventListener('click', function(e) {
+                var rect = cdBox.getBoundingClientRect();
+                var bx = (e && e.clientX) ? e.clientX : (rect.left + rect.width / 2);
+                var by = (e && e.clientY) ? e.clientY : (rect.top + rect.height / 2);
+                launchFirework(bx, by);
+                setTimeout(function() {
+                    launchFirework(Math.max(40, bx - 90), Math.max(60, by - 60));
+                    launchFirework(Math.min(width - 40, bx + 90), Math.max(60, by - 60));
+                }, 160);
+            });
+        }
 
         function updateCountdown() {
             var now = new Date();
@@ -2231,6 +2333,12 @@
             if (diff <= 0) {
                 if (cdBox) {
                     cdBox.innerHTML = '<div style="font-size: 1.15rem; font-weight: 800; color: #f5d061; text-align: center; text-shadow: 0 0 15px rgba(245,208,97,0.7); padding: 0.35rem 0.5rem;">🎉 Bonne Année 2027 ! 🥂✨<div style="font-size: 0.8rem; font-weight: 500; color: #fff; margin-top: 0.3rem;">Toute l\'équipe Barber C L\'Hair vous souhaite une excellente année !</div></div>';
+                }
+                if (!nyCelebrated) {
+                    nyCelebrated = true;
+                    launchFirework(width * 0.28, height * 0.25);
+                    setTimeout(function() { launchFirework(width * 0.72, height * 0.22); }, 250);
+                    setTimeout(function() { launchFirework(width * 0.5, height * 0.18); }, 500);
                 }
                 return;
             }
