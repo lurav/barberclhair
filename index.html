@@ -47,8 +47,8 @@
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css?v=2.57">
-    <link rel="stylesheet" href="fx.css?v=2.0">
+    <link rel="stylesheet" href="style.css?v=2.58">
+    <link rel="stylesheet" href="fx.css?v=2.1">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
     <style id="hw-style">
@@ -878,6 +878,17 @@
                         ✨ &nbsp;FÊTES DE FIN D'ANNÉE&nbsp; ❄️
                     </div>
                     <h1 class="hero-title hero-stagger" style="--stagger: 2">L'Art de la Coiffure <br><span>& de la Barbe.</span></h1>
+
+                    <!-- 🎆 Grand Visuel Animé 2026 → 2027 permanent sur la page d'accueil -->
+                    <div class="ny-hero-showcase hero-stagger" style="--stagger: 2" id="ny-hero-showcase" role="button" tabindex="0" title="Touchez pour lancer les feux d'artifice 2027 ✨" aria-label="2026 vers 2027 — Touchez pour lancer l'animation">
+                        <span class="ny-hero-year ny-hero-year--2026">2026</span>
+                        <span class="ny-hero-track" aria-hidden="true">
+                            <span class="ny-hero-beam"></span>
+                            <span class="ny-hero-spark">✦</span>
+                        </span>
+                        <span class="ny-hero-year ny-hero-year--2027">2027</span>
+                    </div>
+
                     <p class="hero-description hero-stagger" style="--stagger: 3">
                         Plus qu'un simple salon, une véritable expérience de soin pour l'homme moderne. Entrez dans l'univers d'exception Barber c l'hair.
                     </p>
@@ -2317,14 +2328,27 @@
         var targetDate = new Date(2027, 0, 1, 0, 0, 0); // 1er Janvier 2027 00:00:00
         var nyCelebrated = false;
 
+        var nyHeroShowcase = document.getElementById('ny-hero-showcase');
+        var triggerCelebrationFromEl = function(el, e) {
+            if (!el) return;
+            var rect = el.getBoundingClientRect();
+            var bx = (e && e.clientX) ? e.clientX : (rect.left + rect.width / 2);
+            var by = (e && e.clientY) ? e.clientY : (rect.top + rect.height / 2);
+            launchFirework(bx, by);
+            if (typeof playNewYearGrandAnim === 'function') playNewYearGrandAnim();
+        };
+
         if (cdBox) {
             cdBox.title = 'Touchez pour lancer la grande animation 2026 → 2027 ✨';
-            cdBox.addEventListener('click', function(e) {
-                var rect = cdBox.getBoundingClientRect();
-                var bx = (e && e.clientX) ? e.clientX : (rect.left + rect.width / 2);
-                var by = (e && e.clientY) ? e.clientY : (rect.top + rect.height / 2);
-                launchFirework(bx, by);
-                if (typeof playNewYearGrandAnim === 'function') playNewYearGrandAnim();
+            cdBox.addEventListener('click', function(e) { triggerCelebrationFromEl(cdBox, e); });
+        }
+        if (nyHeroShowcase) {
+            nyHeroShowcase.addEventListener('click', function(e) { triggerCelebrationFromEl(nyHeroShowcase, e); });
+            nyHeroShowcase.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerCelebrationFromEl(nyHeroShowcase, null);
+                }
             });
         }
 

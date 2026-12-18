@@ -2,13 +2,13 @@
 // Pages HTML : réseau d'abord (toujours à jour), cache en secours hors-ligne.
 // Fichiers statiques du site : cache d'abord puis mise à jour en arrière-plan.
 // Firebase / API externes : jamais mis en cache (réservations en temps réel).
-const CACHE = 'barber-v69';
+const CACHE = 'barber-v70';
 const PRECACHE = [
   './',
   './index.html',
-  './style.css?v=2.57',
+  './style.css?v=2.58',
   './script.js?v=2.63',
-  './fx.css?v=2.0',
+  './fx.css?v=2.1',
   './fx.js?v=1.6',
   './manifest.json',
   './icons/icon-192.png',
