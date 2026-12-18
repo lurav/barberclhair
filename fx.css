@@ -100,6 +100,173 @@
 }
 .xmas-countdown-num { font-variant-numeric: tabular-nums; }
 .xmas-countdown-num.cd-tick { animation: cdPop 0.28s var(--ease-soft, ease); }
+
+/* ═══ Pont visuel 2026 → 2027 dans le Hero + Grande Animation Plein Écran ═══ */
+.ny-year-bridge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-bottom: 0.35rem;
+}
+.ny-year-from {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.45);
+    text-decoration: line-through;
+    text-decoration-color: rgba(245, 208, 97, 0.55);
+}
+.ny-year-arrow {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--accent-gold-light, #f3cf7a);
+    animation: nyArrowPulse 1.6s ease-in-out infinite;
+}
+@keyframes nyArrowPulse {
+    0%, 100% { transform: translateX(0); opacity: 0.7; }
+    50% { transform: translateX(3px); opacity: 1; }
+}
+.ny-year-to {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    font-weight: 800;
+    background: linear-gradient(120deg, #f5d061 15%, #ffffff 50%, #d4af37 85%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fxShine 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(245, 208, 97, 0.45));
+}
+
+/* Grande animation plein écran 2026 → 2027 */
+.ny-grand-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 9995;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: radial-gradient(circle at 50% 48%, rgba(28, 22, 8, 0.86), rgba(5, 5, 7, 0.94) 72%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s ease, transform 0.65s var(--ease-soft, ease);
+}
+.ny-grand-stage.is-playing {
+    opacity: 1;
+}
+.ny-grand-stage.is-out {
+    opacity: 0;
+    transform: scale(1.06);
+}
+.ny-grand-glow {
+    position: absolute;
+    width: min(76vw, 520px);
+    height: min(76vw, 520px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 208, 97, 0.28) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 72%);
+    transform: scale(0.6);
+    opacity: 0;
+    transition: transform 0.9s var(--ease-soft, ease) 0.7s, opacity 0.8s ease 0.7s;
+}
+.ny-grand-stage.is-playing .ny-grand-glow {
+    transform: scale(1.15);
+    opacity: 1;
+}
+.ny-grand-sub {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent-gold-light, #f3cf7a);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease 0.15s, transform 0.5s var(--ease-soft, ease) 0.15s;
+}
+.ny-grand-stage.is-playing .ny-grand-sub {
+    opacity: 1;
+    transform: translateY(0);
+}
+.ny-grand-digits {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(4.8rem, 17vw, 11.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    text-shadow: 0 12px 40px rgba(0, 0, 0, 0.75), 0 0 35px rgba(245, 208, 97, 0.3);
+    font-variant-numeric: tabular-nums;
+}
+.ny-digit-slot {
+    position: relative;
+    display: inline-block;
+    width: 0.68em;
+    height: 1.05em;
+    overflow: hidden;
+    vertical-align: bottom;
+}
+.ny-digit-6,
+.ny-digit-7 {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+.ny-digit-6 {
+    color: rgba(255, 255, 255, 0.78);
+    transition: transform 0.65s cubic-bezier(0.6, 0, 0.2, 1) 0.75s, opacity 0.5s ease 0.75s;
+}
+.ny-digit-7 {
+    background: linear-gradient(135deg, #fff5c0 15%, #f5d061 55%, #d4af37 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 24px rgba(245, 208, 97, 0.85));
+    transform: translateY(110%) scale(0.8);
+    opacity: 0;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.82s, opacity 0.45s ease 0.82s;
+}
+.ny-grand-stage.is-playing .ny-digit-6 {
+    transform: translateY(-115%) scale(0.75);
+    opacity: 0;
+}
+.ny-grand-stage.is-playing .ny-digit-7 {
+    transform: translateY(0) scale(1.06);
+    opacity: 1;
+}
+.ny-grand-caption {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(0.95rem, 2vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fff3b8;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s ease 1.15s, transform 0.55s var(--ease-soft, ease) 1.15s;
+}
+.ny-grand-stage.is-playing .ny-grand-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+    .ny-grand-stage { display: none !important; }
+    .ny-year-arrow,
+    .ny-year-to,
+    .xmas-countdown-box { animation: none !important; }
+}
 @keyframes cdPop {
     0% { transform: scale(1.12); color: #f5d061; }
     100% { transform: scale(1); }

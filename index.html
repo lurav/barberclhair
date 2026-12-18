@@ -48,7 +48,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css?v=2.57">
-    <link rel="stylesheet" href="fx.css?v=1.9">
+    <link rel="stylesheet" href="fx.css?v=2.0">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
     <style id="hw-style">
@@ -921,11 +921,16 @@
                         <span class="dec-promo-cta">Voir <i data-feather="arrow-right"></i></span>
                     </a>
 
-                    <!-- 🍾 Compte à rebours Nouvel An 2027 -->
+                    <!-- 🍾 Compte à rebours Nouvel An 2026 → 2027 -->
                     <div class="xmas-countdown-box" id="xmas-countdown-box">
+                        <div class="ny-year-bridge" aria-hidden="true">
+                            <span class="ny-year-from">2026</span>
+                            <span class="ny-year-arrow">→</span>
+                            <span class="ny-year-to">2027</span>
+                        </div>
                         <div class="xmas-countdown-title">
                             <span>Cap sur 2027</span>
-                            <span class="xmas-countdown-sub">• Réveillon</span>
+                            <span class="xmas-countdown-sub">• Touchez pour l'animation ✨</span>
                         </div>
                         <div class="xmas-countdown-timer">
                             <div class="xmas-countdown-item">
@@ -2313,17 +2318,70 @@
         var nyCelebrated = false;
 
         if (cdBox) {
-            cdBox.title = 'Touchez pour lancer un feu d\'artifice 2027 ✨';
+            cdBox.title = 'Touchez pour lancer la grande animation 2026 → 2027 ✨';
             cdBox.addEventListener('click', function(e) {
                 var rect = cdBox.getBoundingClientRect();
                 var bx = (e && e.clientX) ? e.clientX : (rect.left + rect.width / 2);
                 var by = (e && e.clientY) ? e.clientY : (rect.top + rect.height / 2);
                 launchFirework(bx, by);
-                setTimeout(function() {
-                    launchFirework(Math.max(40, bx - 90), Math.max(60, by - 60));
-                    launchFirework(Math.min(width - 40, bx + 90), Math.max(60, by - 60));
-                }, 160);
+                if (typeof playNewYearGrandAnim === 'function') playNewYearGrandAnim();
             });
+        }
+
+        // 🎆 Grande animation 2026 → 2027 en plein écran (non bloquante)
+        function playNewYearGrandAnim() {
+            if (document.body.classList.contains('xmas-disabled')) return;
+            var existing = document.getElementById('ny-grand-stage');
+            if (existing) existing.remove();
+
+            var stage = document.createElement('div');
+            stage.id = 'ny-grand-stage';
+            stage.className = 'ny-grand-stage';
+            stage.setAttribute('aria-hidden', 'true');
+            stage.innerHTML =
+                '<div class="ny-grand-glow"></div>' +
+                '<div class="ny-grand-sub">Barber c l\'hair</div>' +
+                '<div class="ny-grand-digits">' +
+                    '<span>2</span><span>0</span><span>2</span>' +
+                    '<span class="ny-digit-slot">' +
+                        '<span class="ny-digit-6">6</span>' +
+                        '<span class="ny-digit-7">7</span>' +
+                    '</span>' +
+                '</div>' +
+                '<div class="ny-grand-caption">Cap sur la Nouvelle Année ✨</div>';
+            document.body.appendChild(stage);
+
+            requestAnimationFrame(function() {
+                stage.classList.add('is-playing');
+            });
+
+            // Salve de feux d'artifice synchronisée avec le passage 2026 → 2027
+            setTimeout(function() {
+                launchFirework(width * 0.5, height * 0.42);
+                launchFirework(width * 0.25, height * 0.3);
+                launchFirework(width * 0.75, height * 0.3);
+            }, 820);
+            setTimeout(function() {
+                launchFirework(width * 0.35, height * 0.25);
+                launchFirework(width * 0.65, height * 0.25);
+            }, 1250);
+
+            setTimeout(function() {
+                stage.classList.add('is-out');
+            }, 2500);
+            setTimeout(function() {
+                if (stage && stage.parentNode) stage.remove();
+            }, 3250);
+        }
+
+        // Joue l'animation en grand une fois par session à l'arrivée sur le site
+        try {
+            if (!sessionStorage.getItem('barber_ny_2027_seen')) {
+                sessionStorage.setItem('barber_ny_2027_seen', '1');
+                setTimeout(playNewYearGrandAnim, 250);
+            }
+        } catch (e) {
+            setTimeout(playNewYearGrandAnim, 250);
         }
 
         function updateCountdown() {
