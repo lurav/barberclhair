@@ -2,111 +2,144 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mentions Légales | Barber c l'hair</title>
+    <meta name="theme-color" content="#050507">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #000000;
-            --text-color: #FFFFFF;
-            --accent-color: #FFFFFF;
-        }
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            margin: 0;
-            padding: 2rem;
-            display: flex;
-            justify-content: center;
-        }
-        .container {
-            max-width: 800px;
-            width: 100%;
-        }
-        h1 {
-            font-family: 'Playfair Display', serif;
-            text-transform: uppercase;
-            border-bottom: 2px solid var(--accent-color);
-            padding-bottom: 1rem;
-            margin-bottom: 2rem;
-        }
-        h2 {
-            font-family: 'Playfair Display', serif;
-            margin-top: 2rem;
-            text-transform: uppercase;
-            font-size: 1.25rem;
-        }
-        p {
-            opacity: 0.8;
-            font-size: 0.95rem;
-        }
-        .back-link {
-            display: inline-block;
-            margin-bottom: 2rem;
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-        }
-        .back-link:hover {
-            opacity: 0.6;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <style>
+        :root {
+            --bg-color: #050507;
+            --text-color: #ffffff;
+            --text-muted: #a1a1aa;
+            --gold: #d4af37;
+            --gold-light: #f3cf7a;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(ellipse 75% 45% at 20% 0%, rgba(212, 175, 55, 0.08), transparent 65%);
+            color: var(--text-color);
+            line-height: 1.7;
+            margin: 0;
+            padding: clamp(1.5rem, 4vw, 3.5rem) 1.25rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 780px;
+            width: 100%;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-bottom: 1.75rem;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold-light);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.82rem;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .back-link:hover {
+            background: rgba(212, 175, 55, 0.18);
+            transform: translateY(-1px);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.85rem, 1.3rem + 2vw, 2.75rem);
+            margin: 0 0 1.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            letter-spacing: -0.02em;
+        }
+        .legal-card {
+            background: linear-gradient(165deg, rgba(22, 22, 27, 0.78), rgba(10, 10, 14, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 20px;
+            padding: 1.35rem 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+        }
+        h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0 0 0.55rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+        p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+        strong { color: #fff; }
+        a.inline-link {
+            color: var(--gold-light);
+            text-decoration: underline;
+        }
+        footer {
+            margin-top: 2.25rem;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
         <a href="index.html" class="back-link">← Retour au site</a>
         <h1>Mentions Légales</h1>
-        
-        <section>
+
+        <section class="legal-card">
             <h2>1. Éditeur du site</h2>
             <p>
-                Le présent site est édité par : **Barber c l'hair**<br>
+                Le présent site est édité par : <strong>Barber c l'hair</strong><br>
                 Adresse : 33 rue de l'hôtel de ville, 59620 Aulnoye-Aymeries<br>
                 Responsable de la publication : Direction Barber c l'hair
             </p>
         </section>
 
-        <section>
+        <section class="legal-card">
             <h2>2. Hébergement</h2>
             <p>
-                Le site est hébergé par : **Vercel Inc.**<br>
-                Adresse de l'hébergeur : 440 N Barranca Ave #4133 Covina, CA 91723
+                Le site est hébergé par <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis) et les services associés par <strong>Vercel Inc.</strong> (440 N Barranca Ave #4133, Covina, CA 91723, États-Unis).
             </p>
         </section>
 
-        <section>
+        <section class="legal-card">
             <h2>3. Propriété intellectuelle</h2>
             <p>
                 L'ensemble de ce site relève de la législation française et internationale sur le droit d'auteur et la propriété intellectuelle. Tous les droits de reproduction sont réservés, y compris pour les documents téléchargeables et les représentations iconographiques et photographiques.
             </p>
         </section>
 
-        <section>
+        <section class="legal-card">
             <h2>4. Données personnelles</h2>
             <p>
-                Conformément à la loi « Informatique et Libertés », vous disposez d'un droit d'accès, de rectification et de suppression des données vous concernant. Les données collectées via le formulaire de contact sont uniquement destinées à la gestion des rendez-vous.
+                Conformément à la réglementation en vigueur (RGPD et loi « Informatique et Libertés »), vous disposez d'un droit d'accès, de rectification et de suppression des données vous concernant. Les informations saisies lors d'une réservation sont uniquement destinées à la gestion de vos rendez-vous au salon.
             </p>
         </section>
 
-        <section>
+        <section class="legal-card">
             <h2>5. Contact</h2>
             <p>
-                Pour toute question, vous pouvez nous contacter à l'adresse suivante : belgharbiismail@gmail.com ou par téléphone au 07 49 15 38 55.
+                Pour toute question, vous pouvez nous contacter par email à <a class="inline-link" href="mailto:belgharbiismail@gmail.com">belgharbiismail@gmail.com</a> ou par téléphone au <a class="inline-link" href="tel:0749153855">07 49 15 38 55</a>.
             </p>
         </section>
 
-        <footer style="margin-top: 4rem; opacity: 0.5; font-size: 0.8rem;">
-            Dernière mise à jour : Avril 2026
+        <footer>
+            Dernière mise à jour : Décembre 2026
         </footer>
     </div>
 </body>

@@ -218,11 +218,17 @@ if (lightbox && lightboxImg && galleryItems.length > 0) {
 
     galleryItems.forEach((item) => item.addEventListener('click', () => open(item)));
 
-    // Boutique Produits : défilement horizontal + zoom Lightbox
-    const productsTrack = document.getElementById('products-track');
-    if (productsTrack) {
-        // Section supprimée : aucun gestionnaire requis
-    }
+// Année dynamique dans le footer + retour en haut au clic sur le logo
+const footerYearEl = document.getElementById('footer-year');
+if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
+document.querySelectorAll('.header .logo, .footer .logo').forEach(logo => {
+    logo.addEventListener('click', (e) => {
+        if (window.scrollY > 80) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+});
     prevBtn.addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
     nextBtn.addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
     // Clic n'importe où (fond, photo, croix) = fermer

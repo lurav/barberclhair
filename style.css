@@ -6022,6 +6022,16 @@ h3, h4, .service-name, .local-seo-title, .contact-item h3, .product-info h3 {
         min-height: 44px;
     }
 }
+.service-card,
+.gallery-item,
+.slot-btn,
+.cal-col:not(.disabled) {
+    -webkit-tap-highlight-color: transparent;
+}
+.footer-copy a:hover {
+    opacity: 1 !important;
+    color: var(--accent-gold-light);
+}
 
 /* ============================================================
    🖨️ IMPRESSION PROPRE DU PLANNING DU SALON
