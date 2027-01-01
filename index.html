@@ -53,7 +53,7 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css?v=2.58">
-    <link rel="stylesheet" href="fx.css?v=2.4">
+    <link rel="stylesheet" href="fx.css?v=2.5">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
     <style id="hw-style">
@@ -2560,7 +2560,39 @@
                         isGold: Math.random() < 0.25
                     });
                 }
+
+                // Orbes de lumières multicolores flottants
+                lightOrbs = [];
+                var orbCount = width < 600 ? 10 : 18;
+                for (var o = 0; o < orbCount; o++) {
+                    lightOrbs.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height * 0.78,
+                        r: Math.random() * 44 + 24,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        vy: (Math.random() - 0.5) * 0.35,
+                        phase: Math.random() * Math.PI * 2,
+                        color: nyPalette[Math.floor(Math.random() * nyPalette.length)]
+                    });
+                }
             }
+
+            // Particules & lumières multicolores feux d'artifice Nouvel An
+            var rockets = [];
+            var sparks = [];
+            var blooms = [];
+            var lightOrbs = [];
+            var nextFireworkAt = performance.now() + 260;
+            var nyPalette = [
+                'rgba(245, 208, 97, ',   // Or royal
+                'rgba(244, 63, 148, ',   // Magenta néon
+                'rgba(56, 189, 248, ',   // Cyan électrique
+                'rgba(52, 211, 153, ',   // Émeraude
+                'rgba(168, 85, 247, ',   // Violet lumineux
+                'rgba(251, 113, 133, ',  // Rubis corail
+                'rgba(251, 191, 36, ',   // Ambre doré
+                'rgba(255, 255, 255, '   // Éclat blanc
+            ];
 
             resize();
             window.addEventListener('resize', resize, { passive: true });
@@ -2610,6 +2642,26 @@
                 ctx.save();
                 ctx.globalCompositeOperation = 'lighter';
 
+                // Lumières bokeh multicolores en arrière-plan
+                for (var o = 0; o < lightOrbs.length; o++) {
+                    var orb = lightOrbs[o];
+                    orb.x += orb.vx;
+                    orb.y += orb.vy;
+                    orb.phase += 0.025;
+                    if (orb.x < -orb.r) orb.x = width + orb.r;
+                    else if (orb.x > width + orb.r) orb.x = -orb.r;
+                    if (orb.y < -orb.r) orb.y = height * 0.8;
+                    else if (orb.y > height * 0.85) orb.y = -orb.r;
+                    var orbAlpha = 0.09 + 0.08 * Math.sin(orb.phase);
+                    var oGrad = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.r);
+                    oGrad.addColorStop(0, orb.color + (orbAlpha * 1.4).toFixed(3) + ')');
+                    oGrad.addColorStop(1, orb.color + '0)');
+                    ctx.fillStyle = oGrad;
+                    ctx.beginPath();
+                    ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
                 // Halos & ondes de lumière lors des explosions
                 for (var b = blooms.length - 1; b >= 0; b--) {
                     var bl = blooms[b];
@@ -2649,12 +2701,12 @@
                     ctx.beginPath();
                     ctx.moveTo(rk.prevX, rk.prevY);
                     ctx.lineTo(rk.x, rk.y);
-                    ctx.strokeStyle = 'rgba(255, 245, 196, 0.95)';
-                    ctx.lineWidth = 2.8;
+                    ctx.strokeStyle = (rk.color || 'rgba(255, 245, 196, ') + '0.95)';
+                    ctx.lineWidth = 3;
                     ctx.lineCap = 'round';
                     ctx.stroke();
 
-                    // Étincelles de traînée
+                    // Étincelles de traînée multicolores
                     if (Math.random() < 0.85 && sparks.length < 400) {
                         sparks.push({
                             x: rk.x + (Math.random() - 0.5) * 2.5,
@@ -2663,20 +2715,20 @@
                             prevY: rk.y,
                             vx: (Math.random() - 0.5) * 0.85,
                             vy: 0.7 + Math.random() * 1.1,
-                            size: 1.25,
-                            alpha: 0.75,
+                            size: 1.3,
+                            alpha: 0.8,
                             decay: 0.042,
                             drag: 0.95,
                             gravity: 0.03,
                             twinkle: false,
                             crackle: false,
                             phase: 0,
-                            color: 'rgba(255, 224, 130, '
+                            color: rk.color || 'rgba(255, 224, 130, '
                         });
                     }
 
                     if (rk.vy >= -0.65 || rk.y <= rk.targetY) {
-                        explodeFirework(rk.x, rk.y, rk.scale || 1);
+                        explodeFirework(rk.x, rk.y, rk.scale || 1, rk.color);
                         rockets.splice(j, 1);
                     }
                 }
@@ -2742,25 +2794,12 @@
                 animId = requestAnimationFrame(draw);
             }
 
-            // Particules & lumières feux d'artifice Nouvel An
-            var rockets = [];
-            var sparks = [];
-            var blooms = [];
-            var nextFireworkAt = performance.now() + 300;
-            var nyPalette = [
-                'rgba(245, 208, 97, ',   // Or royal
-                'rgba(255, 243, 184, ',  // Champagne
-                'rgba(251, 191, 36, ',   // Ambre doré
-                'rgba(255, 255, 255, ',  // Éclat blanc
-                'rgba(255, 118, 148, ',  // Rubis festif
-                'rgba(125, 211, 252, '   // Éclat saphir
-            ];
-
-            function explodeFirework(cx, cy, scale) {
+            function explodeFirework(cx, cy, scale, forcedColor) {
                 var s = scale || 1;
                 var styleRoll = Math.random();
-                var mainColor = nyPalette[Math.floor(Math.random() * nyPalette.length)];
+                var mainColor = forcedColor || nyPalette[Math.floor(Math.random() * nyPalette.length)];
                 var accentColor = nyPalette[Math.floor(Math.random() * nyPalette.length)];
+                var thirdColor = nyPalette[Math.floor(Math.random() * nyPalette.length)];
 
                 // Grand halo lumineux au point d'impact
                 blooms.push({
@@ -2853,7 +2892,7 @@
                             twinkle: true,
                             crackle: false,
                             phase: Math.random() * 6,
-                            color: 'rgba(245, 208, 97, '
+                            color: Math.random() < 0.5 ? mainColor : (Math.random() < 0.5 ? accentColor : thirdColor)
                         });
                     }
                 }
@@ -2875,7 +2914,8 @@
                     vx: (Math.random() - 0.5) * 1.8,
                     vy: -(7.0 + Math.random() * 2.5),
                     targetY: targetY,
-                    scale: width < 600 ? 1.0 : 1.28
+                    scale: width < 600 ? 1.0 : 1.28,
+                    color: nyPalette[Math.floor(Math.random() * nyPalette.length)]
                 });
             }
 
