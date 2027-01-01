@@ -402,6 +402,24 @@ body.xmas-disabled .hero::after {
     opacity: 1;
     transform: scale(1.22) rotate(-38deg);
 }
+.ny-dj-lasers {
+    position: absolute;
+    inset: 0;
+    background:
+        conic-gradient(from 150deg at 12% 102%, transparent 0deg, rgba(244, 63, 148, 0.28) 5deg, transparent 12deg, rgba(56, 189, 248, 0.26) 18deg, transparent 25deg),
+        conic-gradient(from 195deg at 88% 102%, transparent 0deg, rgba(52, 211, 153, 0.26) 5deg, transparent 12deg, rgba(168, 85, 247, 0.28) 18deg, transparent 25deg);
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    animation: nyDjLaserSweep 1.8s ease-in-out infinite alternate;
+}
+.ny-grand-stage.is-playing .ny-dj-lasers {
+    opacity: 1;
+}
+@keyframes nyDjLaserSweep {
+    0% { transform: skewX(-7deg) scaleY(1); }
+    100% { transform: skewX(7deg) scaleY(1.06); }
+}
 .ny-grand-shockwave {
     position: absolute;
     width: 140px;
@@ -413,7 +431,25 @@ body.xmas-disabled .hero::after {
     transform: scale(0.2);
     pointer-events: none;
 }
-.ny-grand-stage.is-playing .ny-grand-shockwave {
+.ny-grand-stage.is-playing .ny-dj-lasers {
+    position: absolute;
+    inset: 0;
+    background:
+        conic-gradient(from 150deg at 12% 102%, transparent 0deg, rgba(244, 63, 148, 0.28) 5deg, transparent 12deg, rgba(56, 189, 248, 0.26) 18deg, transparent 25deg),
+        conic-gradient(from 195deg at 88% 102%, transparent 0deg, rgba(52, 211, 153, 0.26) 5deg, transparent 12deg, rgba(168, 85, 247, 0.28) 18deg, transparent 25deg);
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    animation: nyDjLaserSweep 1.8s ease-in-out infinite alternate;
+}
+.ny-grand-stage.is-playing .ny-dj-lasers {
+    opacity: 1;
+}
+@keyframes nyDjLaserSweep {
+    0% { transform: skewX(-7deg) scaleY(1); }
+    100% { transform: skewX(7deg) scaleY(1.06); }
+}
+.ny-grand-shockwave {
     animation: nyShockwaveBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.82s forwards;
 }
 @keyframes nyShockwaveBurst {
@@ -520,6 +556,7 @@ body.xmas-disabled .hero::after {
 @media (prefers-reduced-motion: reduce) {
     .ny-grand-stage,
     .ny-grand-rays,
+    .ny-dj-lasers,
     .ny-grand-shockwave,
     .xmas-on:not(.xmas-off) .hero::before,
     .xmas-on:not(.xmas-off) .hero::after { display: none !important; }

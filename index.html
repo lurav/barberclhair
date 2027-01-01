@@ -53,7 +53,7 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css?v=2.58">
-    <link rel="stylesheet" href="fx.css?v=2.6">
+    <link rel="stylesheet" href="fx.css?v=2.7">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
     <style id="hw-style">
@@ -2642,6 +2642,50 @@
                 ctx.save();
                 ctx.globalCompositeOperation = 'lighter';
 
+                // 3. 🎧 Faisceaux & Lasers de DJ en rythme (124 BPM)
+                var djSec = nowTs * 0.001;
+                var beatPulse = Math.pow(0.5 + 0.5 * Math.sin(djSec * (Math.PI * 2 * (124 / 60))), 3);
+                var djCount = width < 600 ? 4 : 6;
+                for (var d = 0; d < djCount; d++) {
+                    var fromTop = d < (djCount / 2);
+                    var originX = fromTop
+                        ? width * (0.18 + (d / Math.max(1, (djCount / 2) - 1)) * 0.64)
+                        : (d % 2 === 0 ? width * 0.08 : width * 0.92);
+                    var originY = fromTop ? -12 : height + 12;
+                    var baseAng = fromTop ? Math.PI * 0.5 : -Math.PI * 0.5;
+                    var sweep = Math.sin(djSec * (1.1 + d * 0.22) + d * 1.45) * (fromTop ? 0.62 : 0.48);
+                    var ang = baseAng + sweep;
+                    var beamLen = Math.max(width, height) * 1.15;
+                    var spread = fromTop ? 0.14 : 0.11;
+                    var djCol = nyPalette[(d * 2 + Math.floor(djSec * 0.6)) % nyPalette.length];
+                    var coneAlpha = (0.065 + beatPulse * 0.065).toFixed(3);
+
+                    // Cône volumétrique de projecteur DJ
+                    var x1 = originX + Math.cos(ang - spread) * beamLen;
+                    var y1 = originY + Math.sin(ang - spread) * beamLen;
+                    var x2 = originX + Math.cos(ang + spread) * beamLen;
+                    var y2 = originY + Math.sin(ang + spread) * beamLen;
+                    var bGrad = ctx.createLinearGradient(originX, originY, originX + Math.cos(ang) * beamLen * 0.78, originY + Math.sin(ang) * beamLen * 0.78);
+                    bGrad.addColorStop(0, djCol + (parseFloat(coneAlpha) * 1.45).toFixed(3) + ')');
+                    bGrad.addColorStop(0.55, djCol + coneAlpha + ')');
+                    bGrad.addColorStop(1, djCol + '0)');
+                    ctx.fillStyle = bGrad;
+                    ctx.beginPath();
+                    ctx.moveTo(originX, originY);
+                    ctx.lineTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Rayon laser fin au centre du faisceau
+                    ctx.beginPath();
+                    ctx.moveTo(originX, originY);
+                    ctx.lineTo(originX + Math.cos(ang) * beamLen, originY + Math.sin(ang) * beamLen);
+                    ctx.strokeStyle = djCol + (0.18 + beatPulse * 0.24).toFixed(3) + ')';
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+                }
+
                 // Lumières bokeh multicolores en arrière-plan
                 for (var o = 0; o < lightOrbs.length; o++) {
                     var orb = lightOrbs[o];
@@ -2976,6 +3020,7 @@
                 stage.innerHTML =
                     '<div class="ny-grand-rays"></div>' +
                     '<div class="ny-grand-rays ny-grand-rays--2"></div>' +
+                    '<div class="ny-dj-lasers"></div>' +
                     '<div class="ny-grand-shockwave"></div>' +
                     '<div class="ny-grand-glow"></div>' +
                     '<div class="ny-grand-sub">Barber c l\'hair</div>' +
