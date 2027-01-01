@@ -120,6 +120,19 @@
     overflow: hidden;
     transition: transform 0.25s var(--ease-soft, ease), border-color 0.25s ease, box-shadow 0.25s ease;
 }
+.ny-hero-showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 20%, rgba(255, 243, 184, 0.22) 50%, transparent 80%);
+    transform: translateX(-130%);
+    animation: nyCardSheen 4.4s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes nyCardSheen {
+    0%, 52% { transform: translateX(-130%); }
+    100% { transform: translateX(130%); }
+}
 .ny-hero-showcase:hover {
     transform: translateY(-2px);
     border-color: rgba(245, 208, 97, 0.72);
@@ -308,6 +321,27 @@
     opacity: 0;
     transform: scale(1.06);
 }
+.ny-grand-rays {
+    position: absolute;
+    width: min(120vw, 860px);
+    height: min(120vw, 860px);
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(245, 208, 97, 0.12) 0deg 8deg,
+        transparent 8deg 24deg
+    );
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 10%, transparent 68%);
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 10%, transparent 68%);
+    opacity: 0;
+    transform: scale(0.75) rotate(0deg);
+    transition: opacity 0.8s ease 0.55s, transform 2.8s linear 0.3s;
+    pointer-events: none;
+}
+.ny-grand-stage.is-playing .ny-grand-rays {
+    opacity: 1;
+    transform: scale(1.12) rotate(36deg);
+}
 .ny-grand-glow {
     position: absolute;
     width: min(76vw, 520px);
@@ -318,7 +352,28 @@
     opacity: 0;
     transition: transform 0.9s var(--ease-soft, ease) 0.7s, opacity 0.8s ease 0.7s;
 }
-.ny-grand-stage.is-playing .ny-grand-glow {
+.ny-grand-stage.is-playing .ny-grand-rays {
+    position: absolute;
+    width: min(120vw, 860px);
+    height: min(120vw, 860px);
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(245, 208, 97, 0.12) 0deg 8deg,
+        transparent 8deg 24deg
+    );
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 10%, transparent 68%);
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 10%, transparent 68%);
+    opacity: 0;
+    transform: scale(0.75) rotate(0deg);
+    transition: opacity 0.8s ease 0.55s, transform 2.8s linear 0.3s;
+    pointer-events: none;
+}
+.ny-grand-stage.is-playing .ny-grand-rays {
+    opacity: 1;
+    transform: scale(1.12) rotate(36deg);
+}
+.ny-grand-glow {
     transform: scale(1.15);
     opacity: 1;
 }
@@ -406,7 +461,9 @@
     transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
-    .ny-grand-stage { display: none !important; }
+    .ny-grand-stage,
+    .ny-grand-rays { display: none !important; }
+    .ny-hero-showcase::before { animation: none !important; }
     .ny-year-arrow,
     .ny-year-to,
     .ny-hero-year--2026,

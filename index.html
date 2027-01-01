@@ -53,7 +53,7 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css?v=2.58">
-    <link rel="stylesheet" href="fx.css?v=2.2">
+    <link rel="stylesheet" href="fx.css?v=2.3">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
     <style id="hw-style">
@@ -2595,95 +2595,267 @@
                     ctx.fill();
                 }
 
-                // 2. 🎆 Feux d'artifice dorés du Nouvel An 2027
+                // 2. 🎆 Feux d'artifice lumineux du Nouvel An 2027
                 var nowTs = performance.now();
-                if (nowTs >= nextFireworkAt && sparks.length < 180) {
+                if (nowTs >= nextFireworkAt && sparks.length < 280) {
                     launchFirework();
                     var nowD = new Date();
-                    var isPeakNY = (nowD.getMonth() === 11 && nowD.getDate() >= 31) || nowD.getMonth() === 0;
-                    nextFireworkAt = nowTs + (isPeakNY ? 1500 + Math.random() * 1400 : 2800 + Math.random() * 2400);
+                    var isPeakNY = (nowD.getMonth() === 11 && nowD.getDate() >= 31) || (nowD.getMonth() === 0 && nowD.getDate() <= 15);
+                    nextFireworkAt = nowTs + (isPeakNY ? 850 + Math.random() * 750 : 2200 + Math.random() * 1800);
                 }
 
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+
+                // Halos & ondes de lumière lors des explosions
+                for (var b = blooms.length - 1; b >= 0; b--) {
+                    var bl = blooms[b];
+                    bl.r += bl.grow;
+                    bl.alpha -= bl.decay;
+                    if (bl.alpha <= 0.01) {
+                        blooms.splice(b, 1);
+                        continue;
+                    }
+                    var grad = ctx.createRadialGradient(bl.x, bl.y, 0, bl.x, bl.y, bl.r);
+                    grad.addColorStop(0, 'rgba(255, 248, 214, ' + (bl.alpha * 0.85).toFixed(3) + ')');
+                    grad.addColorStop(0.35, bl.color + (bl.alpha * 0.42).toFixed(3) + ')');
+                    grad.addColorStop(1, bl.color + '0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(bl.x, bl.y, bl.r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (bl.ring && bl.alpha > 0.08) {
+                        ctx.beginPath();
+                        ctx.arc(bl.x, bl.y, bl.r * 0.72, 0, Math.PI * 2);
+                        ctx.strokeStyle = 'rgba(255, 243, 184, ' + (bl.alpha * 0.45).toFixed(3) + ')';
+                        ctx.lineWidth = 1.4;
+                        ctx.stroke();
+                    }
+                }
+
+                // Fusées ascendantes avec traînée lumineuse
                 for (var j = rockets.length - 1; j >= 0; j--) {
                     var rk = rockets[j];
+                    rk.prevX = rk.x;
+                    rk.prevY = rk.y;
                     rk.x += rk.vx;
                     rk.y += rk.vy;
-                    rk.vy += 0.08;
+                    rk.vy += 0.085;
+
                     ctx.beginPath();
-                    ctx.arc(rk.x, rk.y, 2, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(255, 243, 184, 0.9)';
-                    ctx.fill();
-                    if (rk.vy >= -0.8 || rk.y <= rk.targetY) {
+                    ctx.moveTo(rk.prevX, rk.prevY);
+                    ctx.lineTo(rk.x, rk.y);
+                    ctx.strokeStyle = 'rgba(255, 243, 184, 0.92)';
+                    ctx.lineWidth = 2.4;
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+
+                    // Étincelles de traînée
+                    if (Math.random() < 0.7 && sparks.length < 300) {
+                        sparks.push({
+                            x: rk.x + (Math.random() - 0.5) * 2,
+                            y: rk.y + 2,
+                            prevX: rk.x,
+                            prevY: rk.y,
+                            vx: (Math.random() - 0.5) * 0.7,
+                            vy: 0.6 + Math.random() * 0.9,
+                            size: 1.1,
+                            alpha: 0.65,
+                            decay: 0.045,
+                            drag: 0.95,
+                            gravity: 0.03,
+                            twinkle: false,
+                            phase: 0,
+                            color: 'rgba(255, 218, 120, '
+                        });
+                    }
+
+                    if (rk.vy >= -0.7 || rk.y <= rk.targetY) {
                         explodeFirework(rk.x, rk.y, rk.scale || 1);
                         rockets.splice(j, 1);
                     }
                 }
 
+                // Étincelles & traînées scintillantes
                 for (var k = sparks.length - 1; k >= 0; k--) {
                     var sp = sparks[k];
+                    sp.prevX = sp.x;
+                    sp.prevY = sp.y;
                     sp.x += sp.vx;
                     sp.y += sp.vy;
-                    sp.vx *= 0.97;
-                    sp.vy = sp.vy * 0.97 + 0.045;
+                    sp.vx *= sp.drag;
+                    sp.vy = sp.vy * sp.drag + sp.gravity;
                     sp.alpha -= sp.decay;
                     if (sp.alpha <= 0.02) {
                         sparks.splice(k, 1);
                         continue;
                     }
+                    var drawAlpha = sp.alpha;
+                    if (sp.twinkle) {
+                        sp.phase += 0.35;
+                        drawAlpha *= (0.55 + 0.45 * Math.sin(sp.phase));
+                    }
                     ctx.beginPath();
-                    ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-                    ctx.fillStyle = sp.color + sp.alpha.toFixed(2) + ')';
-                    ctx.fill();
+                    ctx.moveTo(sp.prevX, sp.prevY);
+                    ctx.lineTo(sp.x, sp.y);
+                    ctx.strokeStyle = sp.color + drawAlpha.toFixed(3) + ')';
+                    ctx.lineWidth = sp.size;
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+
+                    if (sp.size > 1.5 && drawAlpha > 0.35) {
+                        ctx.beginPath();
+                        ctx.arc(sp.x, sp.y, sp.size * 0.72, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(255, 252, 235, ' + (drawAlpha * 0.85).toFixed(3) + ')';
+                        ctx.fill();
+                    }
                 }
+
+                ctx.restore();
 
                 animId = requestAnimationFrame(draw);
             }
 
-            // Particules feux d'artifice Nouvel An
+            // Particules & lumières feux d'artifice Nouvel An
             var rockets = [];
             var sparks = [];
-            var nextFireworkAt = performance.now() + 650;
+            var blooms = [];
+            var nextFireworkAt = performance.now() + 450;
             var nyPalette = [
                 'rgba(245, 208, 97, ',
                 'rgba(255, 243, 184, ',
                 'rgba(212, 175, 55, ',
                 'rgba(255, 255, 255, ',
-                'rgba(251, 191, 36, '
+                'rgba(251, 191, 36, ',
+                'rgba(255, 184, 130, '
             ];
 
             function explodeFirework(cx, cy, scale) {
-                var count = Math.round((width < 600 ? 24 : 36) * (scale || 1));
-                for (var i = 0; i < count; i++) {
-                    var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-                    var speed = (1.6 + Math.random() * 2.8) * (scale || 1);
-                    sparks.push({
-                        x: cx,
-                        y: cy,
-                        vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed,
-                        size: Math.random() * 1.9 + 1.1,
-                        alpha: 0.95,
-                        decay: 0.013 + Math.random() * 0.012,
-                        color: nyPalette[Math.floor(Math.random() * nyPalette.length)]
-                    });
+                var s = scale || 1;
+                var styleRoll = Math.random();
+                var mainColor = nyPalette[Math.floor(Math.random() * nyPalette.length)];
+                var accentColor = nyPalette[Math.floor(Math.random() * nyPalette.length)];
+
+                // Halo lumineux au point d'impact
+                blooms.push({
+                    x: cx,
+                    y: cy,
+                    r: 12 * s,
+                    grow: 4.8 * s,
+                    alpha: 0.78,
+                    decay: 0.036,
+                    ring: styleRoll > 0.35,
+                    color: mainColor
+                });
+
+                if (styleRoll < 0.4) {
+                    // Double couronne lumineuse
+                    var outerCount = Math.round((width < 600 ? 28 : 42) * s);
+                    for (var i = 0; i < outerCount; i++) {
+                        var angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.12;
+                        var speed = (2.8 + Math.random() * 1.8) * s;
+                        sparks.push({
+                            x: cx, y: cy, prevX: cx, prevY: cy,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed,
+                            size: Math.random() * 1.5 + 1.4,
+                            alpha: 1,
+                            decay: 0.013 + Math.random() * 0.009,
+                            drag: 0.965,
+                            gravity: 0.042,
+                            twinkle: false,
+                            phase: 0,
+                            color: mainColor
+                        });
+                    }
+                    var innerCount = Math.round(outerCount * 0.55);
+                    for (var m = 0; m < innerCount; m++) {
+                        var iAngle = (Math.PI * 2 * m) / innerCount + 0.15;
+                        var iSpeed = (1.3 + Math.random() * 1.1) * s;
+                        sparks.push({
+                            x: cx, y: cy, prevX: cx, prevY: cy,
+                            vx: Math.cos(iAngle) * iSpeed,
+                            vy: Math.sin(iAngle) * iSpeed,
+                            size: 1.5,
+                            alpha: 1,
+                            decay: 0.017 + Math.random() * 0.01,
+                            drag: 0.96,
+                            gravity: 0.038,
+                            twinkle: true,
+                            phase: Math.random() * 6,
+                            color: accentColor
+                        });
+                    }
+                } else if (styleRoll < 0.72) {
+                    // Chrysanthème doré à longues traînées
+                    var count = Math.round((width < 600 ? 32 : 48) * s);
+                    for (var c = 0; c < count; c++) {
+                        var cAngle = (Math.PI * 2 * c) / count + (Math.random() - 0.5) * 0.22;
+                        var cSpeed = (1.8 + Math.random() * 3.2) * s;
+                        sparks.push({
+                            x: cx, y: cy, prevX: cx, prevY: cy,
+                            vx: Math.cos(cAngle) * cSpeed,
+                            vy: Math.sin(cAngle) * cSpeed,
+                            size: Math.random() * 1.6 + 1.2,
+                            alpha: 1,
+                            decay: 0.012 + Math.random() * 0.01,
+                            drag: 0.968,
+                            gravity: 0.045,
+                            twinkle: Math.random() < 0.35,
+                            phase: Math.random() * 6,
+                            color: Math.random() < 0.7 ? mainColor : accentColor
+                        });
+                    }
+                } else {
+                    // Saule scintillant (pluie de paillettes lumineuses)
+                    var wCount = Math.round((width < 600 ? 28 : 40) * s);
+                    for (var w = 0; w < wCount; w++) {
+                        var wAngle = Math.random() * Math.PI * 2;
+                        var wSpeed = (1.2 + Math.random() * 2.6) * s;
+                        sparks.push({
+                            x: cx, y: cy, prevX: cx, prevY: cy,
+                            vx: Math.cos(wAngle) * wSpeed,
+                            vy: Math.sin(wAngle) * wSpeed - 0.4,
+                            size: Math.random() * 1.5 + 1.2,
+                            alpha: 1,
+                            decay: 0.009 + Math.random() * 0.008,
+                            drag: 0.975,
+                            gravity: 0.055,
+                            twinkle: true,
+                            phase: Math.random() * 6,
+                            color: 'rgba(245, 208, 97, '
+                        });
+                    }
                 }
             }
 
             function launchFirework(customX, customY) {
                 if (document.body.classList.contains('xmas-disabled')) return;
-                var startX = typeof customX === 'number' ? customX : (width * (0.12 + Math.random() * 0.76));
-                var targetY = typeof customY === 'number' ? customY : (height * (0.14 + Math.random() * 0.28));
+                var startX = typeof customX === 'number' ? customX : (width * (0.1 + Math.random() * 0.8));
+                var targetY = typeof customY === 'number' ? customY : (height * (0.12 + Math.random() * 0.3));
                 if (typeof customX === 'number' && typeof customY === 'number') {
-                    explodeFirework(customX, customY, 1.15);
+                    explodeFirework(customX, customY, 1.25);
                     return;
                 }
                 rockets.push({
                     x: startX,
-                    y: height * 0.65,
-                    vx: (Math.random() - 0.5) * 1.4,
-                    vy: -(6.2 + Math.random() * 2.2),
+                    y: height * 0.68,
+                    prevX: startX,
+                    prevY: height * 0.68,
+                    vx: (Math.random() - 0.5) * 1.6,
+                    vy: -(6.6 + Math.random() * 2.4),
                     targetY: targetY,
-                    scale: width < 600 ? 0.85 : 1.05
+                    scale: width < 600 ? 0.9 : 1.12
+                });
+            }
+
+            // Lancer un feu d'artifice lumineux au clic sur l'arrière-plan du hero
+            var heroSection = document.getElementById('hero');
+            if (heroSection) {
+                heroSection.addEventListener('click', function (e) {
+                    if (e.target && e.target.closest && e.target.closest('a, button, #ny-hero-showcase, #xmas-countdown-box')) return;
+                    launchFirework(e.clientX, e.clientY);
                 });
             }
 
@@ -2733,6 +2905,7 @@
                 stage.className = 'ny-grand-stage';
                 stage.setAttribute('aria-hidden', 'true');
                 stage.innerHTML =
+                    '<div class="ny-grand-rays"></div>' +
                     '<div class="ny-grand-glow"></div>' +
                     '<div class="ny-grand-sub">Barber c l\'hair</div>' +
                     '<div class="ny-grand-digits">' +
@@ -2749,16 +2922,20 @@
                     stage.classList.add('is-playing');
                 });
 
-                // Salve de feux d'artifice synchronisée avec le passage 2026 → 2027
+                // Salve lumineuse en 3 vagues synchronisée avec l'apparition 2027
                 setTimeout(function () {
-                    launchFirework(width * 0.5, height * 0.42);
-                    launchFirework(width * 0.25, height * 0.3);
-                    launchFirework(width * 0.75, height * 0.3);
-                }, 820);
+                    launchFirework(width * 0.5, height * 0.38);
+                    launchFirework(width * 0.22, height * 0.28);
+                    launchFirework(width * 0.78, height * 0.28);
+                }, 760);
                 setTimeout(function () {
-                    launchFirework(width * 0.35, height * 0.25);
-                    launchFirework(width * 0.65, height * 0.25);
-                }, 1250);
+                    launchFirework(width * 0.34, height * 0.22);
+                    launchFirework(width * 0.66, height * 0.22);
+                }, 1200);
+                setTimeout(function () {
+                    launchFirework(width * 0.18, height * 0.44);
+                    launchFirework(width * 0.82, height * 0.44);
+                }, 1680);
 
                 setTimeout(function () {
                     stage.classList.add('is-out');
