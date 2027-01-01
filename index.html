@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Barber c l'hair | Coiffeur & Barbier à Aulnoye-Aymeries (59620) • RDV en ligne</title>
-    <meta name="description" content="Barber c l'hair : Salon de coiffure homme et barbier à Aulnoye-Aymeries (59620). Dégradés américains, taille de barbe, soins. Proche de Leval, Berlaimont, Bachant, Pont-sur-Sambre, Hautmont. Réservez votre créneau en 30 secondes.">
+    <meta name="description"
+        content="Barber c l'hair : Salon de coiffure homme et barbier à Aulnoye-Aymeries (59620). Dégradés américains, taille de barbe, soins. Proche de Leval, Berlaimont, Bachant, Pont-sur-Sambre, Hautmont. Réservez votre créneau en 30 secondes.">
     <link rel="canonical" href="https://lurav.github.io/barberclhair/">
 
     <!-- PWA -->
@@ -24,13 +26,14 @@
     <meta name="geo.placename" content="Aulnoye-Aymeries">
     <meta name="geo.position" content="50.2038;3.8294">
     <meta name="ICBM" content="50.2038, 3.8294">
-    
+
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://lurav.github.io/barberclhair/">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:title" content="Barber c l'hair | Coiffeur & Barbier à Aulnoye-Aymeries (59620)">
-    <meta property="og:description" content="Salon barbier & coiffure homme d'exception. Réservez votre rendez-vous en ligne en direct.">
+    <meta property="og:description"
+        content="Salon barbier & coiffure homme d'exception. Réservez votre rendez-vous en ligne en direct.">
     <meta property="og:image" content="https://lurav.github.io/barberclhair/images/IMG_1006.jpg">
     <meta property="og:image:width" content="1600">
     <meta property="og:image:height" content="1200">
@@ -45,34 +48,36 @@
     <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="style.css?v=2.58">
-    <link rel="stylesheet" href="fx.css?v=2.1">
+    <link rel="stylesheet" href="fx.css?v=2.2">
 
     <!-- 🎃 Halloween Theme (actif automatiquement du 1er au 31 octobre, coupé le 1er novembre à 00h00) -->
     <style id="hw-style">
         /* ── Halloween Variables ─────────────────────────────── */
         :root {
-            --hw-orange:   #ff6a00;
+            --hw-orange: #ff6a00;
             --hw-orange-l: #ff9a3c;
-            --hw-purple:   #7b2dbd;
+            --hw-purple: #7b2dbd;
             --hw-purple-l: #a855f7;
-            --hw-glow:     rgba(255, 106, 0, 0.35);
+            --hw-glow: rgba(255, 106, 0, 0.35);
         }
 
         /* ── Override accent to orange for Halloween ─────────── */
         :root {
-            --accent-color:      var(--hw-orange);
-            --accent-gold:       var(--hw-orange);
+            --accent-color: var(--hw-orange);
+            --accent-gold: var(--hw-orange);
             --accent-gold-light: var(--hw-orange-l);
-            --accent-gold-dark:  #cc4e00;
-            --accent-gold-glow:  var(--hw-glow);
-            --accent-warm:       var(--hw-orange);
-            --accent-red:        var(--hw-orange);
-            --accent-red-light:  var(--hw-orange-l);
-            --accent-red-glow:   var(--hw-glow);
-            --shadow-glow:       0 0 40px var(--hw-glow);
+            --accent-gold-dark: #cc4e00;
+            --accent-gold-glow: var(--hw-glow);
+            --accent-warm: var(--hw-orange);
+            --accent-red: var(--hw-orange);
+            --accent-red-light: var(--hw-orange-l);
+            --accent-red-glow: var(--hw-glow);
+            --shadow-glow: 0 0 40px var(--hw-glow);
         }
 
         /* ── Spiderweb corners ───────────────────────────────── */
@@ -84,9 +89,24 @@
             z-index: 9998;
             opacity: .7;
         }
-        .hw-web--tl { top: 0; left: 0; transform-origin: top left; }
-        .hw-web--tr { top: 0; right: 0; transform: scaleX(-1); transform-origin: top right; }
-        .hw-web svg { width: 100%; height: 100%; }
+
+        .hw-web--tl {
+            top: 0;
+            left: 0;
+            transform-origin: top left;
+        }
+
+        .hw-web--tr {
+            top: 0;
+            right: 0;
+            transform: scaleX(-1);
+            transform-origin: top right;
+        }
+
+        .hw-web svg {
+            width: 100%;
+            height: 100%;
+        }
 
         /* ── Bats ────────────────────────────────────────────── */
         .hw-bat {
@@ -97,18 +117,39 @@
             animation: batFly linear infinite;
             will-change: transform;
         }
-        .hw-bat svg { display: block; }
+
+        .hw-bat svg {
+            display: block;
+        }
 
         @keyframes batFly {
-            0%   { transform: translateX(-120px) translateY(var(--bat-y-start)) scaleX(1); }
-            48%  { transform: translateX(calc(100vw + 60px)) translateY(var(--bat-y-end)) scaleX(1); }
-            49%  { transform: translateX(calc(100vw + 60px)) translateY(var(--bat-y-end)) scaleX(-1); }
-            100% { transform: translateX(-120px) translateY(var(--bat-y-start)) scaleX(-1); }
+            0% {
+                transform: translateX(-120px) translateY(var(--bat-y-start)) scaleX(1);
+            }
+
+            48% {
+                transform: translateX(calc(100vw + 60px)) translateY(var(--bat-y-end)) scaleX(1);
+            }
+
+            49% {
+                transform: translateX(calc(100vw + 60px)) translateY(var(--bat-y-end)) scaleX(-1);
+            }
+
+            100% {
+                transform: translateX(-120px) translateY(var(--bat-y-start)) scaleX(-1);
+            }
         }
 
         @keyframes wingFlap {
-            0%, 100% { d: path("M12 10 C6 4, 0 6, 0 10 C0 14, 5 13, 12 10Z"); }
-            50%       { d: path("M12 10 C6 12, 0 14, 0 10 C0 6, 5 7, 12 10Z"); }
+
+            0%,
+            100% {
+                d: path("M12 10 C6 4, 0 6, 0 10 C0 14, 5 13, 12 10Z");
+            }
+
+            50% {
+                d: path("M12 10 C6 12, 0 14, 0 10 C0 6, 5 7, 12 10Z");
+            }
         }
 
         /* ── Halloween banner ────────────────────────────────── */
@@ -118,8 +159,8 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 9999;
-            background: linear-gradient(135deg, rgba(30,0,60,0.96) 0%, rgba(60,10,0,0.96) 100%);
-            border: 1px solid rgba(255,106,0,0.5);
+            background: linear-gradient(135deg, rgba(30, 0, 60, 0.96) 0%, rgba(60, 10, 0, 0.96) 100%);
+            border: 1px solid rgba(255, 106, 0, 0.5);
             border-radius: 50px;
             padding: .55rem 1.4rem;
             display: flex;
@@ -129,31 +170,56 @@
             font-size: .82rem;
             font-weight: 600;
             color: #fff;
-            box-shadow: 0 0 24px rgba(255,106,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+            box-shadow: 0 0 24px rgba(255, 106, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             white-space: nowrap;
             animation: bannerPulse 3s ease-in-out infinite;
             cursor: default;
             user-select: none;
         }
-        .hw-banner-emoji { font-size: 1.1rem; animation: pumpkinBounce 1.8s ease-in-out infinite; display: inline-block; }
+
+        .hw-banner-emoji {
+            font-size: 1.1rem;
+            animation: pumpkinBounce 1.8s ease-in-out infinite;
+            display: inline-block;
+        }
+
         .hw-banner-close {
             background: none;
             border: none;
-            color: rgba(255,255,255,0.5);
+            color: rgba(255, 255, 255, 0.5);
             font-size: 1rem;
             cursor: pointer;
             padding: 0 0 0 .4rem;
             line-height: 1;
             transition: color .2s;
         }
-        .hw-banner-close:hover { color: #fff; }
-        @keyframes bannerPulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(255,106,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08); }
-            50%       { box-shadow: 0 0 38px rgba(255,106,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08); }
+
+        .hw-banner-close:hover {
+            color: #fff;
         }
+
+        @keyframes bannerPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 106, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            }
+
+            50% {
+                box-shadow: 0 0 38px rgba(255, 106, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            }
+        }
+
         @keyframes pumpkinBounce {
-            0%, 100% { transform: translateY(0);    }
-            50%       { transform: translateY(-3px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-3px);
+            }
         }
 
         /* ── Falling emojis ─────────────────────────────────── */
@@ -166,10 +232,21 @@
             animation: hwDrop linear infinite;
             opacity: .75;
         }
+
         @keyframes hwDrop {
-            0%   { transform: translateY(-40px) rotate(0deg);   opacity: .8; }
-            90%  { opacity: .6; }
-            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+            0% {
+                transform: translateY(-40px) rotate(0deg);
+                opacity: .8;
+            }
+
+            90% {
+                opacity: .6;
+            }
+
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
         }
 
         /* ── Hero Halloween badge ────────────────────────────── */
@@ -177,8 +254,8 @@
             display: inline-flex;
             align-items: center;
             gap: .5rem;
-            background: linear-gradient(135deg, rgba(123,45,189,0.3), rgba(255,106,0,0.3));
-            border: 1px solid rgba(255,106,0,0.5);
+            background: linear-gradient(135deg, rgba(123, 45, 189, 0.3), rgba(255, 106, 0, 0.3));
+            border: 1px solid rgba(255, 106, 0, 0.5);
             border-radius: 50px;
             padding: .4rem 1rem;
             font-size: .75rem;
@@ -191,8 +268,8 @@
 
         /* ── Pumpkin card glow on service featured ───────────── */
         .service-card.featured {
-            border-color: rgba(255,106,0,0.5) !important;
-            box-shadow: 0 0 40px rgba(255,106,0,0.2) !important;
+            border-color: rgba(255, 106, 0, 0.5) !important;
+            box-shadow: 0 0 40px rgba(255, 106, 0, 0.2) !important;
         }
 
         /* ── 🌫️ Fog / Mist overlay ──────────────────────────── */
@@ -206,13 +283,14 @@
             z-index: 9995;
             opacity: 0.45;
             background: linear-gradient(to top,
-                rgba(20, 0, 40, 0.7) 0%,
-                rgba(30, 0, 50, 0.3) 30%,
-                rgba(60, 10, 0, 0.15) 60%,
-                transparent 100%);
+                    rgba(20, 0, 40, 0.7) 0%,
+                    rgba(30, 0, 50, 0.3) 30%,
+                    rgba(60, 10, 0, 0.15) 60%,
+                    transparent 100%);
             animation: fogDrift 20s linear infinite;
             filter: blur(8px);
         }
+
         .hw-fog--2 {
             animation-duration: 28s;
             animation-direction: reverse;
@@ -220,9 +298,15 @@
             height: 180px;
             filter: blur(12px);
         }
+
         @keyframes fogDrift {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
         }
 
         /* ── 🕷️ Spider on silk thread ────────────────────────── */
@@ -242,9 +326,11 @@
             -webkit-user-select: none;
             transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
+
         .hw-spider-wrap.scared {
             transform: translateY(-85px);
         }
+
         .hw-spider-thread {
             width: 1px;
             height: 0;
@@ -252,6 +338,7 @@
             animation: threadDrop 4s cubic-bezier(0.34, 1.56, 0.64, 1) 2s forwards;
             transition: height 0.4s ease;
         }
+
         .hw-spider-body {
             font-size: 1.8rem;
             opacity: 0;
@@ -260,10 +347,12 @@
             transition: transform 0.2s ease;
             position: relative;
         }
+
         .hw-spider-wrap:hover .hw-spider-body,
         .hw-spider-wrap:active .hw-spider-body {
             transform: scale(1.3);
         }
+
         .hw-spider-bubble {
             position: absolute;
             top: 100%;
@@ -283,6 +372,7 @@
             box-shadow: 0 4px 15px rgba(255, 106, 0, 0.5);
             margin-top: 4px;
         }
+
         .hw-spider-bubble.show {
             opacity: 1;
             transform: translateX(-50%) scale(1);
@@ -304,20 +394,24 @@
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
         }
+
         .hw-toggle-btn:hover {
             transform: scale(1.1);
             background: rgba(255, 106, 0, 0.3);
             box-shadow: 0 0 15px rgba(255, 106, 0, 0.5);
         }
+
         .hw-toggle-btn:active {
             transform: scale(0.9);
         }
+
         body.hw-disabled .hw-toggle-btn {
             opacity: 0.45;
             background: rgba(255, 255, 255, 0.08);
             border-color: rgba(255, 255, 255, 0.15);
             filter: grayscale(1);
         }
+
         body.hw-disabled .hw-bat,
         body.hw-disabled .hw-drop,
         body.hw-disabled .hw-fog,
@@ -329,26 +423,86 @@
         .section-title {
             animation: hwFlicker 4s ease-in-out infinite;
         }
+
         @keyframes hwFlicker {
-            0%, 100% { text-shadow: 0 0 10px rgba(255,106,0,0.3), 0 0 30px rgba(255,106,0,0.1); opacity: 1; }
-            8%       { opacity: 0.88; text-shadow: 0 0 5px rgba(255,106,0,0.15); }
-            10%      { opacity: 1; text-shadow: 0 0 15px rgba(255,106,0,0.35), 0 0 40px rgba(255,106,0,0.15); }
-            30%      { text-shadow: 0 0 20px rgba(255,106,0,0.4), 0 0 50px rgba(255,106,0,0.2); opacity: 1; }
-            32%      { opacity: 0.92; text-shadow: 0 0 5px rgba(255,106,0,0.1); }
-            34%      { opacity: 1; text-shadow: 0 0 12px rgba(255,106,0,0.3), 0 0 35px rgba(255,106,0,0.15); }
-            50%      { text-shadow: 0 0 25px rgba(255,106,0,0.45), 0 0 60px rgba(255,106,0,0.2); opacity: 1; }
-            70%      { text-shadow: 0 0 10px rgba(255,106,0,0.25), 0 0 30px rgba(255,106,0,0.1); opacity: 1; }
-            72%      { opacity: 0.9; text-shadow: 0 0 4px rgba(255,106,0,0.1); }
-            74%      { opacity: 1; text-shadow: 0 0 18px rgba(255,106,0,0.35); }
+
+            0%,
+            100% {
+                text-shadow: 0 0 10px rgba(255, 106, 0, 0.3), 0 0 30px rgba(255, 106, 0, 0.1);
+                opacity: 1;
+            }
+
+            8% {
+                opacity: 0.88;
+                text-shadow: 0 0 5px rgba(255, 106, 0, 0.15);
+            }
+
+            10% {
+                opacity: 1;
+                text-shadow: 0 0 15px rgba(255, 106, 0, 0.35), 0 0 40px rgba(255, 106, 0, 0.15);
+            }
+
+            30% {
+                text-shadow: 0 0 20px rgba(255, 106, 0, 0.4), 0 0 50px rgba(255, 106, 0, 0.2);
+                opacity: 1;
+            }
+
+            32% {
+                opacity: 0.92;
+                text-shadow: 0 0 5px rgba(255, 106, 0, 0.1);
+            }
+
+            34% {
+                opacity: 1;
+                text-shadow: 0 0 12px rgba(255, 106, 0, 0.3), 0 0 35px rgba(255, 106, 0, 0.15);
+            }
+
+            50% {
+                text-shadow: 0 0 25px rgba(255, 106, 0, 0.45), 0 0 60px rgba(255, 106, 0, 0.2);
+                opacity: 1;
+            }
+
+            70% {
+                text-shadow: 0 0 10px rgba(255, 106, 0, 0.25), 0 0 30px rgba(255, 106, 0, 0.1);
+                opacity: 1;
+            }
+
+            72% {
+                opacity: 0.9;
+                text-shadow: 0 0 4px rgba(255, 106, 0, 0.1);
+            }
+
+            74% {
+                opacity: 1;
+                text-shadow: 0 0 18px rgba(255, 106, 0, 0.35);
+            }
         }
+
         .section-line {
             animation: lineFlicker 3s ease-in-out infinite alternate;
         }
+
         @keyframes lineFlicker {
-            0%, 100% { box-shadow: 0 0 15px rgba(255,106,0,0.35); opacity: 1; }
-            40%      { box-shadow: 0 0 25px rgba(255,106,0,0.6), 0 0 50px rgba(255,106,0,0.2); }
-            42%      { opacity: 0.7; box-shadow: 0 0 5px rgba(255,106,0,0.15); }
-            44%      { opacity: 1; box-shadow: 0 0 20px rgba(255,106,0,0.5); }
+
+            0%,
+            100% {
+                box-shadow: 0 0 15px rgba(255, 106, 0, 0.35);
+                opacity: 1;
+            }
+
+            40% {
+                box-shadow: 0 0 25px rgba(255, 106, 0, 0.6), 0 0 50px rgba(255, 106, 0, 0.2);
+            }
+
+            42% {
+                opacity: 0.7;
+                box-shadow: 0 0 5px rgba(255, 106, 0, 0.15);
+            }
+
+            44% {
+                opacity: 1;
+                box-shadow: 0 0 20px rgba(255, 106, 0, 0.5);
+            }
         }
 
         /* ── Responsive: adapt spider on small screens ───────── */
@@ -357,7 +511,10 @@
                 top: 80px;
                 right: 20px;
             }
-            .hw-fog { height: 150px; }
+
+            .hw-fog {
+                height: 150px;
+            }
         }
 
         /* ── 🎃 Édition Halloween hero badge ─────────────────── */
@@ -365,8 +522,8 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: linear-gradient(135deg, rgba(123,45,189,0.35), rgba(255,106,0,0.35));
-            border: 1.5px solid rgba(255,106,0,0.6);
+            background: linear-gradient(135deg, rgba(123, 45, 189, 0.35), rgba(255, 106, 0, 0.35));
+            border: 1.5px solid rgba(255, 106, 0, 0.6);
             border-radius: 50px;
             padding: .45rem 1.4rem;
             font-size: .8rem;
@@ -377,14 +534,24 @@
             margin-bottom: 1.5rem;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 0 20px rgba(255,106,0,0.35), inset 0 1px 0 rgba(255,255,255,0.1);
+            box-shadow: 0 0 20px rgba(255, 106, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
             animation: hwEditionPulse 2.5s ease-in-out infinite;
             cursor: default;
             user-select: none;
         }
+
         @keyframes hwEditionPulse {
-            0%, 100% { box-shadow: 0 0 18px rgba(255,106,0,0.35), inset 0 1px 0 rgba(255,255,255,0.1); transform: scale(1); }
-            50%       { box-shadow: 0 0 36px rgba(255,106,0,0.65), 0 0 60px rgba(123,45,189,0.3), inset 0 1px 0 rgba(255,255,255,0.1); transform: scale(1.02); }
+
+            0%,
+            100% {
+                box-shadow: 0 0 18px rgba(255, 106, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+                transform: scale(1);
+            }
+
+            50% {
+                box-shadow: 0 0 36px rgba(255, 106, 0, 0.65), 0 0 60px rgba(123, 45, 189, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+                transform: scale(1.02);
+            }
         }
 
         /* ── 🎃 Boutons orange Halloween ─────────────────────── */
@@ -392,19 +559,22 @@
         .btn-primary,
         .mobile-dock-cta {
             color: #ffffff !important;
-            box-shadow: 0 4px 20px rgba(255,106,0,0.45) !important;
+            box-shadow: 0 4px 20px rgba(255, 106, 0, 0.45) !important;
         }
+
         .mobile-dock-cta {
             background: linear-gradient(135deg, var(--hw-orange), var(--hw-orange-l)) !important;
         }
+
         .mobile-dock-cta svg {
             color: #ffffff !important;
         }
+
         .btn-accent:hover,
         .btn-primary:hover,
         .mobile-dock-cta:active {
             color: #ffffff !important;
-            box-shadow: 0 8px 30px rgba(255,106,0,0.65) !important;
+            box-shadow: 0 8px 30px rgba(255, 106, 0, 0.65) !important;
         }
     </style>
     <script>
@@ -423,10 +593,10 @@
     <style id="xmas-style">
         /* ── Variables Fêtes de Fin d'Année ───────────────────── */
         :root {
-            --xmas-gold:         #f5d061;
-            --xmas-gold-light:   #fff2a3;
-            --xmas-silver:       #e2e8f0;
-            --xmas-glow:         rgba(245, 208, 97, 0.45);
+            --xmas-gold: #f5d061;
+            --xmas-gold-light: #fff2a3;
+            --xmas-silver: #e2e8f0;
+            --xmas-glow: rgba(245, 208, 97, 0.45);
         }
 
         /* ── Badge Fin d'Année Hero ──────────────────────────── */
@@ -449,11 +619,13 @@
             -webkit-backdrop-filter: blur(8px);
             animation: xmasBadgeGlow 3.5s ease-in-out infinite alternate;
         }
+
         @keyframes xmasBadgeGlow {
             0% {
                 box-shadow: 0 0 15px rgba(245, 208, 97, 0.25);
                 border-color: rgba(245, 208, 97, 0.4);
             }
+
             100% {
                 box-shadow: 0 0 35px rgba(245, 208, 97, 0.55), 0 0 50px rgba(255, 255, 255, 0.2);
                 border-color: rgba(255, 245, 200, 0.85);
@@ -476,20 +648,24 @@
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
         }
+
         .xmas-toggle-btn:hover {
             transform: scale(1.1);
             background: rgba(245, 208, 97, 0.32);
             box-shadow: 0 0 18px rgba(245, 208, 97, 0.5);
         }
+
         .xmas-toggle-btn:active {
             transform: scale(0.9);
         }
+
         body.xmas-disabled .xmas-toggle-btn {
             opacity: 0.45;
             background: rgba(255, 255, 255, 0.08);
             border-color: rgba(255, 255, 255, 0.15);
             filter: grayscale(1);
         }
+
         body.xmas-disabled #xmas-snow-canvas {
             display: none !important;
         }
@@ -591,18 +767,27 @@
         }
 
         @keyframes xmasSepBlink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
         }
 
         @media (max-width: 480px) {
             .xmas-countdown-box {
                 padding: 0.55rem 0.85rem;
             }
+
             .xmas-countdown-item {
                 min-width: 38px;
                 padding: 0.2rem 0.3rem;
             }
+
             .xmas-countdown-num {
                 font-size: 1.15rem;
             }
@@ -612,8 +797,8 @@
         (function () {
             var now = new Date(), m = now.getMonth(), d = now.getDate();
             var testMode = window.location.search.indexOf('theme=findannee') !== -1 || window.location.search.indexOf('theme=winter') !== -1;
-            // Actif tout le mois de décembre (mois 11 en JS) et début janvier (jusqu'au 5 janvier)
-            var inSeason = (m === 11) || (m === 0 && d <= 5) || testMode;
+            // Actif tout le mois de décembre (mois 11 en JS) et début janvier (jusqu'au 15 janvier)
+            var inSeason = (m === 11) || (m === 0 && d <= 15) || testMode;
             if (!inSeason) {
                 var s = document.getElementById('xmas-style');
                 if (s) s.remove();
@@ -814,13 +999,14 @@
     }
     </script>
 </head>
+
 <body>
 
     <!-- Header / Navigation -->
     <header class="header">
         <nav class="nav container">
             <a href="#" class="logo">BARBER <span>C L'HAIR</span></a>
-            
+
             <div class="nav-menu" id="nav-menu">
                 <ul class="nav-list">
                     <li><a href="#home" class="nav-link">Accueil</a></li>
@@ -844,8 +1030,10 @@
             </div>
 
             <div class="nav-actions">
-                <button id="hw-toggle-btn" class="hw-toggle-btn" aria-label="Ambiance Halloween" title="Ambiance Halloween (cliquez pour couper/activer)">🎃</button>
-                <button id="xmas-toggle-btn" class="xmas-toggle-btn" aria-label="Ambiance Fin d'année" title="Ambiance Fin d'année (cliquez pour couper/activer)">❄️</button>
+                <button id="hw-toggle-btn" class="hw-toggle-btn" aria-label="Ambiance Halloween"
+                    title="Ambiance Halloween (cliquez pour couper/activer)">🎃</button>
+                <button id="xmas-toggle-btn" class="xmas-toggle-btn" aria-label="Ambiance Fin d'année"
+                    title="Ambiance Fin d'année (cliquez pour couper/activer)">❄️</button>
                 <a href="#booking" class="nav-quick-btn">Réserver</a>
                 <div class="nav-toggle" id="nav-toggle" aria-label="Menu de navigation">
                     <i data-feather="menu"></i>
@@ -858,7 +1046,8 @@
         <!-- Hero Section -->
         <section class="hero section" id="home">
             <div class="hero-bg">
-                <img src="images/IMG_1006.jpg" alt="Intérieur du salon Barber c l'hair à Aulnoye-Aymeries" class="hero-img" width="1600" height="1200" fetchpriority="high" decoding="async">
+                <img src="images/IMG_1006.jpg" alt="Intérieur du salon Barber c l'hair à Aulnoye-Aymeries"
+                    class="hero-img" width="1600" height="1200" fetchpriority="high" decoding="async">
             </div>
             <div class="hero-content container">
                 <div class="hero-main">
@@ -875,13 +1064,19 @@
                         🎃 &nbsp;ÉDITION HALLOWEEN 2026&nbsp; 🎃
                     </div>
                     <div class="xmas-edition-badge hero-stagger" style="--stagger: 1">
-                        ✨ &nbsp;FÊTES DE FIN D'ANNÉE&nbsp; ❄️
+                        🥂 &nbsp;BONNE ANNÉE 2027&nbsp; ✨
                     </div>
-                    <h1 class="hero-title hero-stagger" style="--stagger: 2">L'Art de la Coiffure <br><span>& de la Barbe.</span></h1>
+                    <h1 class="hero-title hero-stagger" style="--stagger: 2">L'Art de la Coiffure <br><span>& de la
+                            Barbe.</span></h1>
 
-                    <!-- 🎆 Grand Visuel Animé 2026 → 2027 permanent sur la page d'accueil -->
-                    <div class="ny-hero-showcase hero-stagger" style="--stagger: 2" id="ny-hero-showcase" role="button" tabindex="0" title="Touchez pour lancer les feux d'artifice 2027 ✨" aria-label="2026 vers 2027 — Touchez pour lancer l'animation">
-                        <span class="ny-hero-year ny-hero-year--2026">2026</span>
+                    <!-- 🎆 Grand Visuel Animé Bonne Année 2027 sur la page d'accueil -->
+                    <div class="ny-hero-showcase hero-stagger" style="--stagger: 2" id="ny-hero-showcase" role="button"
+                        tabindex="0" title="Touchez pour lancer les feux d'artifice 2027 ✨"
+                        aria-label="Bonne Année 2027 — Touchez pour lancer l'animation">
+                        <div class="ny-hero-wishes">
+                            <span class="ny-hero-kicker">🥂 Bonne Année</span>
+                            <span class="ny-hero-sub">Meilleurs vœux ✨</span>
+                        </div>
                         <span class="ny-hero-track" aria-hidden="true">
                             <span class="ny-hero-beam"></span>
                             <span class="ny-hero-spark">✦</span>
@@ -890,23 +1085,29 @@
                     </div>
 
                     <p class="hero-description hero-stagger" style="--stagger: 3">
-                        Plus qu'un simple salon, une véritable expérience de soin pour l'homme moderne. Entrez dans l'univers d'exception Barber c l'hair.
+                        Plus qu'un simple salon, une véritable expérience de soin pour l'homme moderne. Entrez dans
+                        l'univers d'exception Barber c l'hair.
                     </p>
 
                     <div class="hero-btns hero-stagger" style="--stagger: 4">
                         <a href="#booking" class="btn btn-accent">Prendre Rendez-vous</a>
                         <a href="#services" class="btn btn-outline">Découvrir les Tarifs</a>
                     </div>
-                    <a href="#app" class="hero-app-link hero-stagger" style="--stagger: 5" data-hide-standalone>📲 Installez notre appli gratuite →</a>
+                    <a href="#app" class="hero-app-link hero-stagger" style="--stagger: 5" data-hide-standalone>📲
+                        Installez notre appli gratuite →</a>
                     <div class="hero-features hero-stagger" style="--stagger: 6">
-                        <div class="hero-feature-item"><i data-feather="check-circle"></i> Rendez-vous instantané en ligne</div>
-                        <div class="hero-feature-item"><i data-feather="check-circle"></i> Coiffures & dégradés de précision</div>
-                        <div class="hero-feature-item"><i data-feather="check-circle"></i> Parkings gratuits à proximité</div>
+                        <div class="hero-feature-item"><i data-feather="check-circle"></i> Rendez-vous instantané en
+                            ligne</div>
+                        <div class="hero-feature-item"><i data-feather="check-circle"></i> Coiffures & dégradés de
+                            précision</div>
+                        <div class="hero-feature-item"><i data-feather="check-circle"></i> Parkings gratuits à proximité
+                        </div>
                     </div>
                 </div>
 
                 <!-- Panneau Bento Studio à droite sur desktop -->
-                <aside class="hero-panel hero-stagger" style="--stagger: 3" aria-label="Tarifs phares et offres du salon">
+                <aside class="hero-panel hero-stagger" style="--stagger: 3"
+                    aria-label="Tarifs phares et offres du salon">
                     <div class="hero-panel-rates">
                         <a href="#booking" class="hero-rate-row" data-service-jump="Coupe Homme (14€)">
                             <span>Coupe Homme</span>
@@ -923,7 +1124,8 @@
                     </div>
 
                     <!-- 🎁 Annonce Grosses Promos de Décembre -->
-                    <a href="#gallery" class="dec-promo-hero" aria-label="Offres spéciales tout le mois de décembre au salon">
+                    <a href="#gallery" class="dec-promo-hero"
+                        aria-label="Offres spéciales tout le mois de décembre au salon">
                         <div class="dec-promo-pill">Offre Décembre</div>
                         <div class="dec-promo-body">
                             <strong class="dec-promo-title">Promos tout le mois de décembre</strong>
@@ -932,37 +1134,11 @@
                         <span class="dec-promo-cta">Voir <i data-feather="arrow-right"></i></span>
                     </a>
 
-                    <!-- 🍾 Compte à rebours Nouvel An 2026 → 2027 -->
+                    <!-- 🥂 Vœux Bonne Année 2027 -->
                     <div class="xmas-countdown-box" id="xmas-countdown-box">
-                        <div class="ny-year-bridge" aria-hidden="true">
-                            <span class="ny-year-from">2026</span>
-                            <span class="ny-year-arrow">→</span>
-                            <span class="ny-year-to">2027</span>
-                        </div>
-                        <div class="xmas-countdown-title">
-                            <span>Cap sur 2027</span>
-                            <span class="xmas-countdown-sub">• Touchez pour l'animation ✨</span>
-                        </div>
-                        <div class="xmas-countdown-timer">
-                            <div class="xmas-countdown-item">
-                                <span class="xmas-countdown-num" id="cd-days">00</span>
-                                <span class="xmas-countdown-lbl">Jours</span>
-                            </div>
-                            <span class="xmas-countdown-sep">:</span>
-                            <div class="xmas-countdown-item">
-                                <span class="xmas-countdown-num" id="cd-hours">00</span>
-                                <span class="xmas-countdown-lbl">Heures</span>
-                            </div>
-                            <span class="xmas-countdown-sep">:</span>
-                            <div class="xmas-countdown-item">
-                                <span class="xmas-countdown-num" id="cd-mins">00</span>
-                                <span class="xmas-countdown-lbl">Min</span>
-                            </div>
-                            <span class="xmas-countdown-sep">:</span>
-                            <div class="xmas-countdown-item">
-                                <span class="xmas-countdown-num" id="cd-secs">00</span>
-                                <span class="xmas-countdown-lbl">Sec</span>
-                            </div>
+                        <div class="ny-wishes-card">
+                            <div class="ny-wishes-title">🎉 Bonne Année 2027 ! 🥂✨</div>
+                            <div class="ny-wishes-text">Toute l'équipe Barber c l'hair vous souhaite une excellente année !</div>
                         </div>
                     </div>
                 </aside>
@@ -976,17 +1152,21 @@
         <!-- Bandeau dynamique continu -->
         <div class="salon-ticker" aria-hidden="true">
             <div class="salon-ticker-track">
+                <span class="ticker-item ticker-ny"><span class="ticker-dot"></span>🥂 Bonne Année 2027 — Meilleurs Vœux de Barber c l'hair</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Dégradés Américains & Finitions</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>★ 4.8/5 Avis Vérifiés Google</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Taille de Barbe & Soin Hydratant</span>
-                <span class="ticker-item ticker-promo"><span class="ticker-dot"></span>Offres de Décembre en Salon (Hors Coupes)</span>
+                <span class="ticker-item ticker-promo"><span class="ticker-dot"></span>Offres de Décembre en Salon (Hors
+                    Coupes)</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Réservation Instantanée en 30s</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Aulnoye-Aymeries • Parking Gratuit</span>
                 <!-- Duplicate for seamless loop -->
+                <span class="ticker-item ticker-ny"><span class="ticker-dot"></span>🥂 Bonne Année 2027 — Meilleurs Vœux de Barber c l'hair</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Dégradés Américains & Finitions</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>★ 4.8/5 Avis Vérifiés Google</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Taille de Barbe & Soin Hydratant</span>
-                <span class="ticker-item ticker-promo"><span class="ticker-dot"></span>Offres de Décembre en Salon (Hors Coupes)</span>
+                <span class="ticker-item ticker-promo"><span class="ticker-dot"></span>Offres de Décembre en Salon (Hors
+                    Coupes)</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Réservation Instantanée en 30s</span>
                 <span class="ticker-item"><span class="ticker-dot"></span>Aulnoye-Aymeries • Parking Gratuit</span>
             </div>
@@ -1021,7 +1201,8 @@
                     </div>
                     <div class="service-footer">
                         <span class="service-price">20.00 €</span>
-                        <a href="#booking" class="service-select-btn" data-service="Coupe + Barbe (20€)">Choisir <i data-feather="arrow-right"></i></a>
+                        <a href="#booking" class="service-select-btn" data-service="Coupe + Barbe (20€)">Choisir <i
+                                data-feather="arrow-right"></i></a>
                     </div>
                 </div>
 
@@ -1034,7 +1215,8 @@
                     <p class="service-desc">Coupe sur-mesure, fondu de nuque et coiffage professionnel.</p>
                     <div class="service-footer">
                         <span class="service-price">14.00 €</span>
-                        <a href="#booking" class="service-select-btn" data-service="Coupe Homme (14€)">Choisir <i data-feather="arrow-right"></i></a>
+                        <a href="#booking" class="service-select-btn" data-service="Coupe Homme (14€)">Choisir <i
+                                data-feather="arrow-right"></i></a>
                     </div>
                 </div>
 
@@ -1047,7 +1229,8 @@
                     <p class="service-desc">Taille de précision, traçage des contours et soin hydratant de finition.</p>
                     <div class="service-footer">
                         <span class="service-price">10.00 €</span>
-                        <a href="#booking" class="service-select-btn" data-service="Taille & Barbe (10€)">Choisir <i data-feather="arrow-right"></i></a>
+                        <a href="#booking" class="service-select-btn" data-service="Taille & Barbe (10€)">Choisir <i
+                                data-feather="arrow-right"></i></a>
                     </div>
                 </div>
 
@@ -1060,7 +1243,8 @@
                     <p class="service-desc">Pour les moins de 12 ans. Une coupe tendance adaptée à leur style.</p>
                     <div class="service-footer">
                         <span class="service-price">10.00 €</span>
-                        <a href="#booking" class="service-select-btn" data-service="Coupe Enfant (10€)">Choisir <i data-feather="arrow-right"></i></a>
+                        <a href="#booking" class="service-select-btn" data-service="Coupe Enfant (10€)">Choisir <i
+                                data-feather="arrow-right"></i></a>
                     </div>
                 </div>
 
@@ -1073,7 +1257,8 @@
                     <p class="service-desc">Shampoing professionnel et massage du cuir chevelu.</p>
                     <div class="service-footer">
                         <span class="service-price">5.00 €</span>
-                        <a href="#booking" class="service-select-btn" data-service="Shampoing (5€)">Choisir <i data-feather="arrow-right"></i></a>
+                        <a href="#booking" class="service-select-btn" data-service="Shampoing (5€)">Choisir <i
+                                data-feather="arrow-right"></i></a>
                     </div>
                 </div>
 
@@ -1086,7 +1271,8 @@
                     <p class="service-desc">Tarif préférentiel pour nos aînés avec tout le savoir-faire du salon.</p>
                     <div class="service-footer">
                         <span class="service-price">10.00 €</span>
-                        <a href="#booking" class="service-select-btn" data-service="Forfait Senior (10€)">Choisir <i data-feather="arrow-right"></i></a>
+                        <a href="#booking" class="service-select-btn" data-service="Forfait Senior (10€)">Choisir <i
+                                data-feather="arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -1102,42 +1288,46 @@
                     Sélectionnez votre prestation, un jour et un horaire en temps réel.
                 </p>
             </div>
-            
+
             <div class="booking-container reveal">
                 <!-- Bannière 1 seul RDV actif par client -->
                 <div id="active-booking-banner" class="active-booking-banner" style="display: none;"></div>
 
                 <!-- Module Retrouver mon rendez-vous (par téléphone) -->
                 <div class="booking-lookup-wrapper" id="booking-lookup-wrapper">
-                    <button type="button" class="btn-lookup-toggle" id="btn-toggle-lookup" aria-expanded="false" title="Afficher les détails de votre rendez-vous">
+                    <button type="button" class="btn-lookup-toggle" id="btn-toggle-lookup" aria-expanded="false"
+                        title="Afficher les détails de votre rendez-vous">
                         <i data-feather="search"></i>
                         <span>Déjà un rendez-vous ? <strong>Retrouver mon RDV avec mon numéro</strong></span>
                         <i data-feather="chevron-down" class="lookup-toggle-arrow"></i>
                     </button>
-                    
+
                     <div class="booking-lookup-card" id="booking-lookup-card" style="display: none;">
                         <div class="lookup-card-header">
                             <div class="lookup-card-title">
                                 <i data-feather="calendar"></i>
                                 <span>Retrouver mon rendez-vous</span>
                             </div>
-                            <button type="button" class="lookup-close-btn" id="lookup-close-btn" aria-label="Fermer la recherche">&times;</button>
+                            <button type="button" class="lookup-close-btn" id="lookup-close-btn"
+                                aria-label="Fermer la recherche">&times;</button>
                         </div>
                         <p class="lookup-card-subtitle">
-                            Entrez votre numéro de téléphone ci-dessous pour voir la date, l'horaire et la prestation de votre réservation :
+                            Entrez votre numéro de téléphone ci-dessous pour voir la date, l'horaire et la prestation de
+                            votre réservation :
                         </p>
-                        
+
                         <div class="lookup-input-group">
                             <div class="lookup-input-wrapper">
                                 <i data-feather="phone" class="lookup-input-icon"></i>
-                                <input type="tel" id="lookup-phone-input" placeholder="06 12 34 56 78" autocomplete="tel" inputmode="tel" maxlength="14" aria-label="Numéro de téléphone">
+                                <input type="tel" id="lookup-phone-input" placeholder="06 12 34 56 78"
+                                    autocomplete="tel" inputmode="tel" maxlength="14" aria-label="Numéro de téléphone">
                             </div>
                             <button type="button" class="btn btn-primary" id="btn-do-lookup">
                                 <i data-feather="search"></i>
                                 <span>Voir mon rendez-vous</span>
                             </button>
                         </div>
-                        
+
                         <div class="lookup-result-box" id="lookup-result-box" style="display: none;"></div>
                     </div>
                 </div>
@@ -1145,36 +1335,49 @@
                 <!-- Custom Booking System -->
                 <div id="custom-booking" class="calendar-widget">
                     <div class="calendar-header">
-                        <button class="calendar-nav" id="prev-week" aria-label="Jours précédents" title="Jours précédents"><i data-feather="chevron-left"></i></button>
+                        <button class="calendar-nav" id="prev-week" aria-label="Jours précédents"
+                            title="Jours précédents"><i data-feather="chevron-left"></i></button>
                         <h3 class="calendar-month" id="current-month">Chargement du calendrier...</h3>
-                        <button class="calendar-nav" id="next-week" aria-label="Jours suivants" title="Jours suivants"><i data-feather="chevron-right"></i></button>
+                        <button class="calendar-nav" id="next-week" aria-label="Jours suivants"
+                            title="Jours suivants"><i data-feather="chevron-right"></i></button>
                     </div>
-                    
+
                     <div class="calendar-body">
                         <!-- Quick Prestation Selector -->
                         <div class="booking-service-quick" id="booking-service-quick">
-                            <span class="cal-section-subtitle"><span class="cal-step-num">01</span> Prestation souhaitée</span>
-                            <div class="service-quick-pills" id="service-quick-pills" role="radiogroup" aria-label="Choix rapide de la prestation">
-                                <button type="button" class="service-quick-pill active" data-service="Coupe Homme (14€)" role="radio" aria-checked="true">Coupe Homme <span>14€</span></button>
-                                <button type="button" class="service-quick-pill" data-service="Coupe + Barbe (20€)" role="radio" aria-checked="false">Coupe + Barbe <span>20€</span></button>
-                                <button type="button" class="service-quick-pill" data-service="Taille & Barbe (10€)" role="radio" aria-checked="false">Barbe <span>10€</span></button>
-                                <button type="button" class="service-quick-pill" data-service="Coupe Enfant (10€)" role="radio" aria-checked="false">Enfant <span>10€</span></button>
-                                <button type="button" class="service-quick-pill" data-service="Forfait Senior (10€)" role="radio" aria-checked="false">Senior <span>10€</span></button>
-                                <button type="button" class="service-quick-pill" data-service="Shampoing (5€)" role="radio" aria-checked="false">Shampoing <span>5€</span></button>
+                            <span class="cal-section-subtitle"><span class="cal-step-num">01</span> Prestation
+                                souhaitée</span>
+                            <div class="service-quick-pills" id="service-quick-pills" role="radiogroup"
+                                aria-label="Choix rapide de la prestation">
+                                <button type="button" class="service-quick-pill active" data-service="Coupe Homme (14€)"
+                                    role="radio" aria-checked="true">Coupe Homme <span>14€</span></button>
+                                <button type="button" class="service-quick-pill" data-service="Coupe + Barbe (20€)"
+                                    role="radio" aria-checked="false">Coupe + Barbe <span>20€</span></button>
+                                <button type="button" class="service-quick-pill" data-service="Taille & Barbe (10€)"
+                                    role="radio" aria-checked="false">Barbe <span>10€</span></button>
+                                <button type="button" class="service-quick-pill" data-service="Coupe Enfant (10€)"
+                                    role="radio" aria-checked="false">Enfant <span>10€</span></button>
+                                <button type="button" class="service-quick-pill" data-service="Forfait Senior (10€)"
+                                    role="radio" aria-checked="false">Senior <span>10€</span></button>
+                                <button type="button" class="service-quick-pill" data-service="Shampoing (5€)"
+                                    role="radio" aria-checked="false">Shampoing <span>5€</span></button>
                             </div>
                         </div>
 
                         <!-- Barber Picker -->
                         <div class="barber-picker">
-                            <span class="cal-section-subtitle"><span class="cal-step-num">02</span> Choisissez votre coiffeur</span>
-                            <div class="barber-options" id="barber-options" role="radiogroup" aria-label="Choix du coiffeur">
+                            <span class="cal-section-subtitle"><span class="cal-step-num">02</span> Choisissez votre
+                                coiffeur</span>
+                            <div class="barber-options" id="barber-options" role="radiogroup"
+                                aria-label="Choix du coiffeur">
                                 <!-- Dynamic barbers injected by script.js -->
                             </div>
                         </div>
 
                         <!-- Days Grid -->
                         <div class="calendar-days-wrapper">
-                            <span class="cal-section-subtitle"><span class="cal-step-num">03</span> Choisissez un jour</span>
+                            <span class="cal-section-subtitle"><span class="cal-step-num">03</span> Choisissez un
+                                jour</span>
                             <div class="calendar-days" id="calendar-days-container">
                                 <!-- Dynamic days injected by script.js -->
                             </div>
@@ -1182,7 +1385,8 @@
 
                         <!-- Time Slots (shown for selected day) -->
                         <div class="time-slots">
-                            <span class="cal-section-subtitle"><span class="cal-step-num">04</span> Choisissez un créneau horaire</span>
+                            <span class="cal-section-subtitle"><span class="cal-step-num">04</span> Choisissez un
+                                créneau horaire</span>
                             <div class="time-slots-header">
                                 <h4 class="time-slots-title" id="selected-date-title">Sélectionnez une date</h4>
                                 <span class="slots-count-badge" id="slots-count-badge" hidden></span>
@@ -1192,10 +1396,12 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="calendar-info">
-                        <p><i data-feather="shield"></i> Réservation instantanée sans paiement en ligne préalable (règlement sur place au salon).</p>
-                        <button id="open-admin-btn" class="admin-link-btn" title="Accès Coiffeur">Planning Coiffeur</button>
+                        <p><i data-feather="shield"></i> Réservation instantanée sans paiement en ligne préalable
+                            (règlement sur place au salon).</p>
+                        <button id="open-admin-btn" class="admin-link-btn" title="Accès Coiffeur">Planning
+                            Coiffeur</button>
                     </div>
                 </div>
             </div>
@@ -1206,7 +1412,7 @@
             <div class="booking-modal-overlay" id="booking-modal-close-overlay"></div>
             <div class="booking-modal-card">
                 <button class="booking-modal-close" id="booking-modal-close-btn" aria-label="Fermer">&times;</button>
-                
+
                 <div id="booking-form-step">
                     <div class="modal-badge"><i data-feather="scissors"></i> Barber C L'Hair</div>
                     <h3 class="modal-title">Finaliser votre réservation</h3>
@@ -1214,7 +1420,7 @@
                         <i data-feather="calendar"></i>
                         <span id="modal-slot-recap">Chargement...</span>
                     </div>
-                    
+
                     <form id="booking-form" class="modal-form">
                         <div class="form-group">
                             <label for="booking-service">Prestation souhaitée</label>
@@ -1227,22 +1433,27 @@
                                 <option value="Forfait Senior (10€)">Forfait Senior — 10€</option>
                             </select>
                             <div class="form-addon-box" id="addon-shampoo-wrap">
-                                <label for="booking-addon-shampoo" style="display: flex; align-items: center; gap: 0.55rem; margin: 0; cursor: pointer; font-size: 0.88rem; color: #fff;">
-                                    <input type="checkbox" id="booking-addon-shampoo" style="width: 18px; height: 18px; accent-color: var(--accent-gold); cursor: pointer;">
+                                <label for="booking-addon-shampoo"
+                                    style="display: flex; align-items: center; gap: 0.55rem; margin: 0; cursor: pointer; font-size: 0.88rem; color: #fff;">
+                                    <input type="checkbox" id="booking-addon-shampoo"
+                                        style="width: 18px; height: 18px; accent-color: var(--accent-gold); cursor: pointer;">
                                     <span>Ajouter un <strong>Shampoing (+5€)</strong></span>
                                 </label>
-                                <span style="font-size: 0.82rem; color: var(--accent-gold); font-weight: 700;">+5.00 €</span>
+                                <span style="font-size: 0.82rem; color: var(--accent-gold); font-weight: 700;">+5.00
+                                    €</span>
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label for="booking-name">Votre Nom & Prénom *</label>
-                            <input type="text" id="booking-name" placeholder="Ex: Jean Dupont" required autocomplete="name">
+                            <input type="text" id="booking-name" placeholder="Ex: Jean Dupont" required
+                                autocomplete="name">
                         </div>
 
                         <div class="form-group">
                             <label for="booking-phone">Numéro de Téléphone *</label>
-                            <input type="tel" id="booking-phone" placeholder="Ex: 06 12 34 56 78" required autocomplete="tel" inputmode="tel">
+                            <input type="tel" id="booking-phone" placeholder="Ex: 06 12 34 56 78" required
+                                autocomplete="tel" inputmode="tel">
                             <small class="form-hint">Pour vous joindre en cas de besoin ou confirmation.</small>
                         </div>
 
@@ -1265,11 +1476,15 @@
                     <h3 class="modal-title">Rendez-vous Confirmé !</h3>
                     <p class="success-desc">Votre créneau est maintenant réservé et bloqué dans notre planning.</p>
                     <div class="success-card">
-                        <p><strong><i data-feather="calendar"></i> Date :</strong> <span id="success-datetime"></span></p>
-                        <p><strong><i data-feather="user-check"></i> Coiffeur :</strong> <span id="success-barber"></span></p>
-                        <p><strong><i data-feather="scissors"></i> Prestation :</strong> <span id="success-service"></span></p>
+                        <p><strong><i data-feather="calendar"></i> Date :</strong> <span id="success-datetime"></span>
+                        </p>
+                        <p><strong><i data-feather="user-check"></i> Coiffeur :</strong> <span
+                                id="success-barber"></span></p>
+                        <p><strong><i data-feather="scissors"></i> Prestation :</strong> <span
+                                id="success-service"></span></p>
                         <p><strong><i data-feather="user"></i> Client :</strong> <span id="success-client"></span></p>
-                        <p><strong><i data-feather="map-pin"></i> Lieu :</strong> 33 rue de l'hôtel de ville, Aulnoye-Aymeries</p>
+                        <p><strong><i data-feather="map-pin"></i> Lieu :</strong> 33 rue de l'hôtel de ville,
+                            Aulnoye-Aymeries</p>
                     </div>
                     <p class="success-reminder">Paiement sur place au salon. Merci d'arriver 5 minutes à l'avance.</p>
 
@@ -1280,17 +1495,24 @@
                             <span>Rappel automatique sur votre téléphone</span>
                         </div>
                         <p class="reminder-box-desc">
-                            Une alerte a été préparée sur votre smartphone pour sonner <strong>automatiquement 2h et 1h avant votre rendez-vous</strong> :
+                            Une alerte a été préparée sur votre smartphone pour sonner <strong>automatiquement 2h et 1h
+                                avant votre rendez-vous</strong> :
                         </p>
-                        <button type="button" id="btn-add-calendar" class="btn btn-primary w-full btn-reminder-pulse" title="Recevoir une alerte sur votre téléphone">
-                            <i data-feather="bell" style="width: 18px; height: 18px;"></i> <span id="btn-add-calendar-text">Alerte de rappel (sonnera 2h & 1h avant)</span>
+                        <button type="button" id="btn-add-calendar" class="btn btn-primary w-full btn-reminder-pulse"
+                            title="Recevoir une alerte sur votre téléphone">
+                            <i data-feather="bell" style="width: 18px; height: 18px;"></i> <span
+                                id="btn-add-calendar-text">Alerte de rappel (sonnera 2h & 1h avant)</span>
                         </button>
-                        <a href="#" id="btn-success-whatsapp" target="_blank" rel="noopener" class="btn btn-outline w-full" style="margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border-color: rgba(37, 211, 102, 0.4); color: #25D366; background: rgba(37, 211, 102, 0.08);">
-                            <i data-feather="message-circle" style="width: 18px; height: 18px;"></i> <span>M'envoyer la confirmation sur WhatsApp</span>
+                        <a href="#" id="btn-success-whatsapp" target="_blank" rel="noopener"
+                            class="btn btn-outline w-full"
+                            style="margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border-color: rgba(37, 211, 102, 0.4); color: #25D366; background: rgba(37, 211, 102, 0.08);">
+                            <i data-feather="message-circle" style="width: 18px; height: 18px;"></i> <span>M'envoyer la
+                                confirmation sur WhatsApp</span>
                         </a>
                     </div>
 
-                    <button type="button" class="btn btn-outline w-full" id="booking-success-close-btn" style="margin-top: 0.85rem;">Fermer</button>
+                    <button type="button" class="btn btn-outline w-full" id="booking-success-close-btn"
+                        style="margin-top: 0.85rem;">Fermer</button>
                 </div>
             </div>
         </div>
@@ -1299,37 +1521,51 @@
         <div id="admin-modal" class="booking-modal" aria-hidden="true">
             <div class="booking-modal-overlay" id="admin-modal-close-overlay"></div>
             <div class="booking-modal-card admin-modal-card">
-                <button class="booking-modal-close" id="admin-modal-close-btn" aria-label="Fermer le planning">&times;</button>
+                <button class="booking-modal-close" id="admin-modal-close-btn"
+                    aria-label="Fermer le planning">&times;</button>
                 <div class="admin-modal-top-bar">
                     <button type="button" class="admin-top-back-btn" id="admin-top-back-btn" title="Retour au site">
                         <i data-feather="arrow-left"></i>
                         <span>Retour au site</span>
                     </button>
-                    <button type="button" class="admin-top-back-btn" id="admin-logout-btn" title="Se déconnecter" style="display: none; border-color: rgba(255, 107, 107, 0.4); color: #ff8787;">
+                    <button type="button" class="admin-top-back-btn" id="admin-logout-btn" title="Se déconnecter"
+                        style="display: none; border-color: rgba(255, 107, 107, 0.4); color: #ff8787;">
                         <i data-feather="log-out"></i>
                         <span>Déconnexion</span>
                     </button>
                     <div class="modal-badge"><i data-feather="lock"></i> Espace Salon</div>
                 </div>
                 <h3 class="modal-title">Planning des Rendez-vous</h3>
-                
+
                 <div id="admin-auth-box">
-                    <p style="font-size: 0.9rem; margin-bottom: 1.1rem; color: var(--text-light);">Connexion sécurisée Espace Salon :</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 1.1rem; color: var(--text-light);">Connexion sécurisée
+                        Espace Salon :</p>
                     <form id="admin-login-form" style="display: flex; flex-direction: column; gap: 0.85rem;">
                         <div>
-                            <label for="admin-email-input" style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 0.3rem;">Email du salon</label>
-                            <input type="email" id="admin-email-input" placeholder="salon@barberclhair.fr" required autocomplete="username" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 16px; border-radius: 8px;">
+                            <label for="admin-email-input"
+                                style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 0.3rem;">Email
+                                du salon</label>
+                            <input type="email" id="admin-email-input" placeholder="salon@barberclhair.fr" required
+                                autocomplete="username"
+                                style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 16px; border-radius: 8px;">
                         </div>
                         <div>
-                            <label for="admin-password-input" style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 0.3rem;">Mot de passe</label>
-                            <input type="password" id="admin-password-input" placeholder="••••••••" required autocomplete="current-password" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 16px; border-radius: 8px;">
+                            <label for="admin-password-input"
+                                style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 0.3rem;">Mot
+                                de passe</label>
+                            <input type="password" id="admin-password-input" placeholder="••••••••" required
+                                autocomplete="current-password"
+                                style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 16px; border-radius: 8px;">
                         </div>
-                        <button type="submit" id="admin-login-submit" class="btn btn-primary w-full" style="padding: 0.85rem; margin-top: 0.35rem; justify-content: center;">
+                        <button type="submit" id="admin-login-submit" class="btn btn-primary w-full"
+                            style="padding: 0.85rem; margin-top: 0.35rem; justify-content: center;">
                             <span>Connexion Sécurisée</span>
                         </button>
-                        <div id="admin-login-error" style="color: #ff6b6b; font-size: 0.85rem; display: none;">Email ou mot de passe incorrect.</div>
+                        <div id="admin-login-error" style="color: #ff6b6b; font-size: 0.85rem; display: none;">Email ou
+                            mot de passe incorrect.</div>
                     </form>
-                    <button type="button" class="btn btn-outline w-full" id="admin-auth-back-btn" style="margin-top: 1.25rem; justify-content: center; gap: 0.5rem;">
+                    <button type="button" class="btn btn-outline w-full" id="admin-auth-back-btn"
+                        style="margin-top: 1.25rem; justify-content: center; gap: 0.5rem;">
                         <i data-feather="arrow-left" style="width: 16px; height: 16px;"></i>
                         <span>Retour au site</span>
                     </button>
@@ -1361,16 +1597,21 @@
                         <button type="button" id="admin-next-day-btn" class="admin-date-btn" title="Jour suivant">
                             <i data-feather="chevron-right"></i>
                         </button>
-                        <button id="admin-refresh-btn" class="btn btn-outline" style="padding: 0.35rem 0.65rem; font-size: 0.74rem;">Actualiser</button>
+                        <button id="admin-refresh-btn" class="btn btn-outline"
+                            style="padding: 0.35rem 0.65rem; font-size: 0.74rem;">Actualiser</button>
                     </div>
 
                     <!-- Barre de rappel SMS groupé iPhone -->
-                    <div class="admin-reminder-batch-bar" style="margin-bottom: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                        <button type="button" id="admin-remind-tomorrow-btn" class="btn btn-primary" style="flex: 1; min-width: 220px; padding: 0.6rem 0.9rem; font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; background: linear-gradient(135deg, rgba(37, 211, 102, 0.25), rgba(18, 140, 126, 0.35)); border: 1px solid rgba(37, 211, 102, 0.6); color: #4ade80;">
+                    <div class="admin-reminder-batch-bar"
+                        style="margin-bottom: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button type="button" id="admin-remind-tomorrow-btn" class="btn btn-primary"
+                            style="flex: 1; min-width: 220px; padding: 0.6rem 0.9rem; font-size: 0.82rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; background: linear-gradient(135deg, rgba(37, 211, 102, 0.25), rgba(18, 140, 126, 0.35)); border: 1px solid rgba(37, 211, 102, 0.6); color: #4ade80;">
                             <i data-feather="send" style="width: 15px; height: 15px;"></i>
                             <span id="admin-remind-tomorrow-text">📢 Rappeler les clients (SMS iPhone)</span>
                         </button>
-                        <button type="button" id="admin-shortcut-help-btn" class="btn btn-outline" style="padding: 0.6rem 0.8rem; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; border-color: rgba(212, 175, 55, 0.4); color: var(--accent-gold);" title="Comment configurer le Raccourci Apple sur votre iPhone">
+                        <button type="button" id="admin-shortcut-help-btn" class="btn btn-outline"
+                            style="padding: 0.6rem 0.8rem; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; border-color: rgba(212, 175, 55, 0.4); color: var(--accent-gold);"
+                            title="Comment configurer le Raccourci Apple sur votre iPhone">
                             <i data-feather="help-circle" style="width: 14px; height: 14px;"></i>
                             <span>Aide iPhone</span>
                         </button>
@@ -1378,11 +1619,14 @@
 
                     <!-- Actions rapides sur la journée -->
                     <div class="admin-day-actions" style="margin-bottom: 0.85rem;">
-                        <button type="button" id="admin-toggle-day-btn" class="btn btn-outline w-full" style="padding: 0.45rem 0.75rem; font-size: 0.78rem; justify-content: center; gap: 0.4rem; border-color: rgba(255, 107, 107, 0.4); color: #ff8787;">
-                            <i data-feather="slash" style="width: 14px; height: 14px;"></i> <span id="admin-toggle-day-text">Fermer ce jour</span>
+                        <button type="button" id="admin-toggle-day-btn" class="btn btn-outline w-full"
+                            style="padding: 0.45rem 0.75rem; font-size: 0.78rem; justify-content: center; gap: 0.4rem; border-color: rgba(255, 107, 107, 0.4); color: #ff8787;">
+                            <i data-feather="slash" style="width: 14px; height: 14px;"></i> <span
+                                id="admin-toggle-day-text">Fermer ce jour</span>
                         </button>
                     </div>
-                    <div class="admin-barber-filter" id="admin-barber-filter" role="tablist" aria-label="Filtrer par coiffeur">
+                    <div class="admin-barber-filter" id="admin-barber-filter" role="tablist"
+                        aria-label="Filtrer par coiffeur">
                         <!-- Dynamic filter injected by script.js -->
                     </div>
                     <div id="admin-bookings-list" class="admin-bookings-list">
@@ -1390,7 +1634,8 @@
                     </div>
 
                     <!-- Bouton Retour au site en bas du planning -->
-                    <button type="button" class="btn btn-outline w-full" id="admin-bottom-back-btn" style="margin-top: 1.25rem; padding: 0.8rem 1rem; font-size: 0.92rem; font-weight: 700; justify-content: center; gap: 0.5rem;">
+                    <button type="button" class="btn btn-outline w-full" id="admin-bottom-back-btn"
+                        style="margin-top: 1.25rem; padding: 0.8rem 1rem; font-size: 0.92rem; font-weight: 700; justify-content: center; gap: 0.5rem;">
                         <i data-feather="arrow-left" style="width: 18px; height: 18px;"></i>
                         <span>Retour au site</span>
                     </button>
@@ -1406,25 +1651,36 @@
                 <div class="modal-badge"><i data-feather="smartphone"></i> Apple iPhone</div>
                 <h3 class="modal-title" style="font-size: 1.3rem;">Rappels SMS Gratuits sur iPhone</h3>
                 <p style="font-size: 0.84rem; color: var(--text-light); line-height: 1.5; margin-bottom: 1.25rem;">
-                    Grâce à l'application officielle <strong>Raccourcis</strong> d'Apple, votre iPhone envoie automatiquement tous les SMS de rappel de la journée avec votre forfait mobile (0 €).
+                    Grâce à l'application officielle <strong>Raccourcis</strong> d'Apple, votre iPhone envoie
+                    automatiquement tous les SMS de rappel de la journée avec votre forfait mobile (0 €).
                 </p>
 
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 1.1rem; margin-bottom: 1.25rem; font-size: 0.84rem; color: #fff; line-height: 1.6;">
-                    <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
-                        <i data-feather="check-circle" style="width: 16px; height: 16px;"></i> Configuration en 1 minute :
+                <div
+                    style="background: rgba(255,255,255,0.03); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 12px; padding: 1.1rem; margin-bottom: 1.25rem; font-size: 0.84rem; color: #fff; line-height: 1.6;">
+                    <div
+                        style="font-weight: 700; color: var(--accent-gold); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+                        <i data-feather="check-circle" style="width: 16px; height: 16px;"></i> Configuration en 1 minute
+                        :
                     </div>
-                    <ol style="margin-left: 1.25rem; padding-left: 0; display: flex; flex-direction: column; gap: 0.65rem;">
+                    <ol
+                        style="margin-left: 1.25rem; padding-left: 0; display: flex; flex-direction: column; gap: 0.65rem;">
                         <li>Ouvrez l'application <strong>Raccourcis</strong> sur votre iPhone.</li>
                         <li>Touchez le <strong>+</strong> en haut à droite pour créer un nouveau raccourci.</li>
-                        <li>Renommez-le exactement : <strong style="color: var(--accent-gold); background: rgba(212,175,55,0.15); padding: 0.1rem 0.4rem; border-radius: 4px;">RappelsBarber</strong></li>
+                        <li>Renommez-le exactement : <strong
+                                style="color: var(--accent-gold); background: rgba(212,175,55,0.15); padding: 0.1rem 0.4rem; border-radius: 4px;">RappelsBarber</strong>
+                        </li>
                         <li>Ajoutez ces 3 actions simples :
-                            <ul style="margin-top: 0.35rem; margin-left: 1rem; color: #d1d5db; font-size: 0.8rem; list-style-type: disc;">
-                                <li><strong>Scinder le texte</strong> : choisissez <em>Entrée de raccourci</em>, séparateur personnalisé : <code>---</code></li>
+                            <ul
+                                style="margin-top: 0.35rem; margin-left: 1rem; color: #d1d5db; font-size: 0.8rem; list-style-type: disc;">
+                                <li><strong>Scinder le texte</strong> : choisissez <em>Entrée de raccourci</em>,
+                                    séparateur personnalisé : <code>---</code></li>
                                 <li><strong>Répéter avec chaque</strong> élément :
                                     <div style="margin-left: 0.75rem; margin-top: 0.2rem;">
-                                        • <strong>Scinder le texte</strong> [Élément de la répétition] par <code>;;</code><br>
+                                        • <strong>Scinder le texte</strong> [Élément de la répétition] par
+                                        <code>;;</code><br>
                                         • <strong>Envoyer le message</strong> [Index 2] à [Index 1]<br>
-                                        • <em>(Optionnel) Décochez "Afficher lors de l'exécution" pour envoyer en arrière-plan sans ouvrir l'app.</em>
+                                        • <em>(Optionnel) Décochez "Afficher lors de l'exécution" pour envoyer en
+                                            arrière-plan sans ouvrir l'app.</em>
                                     </div>
                                 </li>
                                 <li><strong>Afficher la notification</strong> : "✓ Rappels envoyés !"</li>
@@ -1434,11 +1690,13 @@
                 </div>
 
                 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                    <a href="shortcuts://run-shortcut?name=RappelsBarber&input=text&text=test" class="btn btn-outline" style="flex: 1; padding: 0.65rem 0.9rem; font-size: 0.8rem; justify-content: center; gap: 0.4rem; border-color: rgba(37, 211, 102, 0.4); color: #34d399;">
+                    <a href="shortcuts://run-shortcut?name=RappelsBarber&input=text&text=test" class="btn btn-outline"
+                        style="flex: 1; padding: 0.65rem 0.9rem; font-size: 0.8rem; justify-content: center; gap: 0.4rem; border-color: rgba(37, 211, 102, 0.4); color: #34d399;">
                         <i data-feather="play" style="width: 14px; height: 14px;"></i>
                         <span>Tester le Raccourci</span>
                     </a>
-                    <button type="button" id="admin-shortcut-modal-ok-btn" class="btn btn-primary" style="flex: 1; padding: 0.65rem 0.9rem; font-size: 0.8rem;">
+                    <button type="button" id="admin-shortcut-modal-ok-btn" class="btn btn-primary"
+                        style="flex: 1; padding: 0.65rem 0.9rem; font-size: 0.8rem;">
                         <span>J'ai compris</span>
                     </button>
                 </div>
@@ -1457,60 +1715,76 @@
 
                 <!-- Filtres interactifs Galerie -->
                 <div class="gallery-filters reveal" role="tablist" aria-label="Filtrer la galerie">
-                    <button type="button" class="gallery-filter-btn active" role="tab" aria-selected="true" data-filter="all">
+                    <button type="button" class="gallery-filter-btn active" role="tab" aria-selected="true"
+                        data-filter="all">
                         Tout <span class="gallery-count">10</span>
                     </button>
-                    <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false" data-filter="salon">
+                    <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false"
+                        data-filter="salon">
                         Le Salon <span class="gallery-count">4</span>
                     </button>
-                    <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false" data-filter="produits">
+                    <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false"
+                        data-filter="produits">
                         Vitrines <span class="gallery-count">6</span>
                     </button>
                 </div>
 
                 <div class="gallery-grid" id="gallery-grid">
                     <div class="gallery-item reveal" data-category="salon">
-                        <img src="images/IMG_1006.jpg" alt="Salon de coiffure homme Barber c l'hair, vue d'ensemble" width="1600" height="1200" loading="lazy" decoding="async">
+                        <img src="images/IMG_1006.jpg" alt="Salon de coiffure homme Barber c l'hair, vue d'ensemble"
+                            width="1600" height="1200" loading="lazy" decoding="async">
                         <span class="gallery-caption">L'espace du salon</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="salon">
-                        <img src="images/salon_tonneau.jpg" alt="Tonneau Barber c l'hair avec olivier, terrarium et déco" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/salon_tonneau.jpg"
+                            alt="Tonneau Barber c l'hair avec olivier, terrarium et déco" width="576" height="1024"
+                            loading="lazy" decoding="async">
                         <span class="gallery-caption">Tonneau & déco</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="salon">
-                        <img src="images/salon_coin_attente.jpg" alt="Coin attente du salon avec canapé cuir, étagère bois et décoration automnale" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/salon_coin_attente.jpg"
+                            alt="Coin attente du salon avec canapé cuir, étagère bois et décoration automnale"
+                            width="576" height="1024" loading="lazy" decoding="async">
                         <span class="gallery-caption">Coin attente cuir</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="salon">
-                        <img src="images/salon_etagere_radio.jpg" alt="Étagère bois du salon avec radio vintage, sablier et globe terrestre" width="900" height="1600" loading="lazy" decoding="async">
+                        <img src="images/salon_etagere_radio.jpg"
+                            alt="Étagère bois du salon avec radio vintage, sablier et globe terrestre" width="900"
+                            height="1600" loading="lazy" decoding="async">
                         <span class="gallery-caption">Étagère vintage</span>
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/aqa_wax_eclaire.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/aqa_wax_eclaire.jpg" alt="Vitrine du salon Barber c l'hair" width="576"
+                            height="1024" loading="lazy" decoding="async">
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/immortal_eclaire.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/immortal_eclaire.jpg" alt="Vitrine du salon Barber c l'hair" width="576"
+                            height="1024" loading="lazy" decoding="async">
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_nishman_cologne.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/produit_nishman_cologne.jpg" alt="Vitrine du salon Barber c l'hair" width="576"
+                            height="1024" loading="lazy" decoding="async">
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_etagere_bois1.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/produit_etagere_bois1.jpg" alt="Vitrine du salon Barber c l'hair" width="576"
+                            height="1024" loading="lazy" decoding="async">
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_etagere_bois2.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/produit_etagere_bois2.jpg" alt="Vitrine du salon Barber c l'hair" width="576"
+                            height="1024" loading="lazy" decoding="async">
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                     <div class="gallery-item reveal" data-category="produits">
-                        <img src="images/produit_oud_cologne.jpg" alt="Vitrine du salon Barber c l'hair" width="576" height="1024" loading="lazy" decoding="async">
+                        <img src="images/produit_oud_cologne.jpg" alt="Vitrine du salon Barber c l'hair" width="576"
+                            height="1024" loading="lazy" decoding="async">
                         <div class="gallery-overlay"><i data-feather="plus"></i></div>
                     </div>
                 </div>
@@ -1530,15 +1804,19 @@
                 <h2 class="section-title">L'avis de nos clients</h2>
                 <div class="section-line"></div>
             </div>
-            
+
             <!-- Google Reviews Trust Badge & Call to action -->
             <div class="google-reviews-header reveal">
                 <div class="google-trust-badge">
                     <svg class="google-svg-logo" viewBox="0 0 24 24" width="26" height="26">
-                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                        <path fill="#4285F4"
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                        <path fill="#34A853"
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                        <path fill="#FBBC05"
+                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                        <path fill="#EA4335"
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                     <div class="google-trust-text">
                         <div class="google-trust-rating">
@@ -1548,11 +1826,12 @@
                         <span class="google-verified-label">Avis Clients Vérifiés sur Google</span>
                     </div>
                 </div>
-                <a href="https://maps.google.com/?q=Barber+c+l%27hair+33+rue+de+l%27hotel+de+ville+59620+Aulnoye-Aymeries" target="_blank" rel="noopener" class="google-review-btn" title="Déposer un avis sur Google">
+                <a href="https://maps.google.com/?q=Barber+c+l%27hair+33+rue+de+l%27hotel+de+ville+59620+Aulnoye-Aymeries"
+                    target="_blank" rel="noopener" class="google-review-btn" title="Déposer un avis sur Google">
                     <i data-feather="star"></i> Déposer un avis Google
                 </a>
             </div>
-            
+
             <div class="testimonials-wrapper">
                 <div class="testimonials-track">
                     <!-- Original set -->
@@ -1565,9 +1844,10 @@
                             </div>
                             <span class="testimonial-stars">★★★★★</span>
                         </div>
-                        <p class="testimonial-text">"Barbier au top, respect des horaires de rdv, très beau salon et hygiène parfaite. Je le recommande sans hésiter"</p>
+                        <p class="testimonial-text">"Barbier au top, respect des horaires de rdv, très beau salon et
+                            hygiène parfaite. Je le recommande sans hésiter"</p>
                     </div>
-                    
+
                     <div class="testimonial-card">
                         <div class="testimonial-top">
                             <span class="testimonial-avatar" aria-hidden="true">YY</span>
@@ -1577,9 +1857,11 @@
                             </div>
                             <span class="testimonial-stars">★★★★★</span>
                         </div>
-                        <p class="testimonial-text">"C'est franchement un très bon Coiffeur c'est très beau à l'intérieur. Le monsieur est très gentil il coupe super bien vous pouvez lui demander n'importe quelle coiffure, il va vous la faire."</p>
+                        <p class="testimonial-text">"C'est franchement un très bon Coiffeur c'est très beau à
+                            l'intérieur. Le monsieur est très gentil il coupe super bien vous pouvez lui demander
+                            n'importe quelle coiffure, il va vous la faire."</p>
                     </div>
-                    
+
                     <div class="testimonial-card">
                         <div class="testimonial-top">
                             <span class="testimonial-avatar" aria-hidden="true">FC</span>
@@ -1591,7 +1873,7 @@
                         </div>
                         <p class="testimonial-text">"Meilleur coiffeur du secteur ne pas hésiter une seconde"</p>
                     </div>
-                    
+
                     <div class="testimonial-card">
                         <div class="testimonial-top">
                             <span class="testimonial-avatar" aria-hidden="true">RL</span>
@@ -1601,7 +1883,9 @@
                             </div>
                             <span class="testimonial-stars">★★★★★</span>
                         </div>
-                        <p class="testimonial-text">"Je recommande vivement ce salon de coiffure. Le service était excellent, rapide, abordable et très professionnel. Le salon lui-même est très moderne et accueillant."</p>
+                        <p class="testimonial-text">"Je recommande vivement ce salon de coiffure. Le service était
+                            excellent, rapide, abordable et très professionnel. Le salon lui-même est très moderne et
+                            accueillant."</p>
                     </div>
 
                     <div class="testimonial-card">
@@ -1613,7 +1897,8 @@
                             </div>
                             <span class="testimonial-stars">★★★★★</span>
                         </div>
-                        <p class="testimonial-text">"Le meilleur coiffeur du coin, Ismail est vraiment excellent, je le recommande sans hésiter."</p>
+                        <p class="testimonial-text">"Le meilleur coiffeur du coin, Ismail est vraiment excellent, je le
+                            recommande sans hésiter."</p>
                     </div>
 
                     <!-- Cloned set for seamless loop -->
@@ -1626,9 +1911,10 @@
                             </div>
                             <span class="testimonial-stars">★★★★★</span>
                         </div>
-                        <p class="testimonial-text">"Barbier au top, respect des horaires de rdv, très beau salon et hygiène parfaite. Je le recommande sans hésiter"</p>
+                        <p class="testimonial-text">"Barbier au top, respect des horaires de rdv, très beau salon et
+                            hygiène parfaite. Je le recommande sans hésiter"</p>
                     </div>
-                    
+
                     <div class="testimonial-card">
                         <div class="testimonial-top">
                             <span class="testimonial-avatar" aria-hidden="true">YY</span>
@@ -1638,9 +1924,11 @@
                             </div>
                             <span class="testimonial-stars">★★★★★</span>
                         </div>
-                        <p class="testimonial-text">"C'est franchement un très bon Coiffeur c'est très beau à l'intérieur. Le monsieur est très gentil il coupe super bien vous pouvez lui demander n'importe quelle coiffure, il va vous la faire."</p>
+                        <p class="testimonial-text">"C'est franchement un très bon Coiffeur c'est très beau à
+                            l'intérieur. Le monsieur est très gentil il coupe super bien vous pouvez lui demander
+                            n'importe quelle coiffure, il va vous la faire."</p>
                     </div>
-                    
+
                     <div class="testimonial-card">
                         <div class="testimonial-top">
                             <span class="testimonial-avatar" aria-hidden="true">FC</span>
@@ -1652,7 +1940,7 @@
                         </div>
                         <p class="testimonial-text">"Meilleur coiffeur du secteur ne pas hésiter une seconde"</p>
                     </div>
-                    
+
                     <div class="testimonial-card">
                         <div class="testimonial-top">
                             <span class="testimonial-avatar" aria-hidden="true">RL</span>
@@ -1662,7 +1950,9 @@
                             </div>
                             <span class="testimonial-stars">★★★★★</span>
                         </div>
-                        <p class="testimonial-text">"Je recommande vivement ce salon de coiffure. Le service était excellent, rapide, abordable et très professionnel. Le salon lui-même est très moderne et accueillant."</p>
+                        <p class="testimonial-text">"Je recommande vivement ce salon de coiffure. Le service était
+                            excellent, rapide, abordable et très professionnel. Le salon lui-même est très moderne et
+                            accueillant."</p>
                     </div>
 
                     <div class="testimonial-card">
@@ -1674,14 +1964,30 @@
                             </div>
                             <span class="testimonial-stars">★★★★★</span>
                         </div>
-                        <p class="testimonial-text">"Le meilleur coiffeur du coin, Ismail est vraiment excellent, je le recommande sans hésiter."</p>
+                        <p class="testimonial-text">"Le meilleur coiffeur du coin, Ismail est vraiment excellent, je le
+                            recommande sans hésiter."</p>
                     </div>
                 </div>
             </div>
 
             <div class="reveal" style="text-align: center; margin-top: 3rem;">
-                <a href="https://www.google.com/search?q=Barber+c+l%27hair+Aulnoye-Aymeries" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="border-color: rgba(255,255,255,0.2); color: white; display: inline-flex; align-items: center; gap: 0.75rem;">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                <a href="https://www.google.com/search?q=Barber+c+l%27hair+Aulnoye-Aymeries" target="_blank"
+                    rel="noopener noreferrer" class="btn btn-outline"
+                    style="border-color: rgba(255,255,255,0.2); color: white; display: inline-flex; align-items: center; gap: 0.75rem;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                            fill="#4285F4" />
+                        <path
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                            fill="#34A853" />
+                        <path
+                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                            fill="#FBBC05" />
+                        <path
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                            fill="#EA4335" />
+                    </svg>
                     Voir notre note sur Google
                 </a>
             </div>
@@ -1691,7 +1997,8 @@
         <section class="about section container" id="about">
             <div class="about-grid">
                 <div class="about-img">
-                    <img src="images/IMG_1007.jpg" alt="Poste de coupe du salon Barber c l'hair" width="1200" height="1600" loading="lazy" decoding="async">
+                    <img src="images/IMG_1007.jpg" alt="Poste de coupe du salon Barber c l'hair" width="1200"
+                        height="1600" loading="lazy" decoding="async">
                     <div class="about-img-badge">
                         <span class="about-img-badge-dot"></span>
                         <span>Barber c l'hair • Aulnoye-Aymeries</span>
@@ -1700,8 +2007,11 @@
                 <div class="about-content">
                     <span class="section-eyebrow reveal">Savoir-faire & Style</span>
                     <h2 class="section-title reveal">L'Esprit Barber c l'hair</h2>
-                    <p class="reveal">Fondé sur la passion du métier et le souci du détail, Barber c l'hair est né d'une volonté simple : offrir à chaque homme un moment d'exception. </p>
-                    <p class="reveal">Dans un cadre épuré où le noir et le blanc s'unissent pour une élégance intemporelle, nous mettons en avant l'essentiel : votre style. Nos barbiers experts allient techniques traditionnelles et tendances modernes pour un résultat impeccable.</p>
+                    <p class="reveal">Fondé sur la passion du métier et le souci du détail, Barber c l'hair est né d'une
+                        volonté simple : offrir à chaque homme un moment d'exception. </p>
+                    <p class="reveal">Dans un cadre épuré où le noir et le blanc s'unissent pour une élégance
+                        intemporelle, nous mettons en avant l'essentiel : votre style. Nos barbiers experts allient
+                        techniques traditionnelles et tendances modernes pour un résultat impeccable.</p>
                     <div class="about-highlights reveal">
                         <span>Dégradés de précision</span>
                         <span>Soins barbe & contours</span>
@@ -1735,15 +2045,18 @@
             <div class="contact-bento">
                 <div class="contact-visual-card reveal">
                     <div class="contact-img">
-                        <img src="images/IMG_1006.jpg" alt="Façade et intérieur du salon, 33 rue de l'hôtel de ville" width="1600" height="1200" loading="lazy" decoding="async">
+                        <img src="images/IMG_1006.jpg" alt="Façade et intérieur du salon, 33 rue de l'hôtel de ville"
+                            width="1600" height="1200" loading="lazy" decoding="async">
                     </div>
                     <div class="contact-visual-overlay">
                         <div class="contact-visual-meta">
-                            <span class="contact-visual-tag"><i data-feather="map-pin"></i> 33 rue de l'hôtel de ville</span>
+                            <span class="contact-visual-tag"><i data-feather="map-pin"></i> 33 rue de l'hôtel de
+                                ville</span>
                             <strong>59620 Aulnoye-Aymeries</strong>
                         </div>
                         <div class="contact-visual-actions">
-                            <a href="https://maps.google.com/?q=33+rue+de+l%27hotel+de+ville+59620+Aulnoye-Aymeries" target="_blank" rel="noopener" class="btn btn-accent">
+                            <a href="https://maps.google.com/?q=33+rue+de+l%27hotel+de+ville+59620+Aulnoye-Aymeries"
+                                target="_blank" rel="noopener" class="btn btn-accent">
                                 <i data-feather="navigation"></i> Itinéraire GPS
                             </a>
                             <a href="tel:0749153855" class="btn btn-outline">
@@ -1763,14 +2076,17 @@
                                     <span class="open-status-dot"></span>
                                     <span class="open-status-text">Horaires…</span>
                                 </div>
-                                <p>Mar - Jeu : 09h00 - 19h00<br>Ven : 09h00 - 12h30 / 14h00 - 19h00<br>Sam : 09h00 - 19h00 • Dim : 10h00 - 14h00</p>
+                                <p>Mar - Jeu : 09h00 - 19h00<br>Ven : 09h00 - 12h30 / 14h00 - 19h00<br>Sam : 09h00 -
+                                    19h00 • Dim : 10h00 - 14h00</p>
                             </div>
                         </div>
                         <div class="contact-item reveal">
                             <i data-feather="mail"></i>
                             <div>
                                 <h3>Contact Direct</h3>
-                                <p><a href="tel:0749153855" class="contact-link">07 49 15 38 55</a><br><a href="mailto:belgharbiismail@gmail.com" class="contact-link">belgharbiismail@gmail.com</a></p>
+                                <p><a href="tel:0749153855" class="contact-link">07 49 15 38 55</a><br><a
+                                        href="mailto:belgharbiismail@gmail.com"
+                                        class="contact-link">belgharbiismail@gmail.com</a></p>
                             </div>
                         </div>
                     </div>
@@ -1780,7 +2096,9 @@
                         <div class="local-seo-badge"><i data-feather="compass"></i> Zone Desservie & Accès</div>
                         <h3 class="local-seo-title">Votre barbier de référence en Sambre-Avesnois</h3>
                         <p class="local-seo-desc">
-                            Idéalement situé au <strong>33 rue de l'hôtel de ville à Aulnoye-Aymeries</strong> (à deux pas de la Mairie et à 5 minutes à pied de la Gare SNCF), le salon <em>Barber c l'hair</em> accueille les clients de toute la région :
+                            Idéalement situé au <strong>33 rue de l'hôtel de ville à Aulnoye-Aymeries</strong> (à deux
+                            pas de la Mairie et à 5 minutes à pied de la Gare SNCF), le salon <em>Barber c l'hair</em>
+                            accueille les clients de toute la région :
                         </p>
                         <div class="local-towns-grid">
                             <span class="town-tag">📍 Aulnoye-Aymeries (59620)</span>
@@ -1793,8 +2111,10 @@
                             <span class="town-tag">📍 Maubeuge</span>
                         </div>
                         <div class="local-access-info">
-                            <span>🚗 <strong>Stationnement gratuit :</strong> Places disponibles en zone bleue et grand parking gratuit de la Mairie à 30 mètres.</span>
-                            <span>🚆 <strong>Transports :</strong> À 5 min à pied de la Gare SNCF d'Aulnoye-Aymeries (ligne Maubeuge - Valenciennes - Lille).</span>
+                            <span>🚗 <strong>Stationnement gratuit :</strong> Places disponibles en zone bleue et grand
+                                parking gratuit de la Mairie à 30 mètres.</span>
+                            <span>🚆 <strong>Transports :</strong> À 5 min à pied de la Gare SNCF d'Aulnoye-Aymeries
+                                (ligne Maubeuge - Valenciennes - Lille).</span>
                         </div>
                     </div>
                 </div>
@@ -1808,84 +2128,91 @@
                         <span class="section-eyebrow">Infos Pratiques</span>
                         <h2 class="section-title">Questions Fréquentes</h2>
                         <div class="section-line"></div>
-                        <p class="faq-subtitle">Tout savoir avant de passer au salon : paiement, durée, soins et stationnement.</p>
+                        <p class="faq-subtitle">Tout savoir avant de passer au salon : paiement, durée, soins et
+                            stationnement.</p>
                     </div>
                     <div class="faq-help-card reveal">
                         <strong>Une autre question ?</strong>
                         <p>Notre équipe vous répond directement par téléphone ou WhatsApp.</p>
                         <div class="faq-help-actions">
                             <a href="tel:0749153855" class="btn btn-outline"><i data-feather="phone"></i> Appeler</a>
-                            <a href="https://wa.me/33749153855" target="_blank" rel="noopener" class="btn btn-accent"><i data-feather="message-circle"></i> WhatsApp</a>
+                            <a href="https://wa.me/33749153855" target="_blank" rel="noopener" class="btn btn-accent"><i
+                                    data-feather="message-circle"></i> WhatsApp</a>
                         </div>
                     </div>
                 </div>
                 <div class="faq-grid">
-                <div class="faq-item reveal">
-                    <h3 class="faq-heading">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Quels sont les moyens de paiement ?</span>
-                            <i data-feather="chevron-down"></i>
-                        </button>
-                    </h3>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Nous acceptons les espèces et la carte bancaire (CB, Visa, Mastercard) ainsi que le paiement sans contact.</p>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Quels sont les moyens de paiement ?</span>
+                                <i data-feather="chevron-down"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Nous acceptons les espèces et la carte bancaire (CB, Visa, Mastercard) ainsi que le
+                                    paiement sans contact.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Proposez-vous des soins de la barbe ?</span>
+                                <i data-feather="chevron-down"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Oui, notre prestation Taille de Barbe (10€) comprend la taille de précision, le
+                                    traçage des contours et un soin hydratant de finition. Elle est aussi incluse dans
+                                    la Formule Complète (20€).</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Quelle est la durée moyenne d'une prestation ?</span>
+                                <i data-feather="chevron-down"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Comptez environ 30 minutes pour une coupe.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Faites-vous les coupes enfants ?</span>
+                                <i data-feather="chevron-down"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Oui, nous avons un tarif spécial pour les enfants de moins de 12 ans (10€). Nous
+                                    prenons soin des plus jeunes pour leur première expérience chez le barbier.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <h3 class="faq-heading">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Où se garer à proximité ?</span>
+                                <i data-feather="chevron-down"></i>
+                            </button>
+                        </h3>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>Plusieurs parkings gratuits sont disponibles autour de la mairie et dans les rues
+                                    adjacentes au salon (parking de la mairie ou places en zone bleue).</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="faq-item reveal">
-                    <h3 class="faq-heading">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Proposez-vous des soins de la barbe ?</span>
-                            <i data-feather="chevron-down"></i>
-                        </button>
-                    </h3>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Oui, notre prestation Taille de Barbe (10€) comprend la taille de précision, le traçage des contours et un soin hydratant de finition. Elle est aussi incluse dans la Formule Complète (20€).</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <h3 class="faq-heading">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Quelle est la durée moyenne d'une prestation ?</span>
-                            <i data-feather="chevron-down"></i>
-                        </button>
-                    </h3>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Comptez environ 30 minutes pour une coupe.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <h3 class="faq-heading">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Faites-vous les coupes enfants ?</span>
-                            <i data-feather="chevron-down"></i>
-                        </button>
-                    </h3>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Oui, nous avons un tarif spécial pour les enfants de moins de 12 ans (10€). Nous prenons soin des plus jeunes pour leur première expérience chez le barbier.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <h3 class="faq-heading">
-                        <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Où se garer à proximité ?</span>
-                            <i data-feather="chevron-down"></i>
-                        </button>
-                    </h3>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p>Plusieurs parkings gratuits sont disponibles autour de la mairie et dans les rues adjacentes au salon (parking de la mairie ou places en zone bleue).</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
             </div>
         </section>
 
@@ -1894,7 +2221,8 @@
         <section class="app-section section container" id="app" data-hide-standalone>
             <div class="app-card reveal">
                 <div class="app-intro">
-                    <img src="icons/icon-192.png" alt="Icône de l'appli Barber c l'hair" class="app-intro-icon" width="84" height="84" loading="lazy">
+                    <img src="icons/icon-192.png" alt="Icône de l'appli Barber c l'hair" class="app-intro-icon"
+                        width="84" height="84" loading="lazy">
                     <span class="app-tag">Gratuit • Sans App Store</span>
                     <h2 class="section-title">Notre Appli</h2>
                     <div class="section-line"></div>
@@ -1905,27 +2233,59 @@
                         <li>📴 Tarifs & horaires même sans réseau</li>
                         <li>🔒 Aucune inscription, 0 Mo de stockage</li>
                     </ul>
-                    <button type="button" class="btn btn-accent app-install-direct" id="app-install-direct" hidden>📲 Installer maintenant</button>
+                    <button type="button" class="btn btn-accent app-install-direct" id="app-install-direct" hidden>📲
+                        Installer maintenant</button>
                 </div>
 
                 <div class="app-tuto">
                     <div class="app-tabs" role="tablist" aria-label="Choisissez votre téléphone">
-                        <button type="button" class="app-tab" role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="true">📱 iPhone</button>
-                        <button type="button" class="app-tab" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false">🤖 Android</button>
+                        <button type="button" class="app-tab" role="tab" id="tab-ios" aria-controls="panel-ios"
+                            aria-selected="true">📱 iPhone</button>
+                        <button type="button" class="app-tab" role="tab" id="tab-android" aria-controls="panel-android"
+                            aria-selected="false">🤖 Android</button>
                     </div>
 
                     <ol class="app-steps" role="tabpanel" id="panel-ios" aria-labelledby="tab-ios">
-                        <li><b>1</b><div><strong>Ouvrez le site dans Safari</strong><span>L'application boussole bleue 🧭 (pas Chrome ni Instagram).</span></div></li>
-                        <li><b>2</b><div><strong>Appuyez sur Partager <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></strong><span>Le carré avec une flèche, en bas de l'écran. Pas visible ? Touchez <strong>•••</strong> puis <strong>Partager</strong>.</span></div></li>
-                        <li><b>3</b><div><strong>« Sur l'écran d'accueil » ➕</strong><span>Faites défiler la liste vers le bas pour le trouver.</span></div></li>
-                        <li><b>4</b><div><strong>Touchez « Ajouter »</strong><span>En haut à droite. Le logo <strong>Barber c l'hair</strong> apparaît sur votre écran 🎉</span></div></li>
+                        <li><b>1</b>
+                            <div><strong>Ouvrez le site dans Safari</strong><span>L'application boussole bleue 🧭 (pas
+                                    Chrome ni Instagram).</span></div>
+                        </li>
+                        <li><b>2</b>
+                            <div><strong>Appuyez sur Partager <svg width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                                        <polyline points="16 6 12 2 8 6" />
+                                        <line x1="12" y1="2" x2="12" y2="15" />
+                                    </svg></strong><span>Le carré avec une flèche, en bas de l'écran. Pas visible ?
+                                    Touchez <strong>•••</strong> puis <strong>Partager</strong>.</span></div>
+                        </li>
+                        <li><b>3</b>
+                            <div><strong>« Sur l'écran d'accueil » ➕</strong><span>Faites défiler la liste vers le bas
+                                    pour le trouver.</span></div>
+                        </li>
+                        <li><b>4</b>
+                            <div><strong>Touchez « Ajouter »</strong><span>En haut à droite. Le logo <strong>Barber c
+                                        l'hair</strong> apparaît sur votre écran 🎉</span></div>
+                        </li>
                     </ol>
 
                     <ol class="app-steps" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
-                        <li><b>1</b><div><strong>Ouvrez le site dans Chrome</strong><span>L'application ronde rouge, jaune, verte et bleue.</span></div></li>
-                        <li><b>2</b><div><strong>Touchez les 3 points ⋮</strong><span>En haut à droite de l'écran.</span></div></li>
-                        <li><b>3</b><div><strong>« Installer l'application »</strong><span>Ou « Ajouter à l'écran d'accueil » selon votre téléphone.</span></div></li>
-                        <li><b>4</b><div><strong>Confirmez « Installer »</strong><span>Le logo <strong>Barber c l'hair</strong> apparaît avec vos applis 🎉</span></div></li>
+                        <li><b>1</b>
+                            <div><strong>Ouvrez le site dans Chrome</strong><span>L'application ronde rouge, jaune,
+                                    verte et bleue.</span></div>
+                        </li>
+                        <li><b>2</b>
+                            <div><strong>Touchez les 3 points ⋮</strong><span>En haut à droite de l'écran.</span></div>
+                        </li>
+                        <li><b>3</b>
+                            <div><strong>« Installer l'application »</strong><span>Ou « Ajouter à l'écran d'accueil »
+                                    selon votre téléphone.</span></div>
+                        </li>
+                        <li><b>4</b>
+                            <div><strong>Confirmez « Installer »</strong><span>Le logo <strong>Barber c l'hair</strong>
+                                    apparaît avec vos applis 🎉</span></div>
+                        </li>
                     </ol>
                 </div>
             </div>
@@ -1939,7 +2299,8 @@
             <i data-feather="phone"></i>
             <span>Appeler</span>
         </a>
-        <a href="https://maps.google.com/?q=33+rue+de+l%27hotel+de+ville+59620+Aulnoye-Aymeries" target="_blank" rel="noopener" class="mobile-dock-btn" aria-label="Itinéraire">
+        <a href="https://maps.google.com/?q=33+rue+de+l%27hotel+de+ville+59620+Aulnoye-Aymeries" target="_blank"
+            rel="noopener" class="mobile-dock-btn" aria-label="Itinéraire">
             <i data-feather="map-pin"></i>
             <span>Itinéraire</span>
         </a>
@@ -1954,7 +2315,13 @@
 
     <!-- Floating CTA (Desktop/Tablet backup) -->
     <a href="#booking" class="floating-cta" aria-label="Réserver">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
     </a>
 
     <!-- Footer -->
@@ -1965,14 +2332,17 @@
                     <a href="#" class="logo">BARBER <span>C L'HAIR</span></a>
                 </div>
                 <div class="footer-social">
-                    <span style="font-size: 0.7rem; opacity: 0.5; margin-right: 1rem; text-transform: uppercase; letter-spacing: 1px;">Prochainement :</span>
+                    <span
+                        style="font-size: 0.7rem; opacity: 0.5; margin-right: 1rem; text-transform: uppercase; letter-spacing: 1px;">Prochainement
+                        :</span>
                     <a href="#" style="pointer-events: none; opacity: 0.3;"><i data-feather="instagram"></i></a>
                     <a href="#" style="pointer-events: none; opacity: 0.3;"><i data-feather="facebook"></i></a>
                 </div>
             </div>
             <div class="footer-copy">
                 &copy; <span id="footer-year">2026</span> Barber c l'hair. Tous droits réservés. <br>
-                <a href="mentions-legales.html" style="text-decoration: underline; font-size: 0.75rem; opacity: 0.7;">Mentions Légales</a>
+                <a href="mentions-legales.html"
+                    style="text-decoration: underline; font-size: 0.75rem; opacity: 0.7;">Mentions Légales</a>
             </div>
         </div>
     </footer>
@@ -1994,12 +2364,12 @@
 
     <!-- 🎃 Halloween Decorations -->
     <script>
-    (function() {
-        // Hors saison : pas de décorations
-        if (document.documentElement.classList.contains('hw-off')) return;
+        (function () {
+            // Hors saison : pas de décorations
+            if (document.documentElement.classList.contains('hw-off')) return;
 
-        /* ── Spiderweb SVG ── */
-        const webSVG = `<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            /* ── Spiderweb SVG ── */
+            const webSVG = `<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
           <line x1="0" y1="0" x2="160" y2="160" stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
           <line x1="0" y1="0" x2="80"  y2="160" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
           <line x1="0" y1="0" x2="160" y2="80"  stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
@@ -2012,467 +2382,467 @@
           <circle cx="0" cy="0" r="155" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" fill="none"/>
         </svg>`;
 
-        const webTL = document.createElement('div');
-        webTL.className = 'hw-web hw-web--tl';
-        webTL.innerHTML = webSVG;
-        document.body.appendChild(webTL);
+            const webTL = document.createElement('div');
+            webTL.className = 'hw-web hw-web--tl';
+            webTL.innerHTML = webSVG;
+            document.body.appendChild(webTL);
 
-        const webTR = document.createElement('div');
-        webTR.className = 'hw-web hw-web--tr';
-        webTR.innerHTML = webSVG;
-        document.body.appendChild(webTR);
+            const webTR = document.createElement('div');
+            webTR.className = 'hw-web hw-web--tr';
+            webTR.innerHTML = webSVG;
+            document.body.appendChild(webTR);
 
-        /* ── Bat SVG factory ── */
-        function makeBat(size) {
-            return `<svg width="${size}" height="${size*0.55}" viewBox="0 0 48 26" fill="rgba(30,0,50,0.92)" xmlns="http://www.w3.org/2000/svg">
+            /* ── Bat SVG factory ── */
+            function makeBat(size) {
+                return `<svg width="${size}" height="${size * 0.55}" viewBox="0 0 48 26" fill="rgba(30,0,50,0.92)" xmlns="http://www.w3.org/2000/svg">
               <path d="M24 13 C18 5, 6 3, 0 8 C4 10, 8 11, 10 13 C7 13, 3 15, 0 18 C6 20, 14 17, 24 13Z" />
               <path d="M24 13 C30 5, 42 3, 48 8 C44 10, 40 11, 38 13 C41 13, 45 15, 48 18 C42 20, 34 17, 24 13Z" />
               <ellipse cx="24" cy="14" rx="3" ry="4" fill="rgba(30,0,50,0.95)"/>
               <circle cx="22" cy="13" r="1" fill="rgba(255,106,0,0.9)"/>
               <circle cx="26" cy="13" r="1" fill="rgba(255,106,0,0.9)"/>
             </svg>`;
-        }
+            }
 
-        const bats = [
-            { size: 38, yStart: '8vh',  yEnd: '20vh', dur: 14, delay: 0   },
-            { size: 28, yStart: '25vh', yEnd: '12vh', dur: 20, delay: -7  },
-            { size: 44, yStart: '5vh',  yEnd: '18vh', dur: 17, delay: -11 },
-            { size: 22, yStart: '35vh', yEnd: '22vh', dur: 25, delay: -4  },
-        ];
+            const bats = [
+                { size: 38, yStart: '8vh', yEnd: '20vh', dur: 14, delay: 0 },
+                { size: 28, yStart: '25vh', yEnd: '12vh', dur: 20, delay: -7 },
+                { size: 44, yStart: '5vh', yEnd: '18vh', dur: 17, delay: -11 },
+                { size: 22, yStart: '35vh', yEnd: '22vh', dur: 25, delay: -4 },
+            ];
 
-        bats.forEach(b => {
-            const el = document.createElement('div');
-            el.className = 'hw-bat';
-            el.style.setProperty('--bat-y-start', b.yStart);
-            el.style.setProperty('--bat-y-end',   b.yEnd);
-            el.style.animationDuration  = b.dur + 's';
-            el.style.animationDelay     = b.delay + 's';
-            el.innerHTML = makeBat(b.size);
-            document.body.appendChild(el);
-        });
+            bats.forEach(b => {
+                const el = document.createElement('div');
+                el.className = 'hw-bat';
+                el.style.setProperty('--bat-y-start', b.yStart);
+                el.style.setProperty('--bat-y-end', b.yEnd);
+                el.style.animationDuration = b.dur + 's';
+                el.style.animationDelay = b.delay + 's';
+                el.innerHTML = makeBat(b.size);
+                document.body.appendChild(el);
+            });
 
-        /* ── Falling emoji drops ── */
-        const emojis  = ['🎃','🕷️','👻','🦇','💀'];
-        const columns = [5,15,27,40,55,68,80,90];
-        columns.forEach((left, i) => {
-            const el = document.createElement('div');
-            el.className = 'hw-drop';
-            el.textContent = emojis[i % emojis.length];
-            el.style.left             = left + 'vw';
-            el.style.animationDuration = (12 + i * 3.5) + 's';
-            el.style.animationDelay    = -(i * 2.8) + 's';
-            el.style.fontSize          = (1.1 + (i % 3) * 0.3) + 'rem';
-            document.body.appendChild(el);
-        });
+            /* ── Falling emoji drops ── */
+            const emojis = ['🎃', '🕷️', '👻', '🦇', '💀'];
+            const columns = [5, 15, 27, 40, 55, 68, 80, 90];
+            columns.forEach((left, i) => {
+                const el = document.createElement('div');
+                el.className = 'hw-drop';
+                el.textContent = emojis[i % emojis.length];
+                el.style.left = left + 'vw';
+                el.style.animationDuration = (12 + i * 3.5) + 's';
+                el.style.animationDelay = -(i * 2.8) + 's';
+                el.style.fontSize = (1.1 + (i % 3) * 0.3) + 'rem';
+                document.body.appendChild(el);
+            });
 
-        /* ── 🌫️ Fog layers ── */
-        const fog1 = document.createElement('div');
-        fog1.className = 'hw-fog';
-        document.body.appendChild(fog1);
+            /* ── 🌫️ Fog layers ── */
+            const fog1 = document.createElement('div');
+            fog1.className = 'hw-fog';
+            document.body.appendChild(fog1);
 
-        const fog2 = document.createElement('div');
-        fog2.className = 'hw-fog hw-fog--2';
-        document.body.appendChild(fog2);
+            const fog2 = document.createElement('div');
+            fog2.className = 'hw-fog hw-fog--2';
+            document.body.appendChild(fog2);
 
-        /* ── 🕷️ Spider on silk thread ── */
-        const spiderWrap = document.createElement('div');
-        spiderWrap.className = 'hw-spider-wrap';
-        spiderWrap.id = 'hw-spider-wrap';
-        spiderWrap.innerHTML = `
+            /* ── 🕷️ Spider on silk thread ── */
+            const spiderWrap = document.createElement('div');
+            spiderWrap.className = 'hw-spider-wrap';
+            spiderWrap.id = 'hw-spider-wrap';
+            spiderWrap.innerHTML = `
             <div class="hw-spider-thread"></div>
             <div class="hw-spider-body" title="Touchez-moi ! 🕷️">🕷️</div>
             <div class="hw-spider-bubble" id="hw-spider-bubble">BOO ! 🎃</div>
         `;
-        document.body.appendChild(spiderWrap);
+            document.body.appendChild(spiderWrap);
 
-        // Interaction araignée : sursaut, bulle et petit son mystique
-        let isScared = false;
-        const scareSpider = () => {
-            if (isScared) return;
-            isScared = true;
-            spiderWrap.classList.add('scared');
+            // Interaction araignée : sursaut, bulle et petit son mystique
+            let isScared = false;
+            const scareSpider = () => {
+                if (isScared) return;
+                isScared = true;
+                spiderWrap.classList.add('scared');
 
-            const bubble = document.getElementById('hw-spider-bubble');
-            if (bubble) {
-                const phrases = ['BOO ! 🎃', 'Oups ! 🕷️', 'Barber C L\'Hair ! 💈', 'Joyeux Halloween ! 👻'];
-                bubble.textContent = phrases[Math.floor(Math.random() * phrases.length)];
-                bubble.classList.add('show');
-            }
-
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(320, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.22);
-                gain.gain.setValueAtTime(0.12, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.3);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.3);
-            } catch (e) {}
-
-            setTimeout(() => {
-                if (bubble) bubble.classList.remove('show');
-            }, 1200);
-
-            setTimeout(() => {
-                spiderWrap.classList.remove('scared');
-                setTimeout(() => { isScared = false; }, 400);
-            }, 1700);
-        };
-
-        spiderWrap.addEventListener('click', scareSpider);
-
-        // Interrupteur ON / OFF ambiance Halloween
-        const hwBtn = document.getElementById('hw-toggle-btn');
-        if (hwBtn) {
-            const isHwDisabled = localStorage.getItem('barber_hw_disabled') === '1';
-            if (isHwDisabled) {
-                document.body.classList.add('hw-disabled');
-                hwBtn.title = "Activer l'ambiance Halloween";
-            }
-
-            hwBtn.addEventListener('click', () => {
-                const disabled = document.body.classList.toggle('hw-disabled');
-                localStorage.setItem('barber_hw_disabled', disabled ? '1' : '0');
-                hwBtn.title = disabled ? "Activer l'ambiance Halloween" : "Désactiver l'ambiance Halloween";
-                if (typeof showToast === 'function') {
-                    showToast(disabled ? "Ambiance Halloween désactivée 👻" : "Ambiance Halloween activée 🎃");
+                const bubble = document.getElementById('hw-spider-bubble');
+                if (bubble) {
+                    const phrases = ['BOO ! 🎃', 'Oups ! 🕷️', 'Barber C L\'Hair ! 💈', 'Joyeux Halloween ! 👻'];
+                    bubble.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+                    bubble.classList.add('show');
                 }
-            });
-        }
 
-    })();
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(320, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.22);
+                    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.3);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                } catch (e) { }
+
+                setTimeout(() => {
+                    if (bubble) bubble.classList.remove('show');
+                }, 1200);
+
+                setTimeout(() => {
+                    spiderWrap.classList.remove('scared');
+                    setTimeout(() => { isScared = false; }, 400);
+                }, 1700);
+            };
+
+            spiderWrap.addEventListener('click', scareSpider);
+
+            // Interrupteur ON / OFF ambiance Halloween
+            const hwBtn = document.getElementById('hw-toggle-btn');
+            if (hwBtn) {
+                const isHwDisabled = localStorage.getItem('barber_hw_disabled') === '1';
+                if (isHwDisabled) {
+                    document.body.classList.add('hw-disabled');
+                    hwBtn.title = "Activer l'ambiance Halloween";
+                }
+
+                hwBtn.addEventListener('click', () => {
+                    const disabled = document.body.classList.toggle('hw-disabled');
+                    localStorage.setItem('barber_hw_disabled', disabled ? '1' : '0');
+                    hwBtn.title = disabled ? "Activer l'ambiance Halloween" : "Désactiver l'ambiance Halloween";
+                    if (typeof showToast === 'function') {
+                        showToast(disabled ? "Ambiance Halloween désactivée 👻" : "Ambiance Halloween activée 🎃");
+                    }
+                });
+            }
+
+        })();
     </script>
 
     <!-- ❄️ Thème Fin d'Année Décorations (Décembre) -->
     <script>
-    (function() {
-        if (document.documentElement.classList.contains('xmas-off')) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        (function () {
+            if (document.documentElement.classList.contains('xmas-off')) return;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        // Création du canvas de neige
-        var canvas = document.createElement('canvas');
-        canvas.id = 'xmas-snow-canvas';
-        canvas.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(canvas);
+            // Création du canvas de neige
+            var canvas = document.createElement('canvas');
+            canvas.id = 'xmas-snow-canvas';
+            canvas.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(canvas);
 
-        var ctx = canvas.getContext('2d');
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var width = 0, height = 0;
-        var flakes = [];
-        var animId = null;
-        var isVisible = true;
+            var ctx = canvas.getContext('2d');
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var width = 0, height = 0;
+            var flakes = [];
+            var animId = null;
+            var isVisible = true;
 
-        function resize() {
-            width = window.innerWidth;
-            height = window.innerHeight;
-            canvas.width = width * dpr;
-            canvas.height = height * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            // Nombre de flocons adapté à l'écran (~40 sur mobile, ~85 sur grand écran)
-            var count = Math.round(Math.min(85, Math.max(35, width / 20)));
-            flakes = [];
-            for (var i = 0; i < count; i++) {
-                flakes.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    r: Math.random() * 2.2 + 0.8,
-                    speedY: Math.random() * 0.85 + 0.4,
-                    speedX: (Math.random() - 0.5) * 0.4,
-                    angle: Math.random() * Math.PI * 2,
-                    angleSpeed: Math.random() * 0.015 + 0.005,
-                    opacity: Math.random() * 0.5 + 0.35,
-                    isGold: Math.random() < 0.25
-                });
+                // Nombre de flocons adapté à l'écran (~40 sur mobile, ~85 sur grand écran)
+                var count = Math.round(Math.min(85, Math.max(35, width / 20)));
+                flakes = [];
+                for (var i = 0; i < count; i++) {
+                    flakes.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 2.2 + 0.8,
+                        speedY: Math.random() * 0.85 + 0.4,
+                        speedX: (Math.random() - 0.5) * 0.4,
+                        angle: Math.random() * Math.PI * 2,
+                        angleSpeed: Math.random() * 0.015 + 0.005,
+                        opacity: Math.random() * 0.5 + 0.35,
+                        isGold: Math.random() < 0.25
+                    });
+                }
             }
-        }
 
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
 
-        function draw() {
-            if (!isVisible || document.body.classList.contains('xmas-disabled')) {
+            function draw() {
+                if (!isVisible || document.body.classList.contains('xmas-disabled')) {
+                    animId = requestAnimationFrame(draw);
+                    return;
+                }
+
+                ctx.clearRect(0, 0, width, height);
+
+                // 1. Neige & paillettes dorées
+                for (var i = 0; i < flakes.length; i++) {
+                    var f = flakes[i];
+                    f.angle += f.angleSpeed;
+                    f.y += f.speedY;
+                    f.x += f.speedX + Math.sin(f.angle) * 0.5;
+
+                    if (f.y > height + 5) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 5) f.x = -5;
+                    else if (f.x < -5) f.x = width + 5;
+
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = f.isGold
+                        ? 'rgba(245, 208, 97, ' + f.opacity + ')'
+                        : 'rgba(255, 255, 255, ' + f.opacity + ')';
+                    ctx.fill();
+                }
+
+                // 2. 🎆 Feux d'artifice dorés du Nouvel An 2027
+                var nowTs = performance.now();
+                if (nowTs >= nextFireworkAt && sparks.length < 180) {
+                    launchFirework();
+                    var nowD = new Date();
+                    var isPeakNY = (nowD.getMonth() === 11 && nowD.getDate() >= 31) || nowD.getMonth() === 0;
+                    nextFireworkAt = nowTs + (isPeakNY ? 1500 + Math.random() * 1400 : 2800 + Math.random() * 2400);
+                }
+
+                for (var j = rockets.length - 1; j >= 0; j--) {
+                    var rk = rockets[j];
+                    rk.x += rk.vx;
+                    rk.y += rk.vy;
+                    rk.vy += 0.08;
+                    ctx.beginPath();
+                    ctx.arc(rk.x, rk.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255, 243, 184, 0.9)';
+                    ctx.fill();
+                    if (rk.vy >= -0.8 || rk.y <= rk.targetY) {
+                        explodeFirework(rk.x, rk.y, rk.scale || 1);
+                        rockets.splice(j, 1);
+                    }
+                }
+
+                for (var k = sparks.length - 1; k >= 0; k--) {
+                    var sp = sparks[k];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.vx *= 0.97;
+                    sp.vy = sp.vy * 0.97 + 0.045;
+                    sp.alpha -= sp.decay;
+                    if (sp.alpha <= 0.02) {
+                        sparks.splice(k, 1);
+                        continue;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+                    ctx.fillStyle = sp.color + sp.alpha.toFixed(2) + ')';
+                    ctx.fill();
+                }
+
                 animId = requestAnimationFrame(draw);
-                return;
             }
 
-            ctx.clearRect(0, 0, width, height);
+            // Particules feux d'artifice Nouvel An
+            var rockets = [];
+            var sparks = [];
+            var nextFireworkAt = performance.now() + 650;
+            var nyPalette = [
+                'rgba(245, 208, 97, ',
+                'rgba(255, 243, 184, ',
+                'rgba(212, 175, 55, ',
+                'rgba(255, 255, 255, ',
+                'rgba(251, 191, 36, '
+            ];
 
-            // 1. Neige & paillettes dorées
-            for (var i = 0; i < flakes.length; i++) {
-                var f = flakes[i];
-                f.angle += f.angleSpeed;
-                f.y += f.speedY;
-                f.x += f.speedX + Math.sin(f.angle) * 0.5;
-
-                if (f.y > height + 5) {
-                    f.y = -5;
-                    f.x = Math.random() * width;
-                }
-                if (f.x > width + 5) f.x = -5;
-                else if (f.x < -5) f.x = width + 5;
-
-                ctx.beginPath();
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                ctx.fillStyle = f.isGold
-                    ? 'rgba(245, 208, 97, ' + f.opacity + ')'
-                    : 'rgba(255, 255, 255, ' + f.opacity + ')';
-                ctx.fill();
-            }
-
-            // 2. 🎆 Feux d'artifice dorés du Nouvel An 2027
-            var nowTs = performance.now();
-            if (nowTs >= nextFireworkAt && sparks.length < 180) {
-                launchFirework();
-                var nowD = new Date();
-                var isPeakNY = (nowD.getMonth() === 11 && nowD.getDate() >= 31) || nowD.getMonth() === 0;
-                nextFireworkAt = nowTs + (isPeakNY ? 1500 + Math.random() * 1400 : 2800 + Math.random() * 2400);
-            }
-
-            for (var j = rockets.length - 1; j >= 0; j--) {
-                var rk = rockets[j];
-                rk.x += rk.vx;
-                rk.y += rk.vy;
-                rk.vy += 0.08;
-                ctx.beginPath();
-                ctx.arc(rk.x, rk.y, 2, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255, 243, 184, 0.9)';
-                ctx.fill();
-                if (rk.vy >= -0.8 || rk.y <= rk.targetY) {
-                    explodeFirework(rk.x, rk.y, rk.scale || 1);
-                    rockets.splice(j, 1);
+            function explodeFirework(cx, cy, scale) {
+                var count = Math.round((width < 600 ? 24 : 36) * (scale || 1));
+                for (var i = 0; i < count; i++) {
+                    var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                    var speed = (1.6 + Math.random() * 2.8) * (scale || 1);
+                    sparks.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        size: Math.random() * 1.9 + 1.1,
+                        alpha: 0.95,
+                        decay: 0.013 + Math.random() * 0.012,
+                        color: nyPalette[Math.floor(Math.random() * nyPalette.length)]
+                    });
                 }
             }
 
-            for (var k = sparks.length - 1; k >= 0; k--) {
-                var sp = sparks[k];
-                sp.x += sp.vx;
-                sp.y += sp.vy;
-                sp.vx *= 0.97;
-                sp.vy = sp.vy * 0.97 + 0.045;
-                sp.alpha -= sp.decay;
-                if (sp.alpha <= 0.02) {
-                    sparks.splice(k, 1);
-                    continue;
+            function launchFirework(customX, customY) {
+                if (document.body.classList.contains('xmas-disabled')) return;
+                var startX = typeof customX === 'number' ? customX : (width * (0.12 + Math.random() * 0.76));
+                var targetY = typeof customY === 'number' ? customY : (height * (0.14 + Math.random() * 0.28));
+                if (typeof customX === 'number' && typeof customY === 'number') {
+                    explodeFirework(customX, customY, 1.15);
+                    return;
                 }
-                ctx.beginPath();
-                ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-                ctx.fillStyle = sp.color + sp.alpha.toFixed(2) + ')';
-                ctx.fill();
+                rockets.push({
+                    x: startX,
+                    y: height * 0.65,
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: -(6.2 + Math.random() * 2.2),
+                    targetY: targetY,
+                    scale: width < 600 ? 0.85 : 1.05
+                });
             }
 
             animId = requestAnimationFrame(draw);
-        }
 
-        // Particules feux d'artifice Nouvel An
-        var rockets = [];
-        var sparks = [];
-        var nextFireworkAt = performance.now() + 650;
-        var nyPalette = [
-            'rgba(245, 208, 97, ',
-            'rgba(255, 243, 184, ',
-            'rgba(212, 175, 55, ',
-            'rgba(255, 255, 255, ',
-            'rgba(251, 191, 36, '
-        ];
+            // 🍾 Compte à rebours du Nouvel An 2027
+            var cdDays = document.getElementById('cd-days');
+            var cdHours = document.getElementById('cd-hours');
+            var cdMins = document.getElementById('cd-mins');
+            var cdSecs = document.getElementById('cd-secs');
+            var cdBox = document.getElementById('xmas-countdown-box');
+            var targetDate = new Date(2027, 0, 1, 0, 0, 0); // 1er Janvier 2027 00:00:00
+            var nyCelebrated = false;
 
-        function explodeFirework(cx, cy, scale) {
-            var count = Math.round((width < 600 ? 24 : 36) * (scale || 1));
-            for (var i = 0; i < count; i++) {
-                var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-                var speed = (1.6 + Math.random() * 2.8) * (scale || 1);
-                sparks.push({
-                    x: cx,
-                    y: cy,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed,
-                    size: Math.random() * 1.9 + 1.1,
-                    alpha: 0.95,
-                    decay: 0.013 + Math.random() * 0.012,
-                    color: nyPalette[Math.floor(Math.random() * nyPalette.length)]
+            var nyHeroShowcase = document.getElementById('ny-hero-showcase');
+            var triggerCelebrationFromEl = function (el, e) {
+                if (!el) return;
+                var rect = el.getBoundingClientRect();
+                var bx = (e && e.clientX) ? e.clientX : (rect.left + rect.width / 2);
+                var by = (e && e.clientY) ? e.clientY : (rect.top + rect.height / 2);
+                launchFirework(bx, by);
+                if (typeof playNewYearGrandAnim === 'function') playNewYearGrandAnim();
+            };
+
+            if (cdBox) {
+                cdBox.title = 'Touchez pour lancer l\'animation Bonne Année 2027 ✨';
+                cdBox.addEventListener('click', function (e) { triggerCelebrationFromEl(cdBox, e); });
+            }
+            if (nyHeroShowcase) {
+                nyHeroShowcase.addEventListener('click', function (e) { triggerCelebrationFromEl(nyHeroShowcase, e); });
+                nyHeroShowcase.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        triggerCelebrationFromEl(nyHeroShowcase, null);
+                    }
                 });
             }
-        }
 
-        function launchFirework(customX, customY) {
-            if (document.body.classList.contains('xmas-disabled')) return;
-            var startX = typeof customX === 'number' ? customX : (width * (0.12 + Math.random() * 0.76));
-            var targetY = typeof customY === 'number' ? customY : (height * (0.14 + Math.random() * 0.28));
-            if (typeof customX === 'number' && typeof customY === 'number') {
-                explodeFirework(customX, customY, 1.15);
-                return;
-            }
-            rockets.push({
-                x: startX,
-                y: height * 0.65,
-                vx: (Math.random() - 0.5) * 1.4,
-                vy: -(6.2 + Math.random() * 2.2),
-                targetY: targetY,
-                scale: width < 600 ? 0.85 : 1.05
-            });
-        }
+            // 🎆 Grande animation 2026 → 2027 en plein écran (non bloquante)
+            function playNewYearGrandAnim() {
+                if (document.body.classList.contains('xmas-disabled')) return;
+                var existing = document.getElementById('ny-grand-stage');
+                if (existing) existing.remove();
 
-        animId = requestAnimationFrame(draw);
-
-        // 🍾 Compte à rebours du Nouvel An 2027
-        var cdDays = document.getElementById('cd-days');
-        var cdHours = document.getElementById('cd-hours');
-        var cdMins = document.getElementById('cd-mins');
-        var cdSecs = document.getElementById('cd-secs');
-        var cdBox = document.getElementById('xmas-countdown-box');
-        var targetDate = new Date(2027, 0, 1, 0, 0, 0); // 1er Janvier 2027 00:00:00
-        var nyCelebrated = false;
-
-        var nyHeroShowcase = document.getElementById('ny-hero-showcase');
-        var triggerCelebrationFromEl = function(el, e) {
-            if (!el) return;
-            var rect = el.getBoundingClientRect();
-            var bx = (e && e.clientX) ? e.clientX : (rect.left + rect.width / 2);
-            var by = (e && e.clientY) ? e.clientY : (rect.top + rect.height / 2);
-            launchFirework(bx, by);
-            if (typeof playNewYearGrandAnim === 'function') playNewYearGrandAnim();
-        };
-
-        if (cdBox) {
-            cdBox.title = 'Touchez pour lancer la grande animation 2026 → 2027 ✨';
-            cdBox.addEventListener('click', function(e) { triggerCelebrationFromEl(cdBox, e); });
-        }
-        if (nyHeroShowcase) {
-            nyHeroShowcase.addEventListener('click', function(e) { triggerCelebrationFromEl(nyHeroShowcase, e); });
-            nyHeroShowcase.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    triggerCelebrationFromEl(nyHeroShowcase, null);
-                }
-            });
-        }
-
-        // 🎆 Grande animation 2026 → 2027 en plein écran (non bloquante)
-        function playNewYearGrandAnim() {
-            if (document.body.classList.contains('xmas-disabled')) return;
-            var existing = document.getElementById('ny-grand-stage');
-            if (existing) existing.remove();
-
-            var stage = document.createElement('div');
-            stage.id = 'ny-grand-stage';
-            stage.className = 'ny-grand-stage';
-            stage.setAttribute('aria-hidden', 'true');
-            stage.innerHTML =
-                '<div class="ny-grand-glow"></div>' +
-                '<div class="ny-grand-sub">Barber c l\'hair</div>' +
-                '<div class="ny-grand-digits">' +
+                var stage = document.createElement('div');
+                stage.id = 'ny-grand-stage';
+                stage.className = 'ny-grand-stage';
+                stage.setAttribute('aria-hidden', 'true');
+                stage.innerHTML =
+                    '<div class="ny-grand-glow"></div>' +
+                    '<div class="ny-grand-sub">Barber c l\'hair</div>' +
+                    '<div class="ny-grand-digits">' +
                     '<span>2</span><span>0</span><span>2</span>' +
                     '<span class="ny-digit-slot">' +
-                        '<span class="ny-digit-6">6</span>' +
-                        '<span class="ny-digit-7">7</span>' +
+                    '<span class="ny-digit-6">6</span>' +
+                    '<span class="ny-digit-7">7</span>' +
                     '</span>' +
-                '</div>' +
-                '<div class="ny-grand-caption">Cap sur la Nouvelle Année ✨</div>';
-            document.body.appendChild(stage);
+                    '</div>' +
+                    '<div class="ny-grand-caption">Bonne Année 2027 ! 🥂✨</div>';
+                document.body.appendChild(stage);
 
-            requestAnimationFrame(function() {
-                stage.classList.add('is-playing');
-            });
+                requestAnimationFrame(function () {
+                    stage.classList.add('is-playing');
+                });
 
-            // Salve de feux d'artifice synchronisée avec le passage 2026 → 2027
-            setTimeout(function() {
-                launchFirework(width * 0.5, height * 0.42);
-                launchFirework(width * 0.25, height * 0.3);
-                launchFirework(width * 0.75, height * 0.3);
-            }, 820);
-            setTimeout(function() {
-                launchFirework(width * 0.35, height * 0.25);
-                launchFirework(width * 0.65, height * 0.25);
-            }, 1250);
+                // Salve de feux d'artifice synchronisée avec le passage 2026 → 2027
+                setTimeout(function () {
+                    launchFirework(width * 0.5, height * 0.42);
+                    launchFirework(width * 0.25, height * 0.3);
+                    launchFirework(width * 0.75, height * 0.3);
+                }, 820);
+                setTimeout(function () {
+                    launchFirework(width * 0.35, height * 0.25);
+                    launchFirework(width * 0.65, height * 0.25);
+                }, 1250);
 
-            setTimeout(function() {
-                stage.classList.add('is-out');
-            }, 2500);
-            setTimeout(function() {
-                if (stage && stage.parentNode) stage.remove();
-            }, 3250);
-        }
+                setTimeout(function () {
+                    stage.classList.add('is-out');
+                }, 2500);
+                setTimeout(function () {
+                    if (stage && stage.parentNode) stage.remove();
+                }, 3250);
+            }
 
-        // Joue l'animation en grand une fois par session à l'arrivée sur le site
-        try {
-            if (!sessionStorage.getItem('barber_ny_2027_seen')) {
-                sessionStorage.setItem('barber_ny_2027_seen', '1');
+            // Joue l'animation en grand une fois par session à l'arrivée sur le site
+            try {
+                if (!sessionStorage.getItem('barber_ny_2027_seen')) {
+                    sessionStorage.setItem('barber_ny_2027_seen', '1');
+                    setTimeout(playNewYearGrandAnim, 250);
+                }
+            } catch (e) {
                 setTimeout(playNewYearGrandAnim, 250);
             }
-        } catch (e) {
-            setTimeout(playNewYearGrandAnim, 250);
-        }
 
-        function updateCountdown() {
-            var now = new Date();
-            var diff = targetDate.getTime() - now.getTime();
+            function updateCountdown() {
+                var now = new Date();
+                var diff = targetDate.getTime() - now.getTime();
 
-            if (diff <= 0) {
-                if (cdBox) {
-                    cdBox.innerHTML = '<div style="font-size: 1.15rem; font-weight: 800; color: #f5d061; text-align: center; text-shadow: 0 0 15px rgba(245,208,97,0.7); padding: 0.35rem 0.5rem;">🎉 Bonne Année 2027 ! 🥂✨<div style="font-size: 0.8rem; font-weight: 500; color: #fff; margin-top: 0.3rem;">Toute l\'équipe Barber C L\'Hair vous souhaite une excellente année !</div></div>';
+                if (diff <= 0) {
+                    if (cdBox) {
+                        cdBox.innerHTML = '<div class="ny-wishes-card"><div class="ny-wishes-title">🎉 Bonne Année 2027 ! 🥂✨</div><div class="ny-wishes-text">Toute l\'équipe Barber c l\'hair vous souhaite une excellente année !</div></div>';
+                    }
+                    if (!nyCelebrated) {
+                        nyCelebrated = true;
+                        launchFirework(width * 0.28, height * 0.25);
+                        setTimeout(function () { launchFirework(width * 0.72, height * 0.22); }, 250);
+                        setTimeout(function () { launchFirework(width * 0.5, height * 0.18); }, 500);
+                    }
+                    return;
                 }
-                if (!nyCelebrated) {
-                    nyCelebrated = true;
-                    launchFirework(width * 0.28, height * 0.25);
-                    setTimeout(function() { launchFirework(width * 0.72, height * 0.22); }, 250);
-                    setTimeout(function() { launchFirework(width * 0.5, height * 0.18); }, 500);
-                }
-                return;
-            }
 
-            var days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            var minutes = Math.floor((diff / (1000 * 60)) % 60);
-            var seconds = Math.floor((diff / 1000) % 60);
+                var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                var minutes = Math.floor((diff / (1000 * 60)) % 60);
+                var seconds = Math.floor((diff / 1000) % 60);
 
-            if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
-            if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
-            if (cdMins) cdMins.textContent = String(minutes).padStart(2, '0');
-            if (cdSecs) {
-                var secStr = String(seconds).padStart(2, '0');
-                if (cdSecs.textContent !== secStr) {
-                    cdSecs.textContent = secStr;
-                    cdSecs.classList.remove('cd-tick');
-                    void cdSecs.offsetWidth;
-                    cdSecs.classList.add('cd-tick');
+                if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+                if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+                if (cdMins) cdMins.textContent = String(minutes).padStart(2, '0');
+                if (cdSecs) {
+                    var secStr = String(seconds).padStart(2, '0');
+                    if (cdSecs.textContent !== secStr) {
+                        cdSecs.textContent = secStr;
+                        cdSecs.classList.remove('cd-tick');
+                        void cdSecs.offsetWidth;
+                        cdSecs.classList.add('cd-tick');
+                    }
                 }
             }
-        }
 
-        if (cdBox) {
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-        }
-
-        // Pause quand l'onglet n'est pas actif (économie batterie)
-        document.addEventListener('visibilitychange', function() {
-            isVisible = !document.hidden;
-        });
-
-        // Interrupteur ON / OFF ambiance Fin d'année
-        var xmasBtn = document.getElementById('xmas-toggle-btn');
-        if (xmasBtn) {
-            var isXmasDisabled = localStorage.getItem('barber_xmas_disabled') === '1';
-            if (isXmasDisabled) {
-                document.body.classList.add('xmas-disabled');
-                xmasBtn.title = "Activer l'ambiance Fin d'année";
+            if (cdBox) {
+                updateCountdown();
+                setInterval(updateCountdown, 1000);
             }
 
-            xmasBtn.addEventListener('click', function() {
-                var disabled = document.body.classList.toggle('xmas-disabled');
-                localStorage.setItem('barber_xmas_disabled', disabled ? '1' : '0');
-                xmasBtn.title = disabled ? "Activer l'ambiance Fin d'année" : "Désactiver l'ambiance Fin d'année";
-                if (typeof showToast === 'function') {
-                    showToast(disabled ? "Ambiance de fin d'année désactivée ❄️" : "Ambiance de fin d'année activée ✨");
-                }
+            // Pause quand l'onglet n'est pas actif (économie batterie)
+            document.addEventListener('visibilitychange', function () {
+                isVisible = !document.hidden;
             });
-        }
-    })();
+
+            // Interrupteur ON / OFF ambiance Fin d'année
+            var xmasBtn = document.getElementById('xmas-toggle-btn');
+            if (xmasBtn) {
+                var isXmasDisabled = localStorage.getItem('barber_xmas_disabled') === '1';
+                if (isXmasDisabled) {
+                    document.body.classList.add('xmas-disabled');
+                    xmasBtn.title = "Activer l'ambiance Fin d'année";
+                }
+
+                xmasBtn.addEventListener('click', function () {
+                    var disabled = document.body.classList.toggle('xmas-disabled');
+                    localStorage.setItem('barber_xmas_disabled', disabled ? '1' : '0');
+                    xmasBtn.title = disabled ? "Activer l'ambiance Fin d'année" : "Désactiver l'ambiance Fin d'année";
+                    if (typeof showToast === 'function') {
+                        showToast(disabled ? "Ambiance de fin d'année désactivée ❄️" : "Ambiance de fin d'année activée ✨");
+                    }
+                });
+            }
+        })();
     </script>
     <!-- 📲 Installer l'appli (PWA) -->
     <div class="pwa-install" id="pwa-install" role="region" aria-label="Installer l'application">
@@ -2488,7 +2858,13 @@
         <img src="icons/icon-192.png" alt="" width="64" height="64">
         <h3>Ajouter à l'écran d'accueil</h3>
         <ol class="pwa-ios-steps">
-            <li><b>1</b><span>Appuyez sur <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> <strong>Partager</strong> en bas de Safari<br><small style="color:#888">(sinon : <strong>•••</strong> en bas à droite → Partager)</small></span></li>
+            <li><b>1</b><span>Appuyez sur <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                        <polyline points="16 6 12 2 8 6" />
+                        <line x1="12" y1="2" x2="12" y2="15" />
+                    </svg> <strong>Partager</strong> en bas de Safari<br><small style="color:#888">(sinon :
+                        <strong>•••</strong> en bas à droite → Partager)</small></span></li>
             <li><b>2</b><span>Choisissez <strong>« Sur l'écran d'accueil »</strong></span></li>
             <li><b>3</b><span>Appuyez sur <strong>Ajouter</strong> ✨</span></li>
         </ol>
@@ -2500,13 +2876,13 @@
             let swRegistration = null;
             navigator.serviceWorker.register('sw.js').then((reg) => {
                 swRegistration = reg;
-                reg.update().catch(() => {});
-            }).catch(() => {});
+                reg.update().catch(() => { });
+            }).catch(() => { });
 
             // Dès que l'application redevient active (retour de veille, réouverture), on vérifie immédiatement si une nouvelle version existe
             const checkSwUpdate = () => {
                 if (swRegistration) {
-                    swRegistration.update().catch(() => {});
+                    swRegistration.update().catch(() => { });
                 }
             };
             document.addEventListener('visibilitychange', () => {
@@ -2631,4 +3007,5 @@
         })();
     </script>
 </body>
+
 </html>

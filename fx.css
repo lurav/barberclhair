@@ -135,6 +135,42 @@
     line-height: 1;
     font-variant-numeric: tabular-nums;
 }
+.ny-hero-wishes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+}
+.ny-hero-kicker {
+    font-size: clamp(0.88rem, 1.8vw, 1.08rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff3b8;
+    text-shadow: 0 0 12px rgba(245, 208, 97, 0.45);
+}
+.ny-hero-sub {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    letter-spacing: 0.04em;
+}
+.ny-wishes-card {
+    text-align: center;
+    padding: 0.35rem 0.5rem;
+}
+.ny-wishes-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #f5d061;
+    text-shadow: 0 0 15px rgba(245, 208, 97, 0.7);
+}
+.ny-wishes-text {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #ffffff;
+    margin-top: 0.3rem;
+}
 .ny-hero-year--2026 {
     color: rgba(255, 255, 255, 0.42);
     position: relative;
@@ -419,7 +455,10 @@
     color: rgba(255, 255, 255, 0.86);
     white-space: nowrap;
 }
-.ticker-item.ticker-promo { color: #f5d061; }
+.ticker-item.ticker-promo,
+.ticker-item.ticker-ny { color: #f5d061; }
+.xmas-off .ticker-ny,
+body.xmas-disabled .ticker-ny { display: none; }
 .ticker-dot {
     width: 6px; height: 6px;
     border-radius: 50%;
